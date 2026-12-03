@@ -1,0 +1,34 @@
+﻿serie,decision,detail
+internet,source,https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.csv
+internet,filtre,"Entité « World » uniquement, colonne « Share of the population using the Internet »"
+internet,période,2006-2023 : 21 -> 18 lignes
+internet,contrôles,doublons=0; manquants=0; hors_0-100=0; années_absentes=[]
+enfants,source,https://ourworldindata.org/grapher/child-mortality-igme.csv
+enfants,filtre,"Entité « World » uniquement, colonne « Child mortality rate »"
+enfants,période,2006-2023 : 45 -> 18 lignes
+enfants,contrôles,doublons=0; manquants=0; hors_0-100=0; années_absentes=[]
+solaire,source,https://ourworldindata.org/grapher/share-electricity-solar.csv
+solaire,filtre,"Entité « World » uniquement, colonne « Solar »"
+solaire,période,2006-2023 : 126 -> 18 lignes
+solaire,contrôles,doublons=0; manquants=0; hors_0-100=0; années_absentes=[]
+internet,contrôles (03),années uniques=OK; aucune valeur manquante=OK; valeurs entre 0 et 100 %=OK; années consécutives=OK
+enfants,contrôles (03),années uniques=OK; aucune valeur manquante=OK; valeurs entre 0 et 100 %=OK; années consécutives=OK
+solaire,contrôles (03),années uniques=OK; aucune valeur manquante=OK; valeurs entre 0 et 100 %=OK; années consécutives=OK
+internet,anomalie doublon,"année 2015 en double -> écart +1.3 % avant correction, +0.0 % après ; règle : supprimer la ligne en double, garder la valeur de la source"
+internet,anomalie manquant,"valeur 2015 vide -> écart -5.4 % avant correction, +0.1 % après ; règle : interpolation linéaire entre 2014 et 2016"
+internet,anomalie incohérent,"valeur 2015 négative -> écart -10.7 % avant correction, +0.1 % après ; règle : remplacer par interpolation linéaire entre 2014 et 2016"
+enfants,anomalie doublon,"année 2015 en double -> écart +1.2 % avant correction, +0.0 % après ; règle : supprimer la ligne en double, garder la valeur de la source"
+enfants,anomalie manquant,"valeur 2015 vide -> écart -5.2 % avant correction, -0.0 % après ; règle : interpolation linéaire entre 2014 et 2016"
+enfants,anomalie incohérent,"valeur 2015 négative -> écart -10.4 % avant correction, -0.0 % après ; règle : remplacer par interpolation linéaire entre 2014 et 2016"
+solaire,anomalie doublon,"année 2015 en double -> écart -0.7 % avant correction, +0.0 % après ; règle : supprimer la ligne en double, garder la valeur de la source"
+solaire,anomalie manquant,"valeur 2015 vide -> écart -3.7 % avant correction, +0.0 % après ; règle : interpolation linéaire entre 2014 et 2016"
+solaire,anomalie incohérent,"valeur 2015 négative -> écart -7.5 % avant correction, +0.0 % après ; règle : remplacer par interpolation linéaire entre 2014 et 2016"
+internet,backtest coupure 2013,"couverture 30 %, erreur moyenne 2.20 pts, erreur finale -1.6 % -> faible"
+internet,backtest coupure 2016,"couverture 29 %, erreur moyenne 3.57 pts, erreur finale -8.6 % -> faible"
+internet,backtest coupure 2018,"couverture 0 %, erreur moyenne 5.70 pts, erreur finale -9.9 % -> faible"
+enfants,backtest coupure 2013,"couverture 0 %, erreur moyenne 0.40 pts, erreur finale -20.4 % -> faible"
+enfants,backtest coupure 2016,"couverture 0 %, erreur moyenne 0.38 pts, erreur finale -16.3 % -> faible"
+enfants,backtest coupure 2018,"couverture 0 %, erreur moyenne 0.35 pts, erreur finale -12.3 % -> faible"
+solaire,backtest coupure 2013,"couverture 0 %, erreur moyenne 7.36 pts, erreur finale +392.9 % -> faible"
+solaire,backtest coupure 2016,"couverture 0 %, erreur moyenne 5.91 pts, erreur finale +247.8 % -> faible"
+solaire,backtest coupure 2018,"couverture 0 %, erreur moyenne 3.23 pts, erreur finale +108.9 % -> faible"

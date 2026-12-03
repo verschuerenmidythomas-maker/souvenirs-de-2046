@@ -1,0 +1,10 @@
+﻿serie,coupure,annees_testees,erreur_moyenne_pts,erreur_moyenne_pct,couverture_fourchette_pct,erreur_finale_pct,fiabilite
+internet,2013,10,2.196,4.57,30.0,-1.57,faible
+internet,2016,7,3.568,5.57,28.6,-8.58,faible
+internet,2018,5,5.703,8.9,0.0,-9.93,faible
+enfants,2013,10,0.396,9.98,0.0,-20.36,faible
+enfants,2016,7,0.385,9.77,0.0,-16.25,faible
+enfants,2018,5,0.352,8.94,0.0,-12.32,faible
+solaire,2013,10,7.356,201.06,0.0,392.89,faible
+solaire,2016,7,5.909,148.77,0.0,247.83,faible
+solaire,2018,5,3.234,75.26,0.0,108.88,faible

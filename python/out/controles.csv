@@ -1,0 +1,13 @@
+﻿serie,controle,resultat
+internet,années uniques,OK
+internet,aucune valeur manquante,OK
+internet,valeurs entre 0 et 100 %,OK
+internet,années consécutives,OK
+enfants,années uniques,OK
+enfants,aucune valeur manquante,OK
+enfants,valeurs entre 0 et 100 %,OK
+enfants,années consécutives,OK
+solaire,années uniques,OK
+solaire,aucune valeur manquante,OK
+solaire,valeurs entre 0 et 100 %,OK
+solaire,années consécutives,OK
