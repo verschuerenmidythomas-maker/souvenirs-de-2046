@@ -168,6 +168,8 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink);text-decoratio
 .mur a:not(.btn){color:var(--gilt-b)}
 .mur .eyebrow{color:var(--gilt-d)}
 .mur .lede,.mur .note{color:var(--wall-soft)}
+.mur .panneau .eyebrow{color:var(--gold)}.mur .panneau .note,.mur .panneau caption{color:var(--ink-soft)}.mur .panneau a:not(.btn){color:var(--gold)}
+main{overflow-x:clip}
 .mur .btn{background:var(--wall-ink);color:var(--wall-deep);border-color:var(--wall-ink)}
 .mur .btn.ghost{background:transparent;color:var(--wall-ink)}
 .mur .bar{background:color-mix(in srgb,var(--wall-ink) 25%,transparent)}
@@ -291,7 +293,7 @@ details td,details th{border:1px solid var(--line);padding:.25rem .6rem;text-ali
 .spark{width:100%;height:46px;display:block}
 .spark path{fill:none;stroke:var(--holo);stroke-width:2}
 .spark .aire{fill:var(--holo);opacity:.12;stroke:none}
-.grand-chiffre{font-family:var(--f-display);font-size:2.4rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.grand-chiffre{font-family:var(--f-display);font-size:2.4rem;font-weight:600;line-height:1;font-variant-numeric:lining-nums tabular-nums}
 
 /* Annexes */
 .annexes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2rem}
@@ -367,6 +369,7 @@ dialog.vue::backdrop{background:rgba(10,6,4,.8)}
 :root[data-motion="off"] .ora *,.eco .ora *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.ora *,.ora-btn{animation:none!important}}
 
+.avert{border-left:4px solid var(--ko);background:color-mix(in srgb,var(--ko) 7%,transparent);padding:.8rem 1rem;margin:1rem 0}.avert p{margin:0 0 .4rem}.avert p:last-child{margin:0}
 </style>
 </head>
 <body>
@@ -820,9 +823,9 @@ function fin(){const m=O.reduce((a,o)=>a+s.vof[o.id],0)/O.length;$("#jeu").inner
 
 /* Données */
 const SERIES=[
- {id:"internet",nom:"Internet",titre:"De 18 % à 67 % de l'Humanité connectée",unite:"% de la population mondiale",max:100,reel:[[2006,17.6],[2008,23],[2010,28.7],[2012,35],[2014,40],[2016,45],[2018,51],[2020,59],[2022,64],[2023,67]],proj:[[2023,67,67,67],[2030,75,71,79],[2035,81,75,86],[2040,86,78,91],[2046,90,80,95]],src:"Union internationale des télécommunications, via Our World in Data.",url:"https://ourworldindata.org/internet"},
- {id:"enfants",nom:"Mortalité infantile",titre:"Deux fois moins d'enfants meurent avant 5 ans",unite:"% des enfants qui meurent avant 5 ans",max:7,reel:[[2006,6.1],[2008,5.7],[2010,5.3],[2012,4.9],[2014,4.6],[2016,4.3],[2018,4.0],[2020,3.8],[2022,3.7]],proj:[[2022,3.7,3.7,3.7],[2030,3.1,2.8,3.4],[2035,2.7,2.3,3.1],[2040,2.4,1.9,2.9],[2046,2.0,1.5,2.7]],src:"Groupe inter-agences des Nations unies (UN IGME), via Our World in Data.",url:"https://ourworldindata.org/child-mortality"},
- {id:"solaire",nom:"Électricité solaire",titre:"Le soleil passe de 0,02 % à 5,5 % de l'électricité mondiale",unite:"% de la production d'électricité mondiale",max:50,reel:[[2006,.02],[2008,.06],[2010,.15],[2012,.5],[2014,.9],[2016,1.4],[2018,2.2],[2019,2.6],[2020,3.2],[2021,3.7],[2022,4.5],[2023,5.5]],proj:[[2023,5.5,5.5,5.5],[2030,16,12,20],[2035,23,16,30],[2040,30,20,40],[2046,37,24,48]],src:"Ember, via Our World in Data.",url:"https://ourworldindata.org/renewable-energy"}
+ {id:"internet",nom:"Internet",titre:"De 17 % à 69 % de l'Humanité connectée",unite:"% de la population mondiale",max:100,reel:[[2006, 17.2], [2007, 20.2], [2008, 22.8], [2009, 25.3], [2010, 28.4], [2011, 30.9], [2012, 33.3], [2013, 35.3], [2014, 37.4], [2015, 39.9], [2016, 43.6], [2017, 46.3], [2018, 49.4], [2019, 53.9], [2020, 60.1], [2021, 63.8], [2022, 67.0], [2023, 69.2]],proj:[[2023, 69.2, 69.2, 69.2], [2030, 85.24, 84.35, 88.7], [2035, 90.5, 87.9, 94.86], [2040, 92.99, 89.24, 97.75], [2046, 94.25, 89.78, 99.18]],methode:"Tendance logistique : la progression ralentit en approchant d'un plafond (90 à 100 % selon le scénario).",fiab:{err:4.57,couv:30,ans:10},src:"Union internationale des télécommunications, via Our World in Data.",url:"https://ourworldindata.org/internet"},
+ {id:"enfants",nom:"Mortalité infantile",titre:"Un tiers d'enfants en moins meurent avant 5 ans",unite:"% des enfants qui meurent avant 5 ans",max:7,reel:[[2006, 5.96], [2007, 5.7], [2008, 5.47], [2009, 5.29], [2010, 5.06], [2011, 4.95], [2012, 4.67], [2013, 4.51], [2014, 4.39], [2015, 4.29], [2016, 4.17], [2017, 4.09], [2018, 4.0], [2019, 3.96], [2020, 3.92], [2021, 3.96], [2022, 4.0], [2023, 3.83]],proj:[[2023, 3.83, 3.83, 3.83], [2030, 3.5, 3.24, 3.77], [2035, 3.28, 2.93, 3.68], [2040, 3.08, 2.65, 3.6], [2046, 2.85, 2.35, 3.5]],methode:"Décroissance exponentielle : la mortalité continue de baisser au rythme observé sur 6, 10 ou 14 ans.",fiab:{err:9.98,couv:0,ans:10},src:"Groupe inter-agences des Nations unies (UN IGME), via Our World in Data.",url:"https://ourworldindata.org/child-mortality"},
+ {id:"solaire",nom:"Électricité solaire",titre:"Le soleil passe de 0,03 % à 5,6 % de l'électricité mondiale",unite:"% de la production d'électricité mondiale",max:70,reel:[[2006, 0.029], [2007, 0.037], [2008, 0.059], [2009, 0.099], [2010, 0.151], [2011, 0.289], [2012, 0.43], [2013, 0.569], [2014, 0.833], [2015, 1.07], [2016, 1.33], [2017, 1.75], [2018, 2.17], [2019, 2.6], [2020, 3.19], [2021, 3.73], [2022, 4.61], [2023, 5.61]],proj:[[2023, 5.61, 5.61, 5.61], [2030, 18.84, 15.11, 27.97], [2035, 32.28, 22.45, 49.88], [2040, 42.29, 26.91, 63.16], [2046, 47.68, 29.08, 68.47]],methode:"Tendance logistique avec un plafond hypothétique de 30 à 70 % de l'électricité mondiale (50 % en référence).",fiab:{err:201.06,couv:0,ans:10},src:"Ember, via Our World in Data.",url:"https://ourworldindata.org/renewable-energy"}
 ];
 const fmt=v=>v.toLocaleString("fr-FR",{maximumFractionDigits:v<1?2:1});
 function vDonnees(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
@@ -834,7 +837,7 @@ function graph(id){const S=SERIES.find(x=>x.id===id);$$("#onglets [role=tab]").f
  const W=680,H=320,ml=46,mr=70,mt=18,mb=34,x=a=>ml+(a-2006)/40*(W-ml-mr),y=v=>mt+(1-v/S.max)*(H-mt-mb),P=(arr,k)=>arr.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+","+y(p[k]).toFixed(1)).join("");
  const bande=P(S.proj,3)+[...S.proj].reverse().map(p=>"L"+x(p[0]).toFixed(1)+","+y(p[2]).toFixed(1)).join("")+"Z",last=S.reel[S.reel.length-1],end=S.proj[S.proj.length-1];
  $("#graph").innerHTML=`<p class="titre">${S.titre}</p><p class="note">${S.unite}, monde, 2006 à 2046</p>
- <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.nom} : ${fmt(S.reel[0][1])} en ${S.reel[0][0]}, ${fmt(last[1])} en ${last[0]}, projection de ${fmt(end[1])} en 2046, entre ${fmt(end[2])} et ${fmt(end[3])}.">
+ <div class="chart" tabindex="0" role="region" aria-label="Graphique (défilable)"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.nom} : ${fmt(S.reel[0][1])} en ${S.reel[0][0]}, ${fmt(last[1])} en ${last[0]}, projection de ${fmt(end[1])} en 2046, entre ${fmt(end[2])} et ${fmt(end[3])}.">
   ${[0,.25,.5,.75,1].map(k=>k*S.max).map(t=>`<line class="grid" x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}"/><text x="${ml-8}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join("")}
   ${[2006,2016,2026,2036,2046].map(a=>`<text x="${x(a)}" y="${H-10}" text-anchor="middle">${a}</text>`).join("")}
   <line class="auj" x1="${x(2026)}" x2="${x(2026)}" y1="${mt}" y2="${H-mb}"/><text x="${x(2026)+5}" y="${mt+10}">Aujourd'hui</text>
@@ -842,6 +845,7 @@ function graph(id){const S=SERIES.find(x=>x.id===id);$$("#onglets [role=tab]").f
   ${S.reel.map(p=>`<circle class="pt" cx="${x(p[0])}" cy="${y(p[1])}" r="3.2"/>`).join("")}<circle class="pt" cx="${x(last[0])}" cy="${y(last[1])}" r="5.5"/>
   <text class="lab" x="${x(last[0])-8}" y="${y(last[1])-12}" text-anchor="end">${fmt(last[1])} (${last[0]})</text><text class="lab" x="${x(2046)+6}" y="${y(end[1])+4}">${fmt(end[1])} ?</text></svg></div>
  <div class="legende"><span><i></i>Données observées</span><span><i class="p"></i>Projection 2046 : tendance prolongée, hypothèse</span></div>
+ <div class="avert" role="note"><p><strong>Fiabilité de cette projection : faible.</strong> Nous l'avons testée sur le passé : en ne gardant que les données jusqu'en 2013, le modèle s'est trompé en moyenne de ${fmt(S.fiab.err)} % sur les ${S.fiab.ans} années suivantes, et la fourchette n'a contenu la vraie valeur que ${S.fiab.couv} % du temps. Lisez 2046 comme un ordre de grandeur, pas comme une prévision.</p><p class="note">Méthode (Python, Noé) : ${S.methode} La zone colorée va du scénario le plus bas au plus haut.</p></div>
  <p class="note">Source : <a href="${S.url}" rel="noopener" target="_blank">${S.src}</a></p>
  <details><summary>Voir les données en tableau</summary><table><thead><tr><th scope="col">Année</th><th scope="col">Valeur</th><th scope="col">Statut</th></tr></thead><tbody>${S.reel.map(p=>`<tr><td>${p[0]}</td><td>${fmt(p[1])}</td><td>Observé</td></tr>`).join("")}${S.proj.slice(1).map(p=>`<tr><td>${p[0]}</td><td>${fmt(p[1])} (${fmt(p[2])} à ${fmt(p[3])})</td><td>Projection</td></tr>`).join("")}</tbody></table></details>`}
 
@@ -1071,7 +1075,7 @@ function rejouer(type){const S=SERIES.find(x=>x.id===serieCourante),clean=S.reel
    <label><input type="radio" name="choix" value="Correction acceptée" checked> Accepter la correction</label><label><input type="radio" name="choix" value="Laissé à vérifier"> Laisser l'anomalie à vérifier</label></fieldset>
    <label class="lab" for="motif">Motif (obligatoire)</label><textarea id="motif" rows="2" aria-describedby="motif-err" placeholder="Exemple : la source officielle n'a qu'une valeur pour cette année."></textarea><p id="motif-err" class="note" role="alert"></p>
    <div class="actions"><button class="btn" type="submit">Enregistrer la décision</button></div></form></div>`}
-function journal(){const el=$("#journal");if(!el)return;el.innerHTML=s.journal.length?`<div class="chart"><table class="journal"><thead><tr><th scope="col">Date</th><th scope="col">Série</th><th scope="col">Anomalie</th><th scope="col">Résultat avant → après</th><th scope="col">Décision</th><th scope="col">Motif</th></tr></thead><tbody>${s.journal.slice().reverse().map(j=>`<tr><td>${esc(j.date)}</td><td>${esc(j.serie)}</td><td>${esc(j.anomalie)}</td><td>${esc(j.avant)} → ${esc(j.apres)}</td><td>${esc(j.choix)}</td><td>${esc(j.motif)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="note">Aucune décision pour l'instant. Rejouez une incohérence ci-dessus : chaque décision et son motif seront listés ici.</p>`}
+function journal(){const el=$("#journal");if(!el)return;el.innerHTML=s.journal.length?`<div class="chart" tabindex="0" role="region" aria-label="Journal des décisions (défilable)"><table class="journal"><thead><tr><th scope="col">Date</th><th scope="col">Série</th><th scope="col">Anomalie</th><th scope="col">Résultat avant → après</th><th scope="col">Décision</th><th scope="col">Motif</th></tr></thead><tbody>${s.journal.slice().reverse().map(j=>`<tr><td>${esc(j.date)}</td><td>${esc(j.serie)}</td><td>${esc(j.anomalie)}</td><td>${esc(j.avant)} → ${esc(j.apres)}</td><td>${esc(j.choix)}</td><td>${esc(j.motif)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="note">Aucune décision pour l'instant. Rejouez une incohérence ci-dessus : chaque décision et son motif seront listés ici.</p>`}
 function decider(form){const motif=$("#motif").value.trim();if(motif.length<3){$("#motif-err").textContent="Écrivez un motif d'au moins quelques mots pour garder une trace de la décision.";$("#motif").focus();return}
  const choix=form.querySelector("input[name=choix]:checked").value,lab={doublon:"Année en double",manquant:"Valeur manquante",incoherent:"Valeur incohérente"}[ano.type];
  s.journal.push({date:new Date().toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}),serie:ano.serie,anomalie:lab,avant:fmt2(ano.mBad)+" %",apres:choix==="Correction acceptée"?fmt2(ano.mFix)+" %":"non corrigé",choix,motif});save();
@@ -1206,7 +1210,7 @@ function oraOu(){const manque=rooms.filter((r,i)=>!s.done.includes(i)).map(r=>r.
  return`<p>${s.seen.length}/30 vitrines ouvertes, ${s.done.length}/6 fragments, ${s.jetons} jeton${s.jetons>1?"s":""}.</p><p>${manque.length?`Fragments manquants : ${manque.map(esc).join(", ")}.`:"Tous les fragments sont réunis."}</p>`}
 function oraConseil(){const[h,a]=oraIci();oraDire(h,a.map(x=>({lab:x.lab,go:x.do})))}
 /* Arrivée sur une page */
-function oraRoute(){clearTimeout(oraIdle);ORA.classList.remove("pale","alerte");if(route!=="expertise")derExp=null;
+function oraRoute(){clearTimeout(oraIdle);if(!oBul.hidden&&!ORA.contains(document.activeElement))oraFermer();ORA.classList.remove("pale","alerte");if(route!=="expertise")derExp=null;
  if(s.ora.antan){oraDire(`<p>On dirait que vous visitez ${route.startsWith("salle")?"une salle":"une page"} ! Voulez-vous de l'aide pour visiter ${route.startsWith("salle")?"une salle":"une page"} ?</p>`,[{lab:"Oui",go:oraConseil},{lab:"Non (elle reviendra)",go:()=>oraFermer(),sec:true}]);oraOuvrir();oraArmer();return}
  const[h,a]=oraIci(),acts=a.map(x=>({lab:x.lab,go:x.do}));
  if(!oraVu.has(route)){oraVu.add(route);oraSituation(route.startsWith("salle")?"arrivee":"page",h,acts)}else oraNote={html:h,actions:acts};oraArmer()}
