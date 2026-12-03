@@ -1,0 +1,19 @@
+﻿n°,série,étape,décision,motif
+1,internet,source,"fichier OWID, entité World, 2006-2023",6659 lignes brutes (231 entités) -> 18 lignes retenues
+2,enfants,source,"fichier OWID, entité World, 2006-2023",13980 lignes brutes (212 entités) -> 18 lignes retenues
+3,solaire,source,"fichier OWID, entité World, 2006-2023",7627 lignes brutes (246 entités) -> 18 lignes retenues
+4,internet,contrôles,données acceptées,4 contrôles passés
+5,enfants,contrôles,données acceptées,4 contrôles passés
+6,solaire,contrôles,données acceptées,4 contrôles passés
+7,internet,anomalie : doublon,correction acceptée,"deux valeurs pour la même année : la source OWID n'en publie qu'une, on garde la sienne (écart +1.3% -> +0.00%)"
+8,internet,anomalie : valeur manquante,correction acceptée,la série est lisse autour de 2015 (+2 à +4 pts par an) : l'interpolation est raisonnable (écart -5.4% -> +0.08%)
+9,internet,anomalie : valeur incohérente,laissée à vérifier,une part négative est impossible : on interpole pour l'affichage mais on signale la ligne à la source (écart -10.7% -> +0.08%)
+10,internet,backtest 2013,fiabilité faible,"couverture 30%, erreur finale -2%"
+11,internet,backtest 2016,fiabilité faible,"couverture 29%, erreur finale -9%"
+12,internet,backtest 2018,fiabilité faible,"couverture 0%, erreur finale -10%"
+13,enfants,backtest 2013,fiabilité faible,"couverture 0%, erreur finale -20%"
+14,enfants,backtest 2016,fiabilité faible,"couverture 0%, erreur finale -16%"
+15,enfants,backtest 2018,fiabilité faible,"couverture 0%, erreur finale -12%"
+16,solaire,backtest 2013,fiabilité faible,"couverture 0%, erreur finale +393%"
+17,solaire,backtest 2016,fiabilité faible,"couverture 0%, erreur finale +248%"
+18,solaire,backtest 2018,fiabilité faible,"couverture 0%, erreur finale +109%"

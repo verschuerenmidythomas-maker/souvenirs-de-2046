@@ -1,0 +1,10 @@
+﻿IndicateurId;Anomalie;Description;MoyennePropre;MoyenneAvant;EcartAvantPct;MoyenneApres;EcartApresPct;Regle
+internet;doublon;année 2015 en double;41,333;41,888;1,34;41,333;0,0;supprimer la ligne en double, garder la valeur de la source
+internet;manquant;valeur 2015 vide;41,333;39,117;-5,36;41,367;0,08;interpolation linéaire entre 2014 et 2016
+internet;incohérent;valeur 2015 négative;41,333;36,9;-10,73;41,367;0,08;remplacer par interpolation linéaire entre 2014 et 2016
+enfants;doublon;année 2015 en double;4,567;4,62;1,16;4,567;0,0;supprimer la ligne en double, garder la valeur de la source
+enfants;manquant;valeur 2015 vide;4,567;4,328;-5,22;4,566;-0,01;interpolation linéaire entre 2014 et 2016
+enfants;incohérent;valeur 2015 négative;4,567;4,09;-10,43;4,566;-0,01;remplacer par interpolation linéaire entre 2014 et 2016
+solaire;doublon;année 2015 en double;1,586;1,576;-0,66;1,586;0,0;supprimer la ligne en double, garder la valeur de la source
+solaire;manquant;valeur 2015 vide;1,586;1,527;-3,74;1,587;0,04;interpolation linéaire entre 2014 et 2016
+solaire;incohérent;valeur 2015 négative;1,586;1,468;-7,47;1,587;0,04;remplacer par interpolation linéaire entre 2014 et 2016

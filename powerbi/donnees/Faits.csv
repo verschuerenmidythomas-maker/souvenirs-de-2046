@@ -1,0 +1,124 @@
+﻿IndicateurId;Annee;Type;Statut;Valeur;Bas;Haut
+internet;2006;Réel;Archive réelle (Our World in Data);17,2;;
+internet;2007;Réel;Archive réelle (Our World in Data);20,2;;
+internet;2008;Réel;Archive réelle (Our World in Data);22,8;;
+internet;2009;Réel;Archive réelle (Our World in Data);25,3;;
+internet;2010;Réel;Archive réelle (Our World in Data);28,4;;
+internet;2011;Réel;Archive réelle (Our World in Data);30,9;;
+internet;2012;Réel;Archive réelle (Our World in Data);33,3;;
+internet;2013;Réel;Archive réelle (Our World in Data);35,3;;
+internet;2014;Réel;Archive réelle (Our World in Data);37,4;;
+internet;2015;Réel;Archive réelle (Our World in Data);39,9;;
+internet;2016;Réel;Archive réelle (Our World in Data);43,6;;
+internet;2017;Réel;Archive réelle (Our World in Data);46,3;;
+internet;2018;Réel;Archive réelle (Our World in Data);49,4;;
+internet;2019;Réel;Archive réelle (Our World in Data);53,9;;
+internet;2020;Réel;Archive réelle (Our World in Data);60,1;;
+internet;2021;Réel;Archive réelle (Our World in Data);63,8;;
+internet;2022;Réel;Archive réelle (Our World in Data);67,0;;
+internet;2023;Réel;Archive réelle (Our World in Data);69,2;;
+internet;2024;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);72,444;71,148;73,803
+internet;2025;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);75,185;73,874;76,969
+internet;2026;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);77,673;76,428;79,858
+internet;2027;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);79,911;78,804;82,467
+internet;2028;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);81,908;81,0;84,802
+internet;2029;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);83,679;83,018;86,876
+internet;2030;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);85,239;84,354;88,704
+internet;2031;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);86,605;85,353;90,306
+internet;2032;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);87,796;86,183;91,703
+internet;2033;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);88,831;86,87;92,913
+internet;2034;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);89,725;87,438;93,959
+internet;2035;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);90,497;87,905;94,859
+internet;2036;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);91,16;88,288;95,631
+internet;2037;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);91,73;88,602;96,292
+internet;2038;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);92,217;88,86;96,856
+internet;2039;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);92,634;89,07;97,337
+internet;2040;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);92,989;89,242;97,746
+internet;2041;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);93,293;89,383;98,093
+internet;2042;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);93,551;89,497;98,388
+internet;2043;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);93,77;89,591;98,637
+internet;2044;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);93,957;89,667;98,849
+internet;2045;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);94,116;89,729;99,028
+internet;2046;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);94,25;89,779;99,179
+enfants;2006;Réel;Archive réelle (Our World in Data);5,956;;
+enfants;2007;Réel;Archive réelle (Our World in Data);5,695;;
+enfants;2008;Réel;Archive réelle (Our World in Data);5,469;;
+enfants;2009;Réel;Archive réelle (Our World in Data);5,292;;
+enfants;2010;Réel;Archive réelle (Our World in Data);5,059;;
+enfants;2011;Réel;Archive réelle (Our World in Data);4,951;;
+enfants;2012;Réel;Archive réelle (Our World in Data);4,671;;
+enfants;2013;Réel;Archive réelle (Our World in Data);4,506;;
+enfants;2014;Réel;Archive réelle (Our World in Data);4,392;;
+enfants;2015;Réel;Archive réelle (Our World in Data);4,288;;
+enfants;2016;Réel;Archive réelle (Our World in Data);4,172;;
+enfants;2017;Réel;Archive réelle (Our World in Data);4,089;;
+enfants;2018;Réel;Archive réelle (Our World in Data);3,996;;
+enfants;2019;Réel;Archive réelle (Our World in Data);3,957;;
+enfants;2020;Réel;Archive réelle (Our World in Data);3,916;;
+enfants;2021;Réel;Archive réelle (Our World in Data);3,961;;
+enfants;2022;Réel;Archive réelle (Our World in Data);3,998;;
+enfants;2023;Réel;Archive réelle (Our World in Data);3,833;;
+enfants;2024;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,781;3,657;3,878
+enfants;2025;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,733;3,584;3,86
+enfants;2026;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,685;3,512;3,842
+enfants;2027;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,638;3,442;3,824
+enfants;2028;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,592;3,374;3,806
+enfants;2029;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,546;3,306;3,788
+enfants;2030;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,501;3,24;3,77
+enfants;2031;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,457;3,175;3,752
+enfants;2032;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,413;3,112;3,734
+enfants;2033;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,369;3,05;3,717
+enfants;2034;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,326;2,989;3,699
+enfants;2035;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,284;2,929;3,682
+enfants;2036;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,242;2,871;3,665
+enfants;2037;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,201;2,813;3,647
+enfants;2038;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,16;2,757;3,63
+enfants;2039;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,12;2,702;3,613
+enfants;2040;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,08;2,648;3,596
+enfants;2041;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,041;2,595;3,579
+enfants;2042;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);3,002;2,543;3,562
+enfants;2043;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);2,964;2,493;3,545
+enfants;2044;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);2,926;2,443;3,529
+enfants;2045;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);2,889;2,394;3,512
+enfants;2046;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);2,852;2,346;3,495
+solaire;2006;Réel;Archive réelle (Our World in Data);0,029;;
+solaire;2007;Réel;Archive réelle (Our World in Data);0,037;;
+solaire;2008;Réel;Archive réelle (Our World in Data);0,059;;
+solaire;2009;Réel;Archive réelle (Our World in Data);0,099;;
+solaire;2010;Réel;Archive réelle (Our World in Data);0,151;;
+solaire;2011;Réel;Archive réelle (Our World in Data);0,289;;
+solaire;2012;Réel;Archive réelle (Our World in Data);0,43;;
+solaire;2013;Réel;Archive réelle (Our World in Data);0,569;;
+solaire;2014;Réel;Archive réelle (Our World in Data);0,833;;
+solaire;2015;Réel;Archive réelle (Our World in Data);1,067;;
+solaire;2016;Réel;Archive réelle (Our World in Data);1,326;;
+solaire;2017;Réel;Archive réelle (Our World in Data);1,748;;
+solaire;2018;Réel;Archive réelle (Our World in Data);2,173;;
+solaire;2019;Réel;Archive réelle (Our World in Data);2,601;;
+solaire;2020;Réel;Archive réelle (Our World in Data);3,193;;
+solaire;2021;Réel;Archive réelle (Our World in Data);3,73;;
+solaire;2022;Réel;Archive réelle (Our World in Data);4,61;;
+solaire;2023;Réel;Archive réelle (Our World in Data);5,61;;
+solaire;2024;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);6,939;6,555;8,452
+solaire;2025;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);8,365;7,721;10,609
+solaire;2026;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);10,014;9,016;13,199
+solaire;2027;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);11,897;10,426;16,248
+solaire;2028;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);14,009;11,932;19,757
+solaire;2029;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);16,335;13,504;23,689
+solaire;2030;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);18,845;15,111;27,969
+solaire;2031;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);21,495;16,715;32,479
+solaire;2032;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);24,227;18,28;37,075
+solaire;2033;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);26,978;19,774;41,6
+solaire;2034;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);29,682;21,169;45,908
+solaire;2035;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);32,277;22,447;49,878
+solaire;2036;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);34,711;23,596;53,43
+solaire;2037;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);36,946;24,612;56,525
+solaire;2038;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);38,958;25,497;59,159
+solaire;2039;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);40,738;26,259;61,356
+solaire;2040;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);42,288;26,908;63,16
+solaire;2041;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);43,619;27,455;64,62
+solaire;2042;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);44,749;27,913;65,79
+solaire;2043;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);45,698;28,294;66,718
+solaire;2044;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);46,489;28,608;67,449
+solaire;2045;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);47,144;28,867;68,023
+solaire;2046;Projection;Projection 2046 (calcul de l'équipe, pas une donnée);47,683;29,08;68,47
