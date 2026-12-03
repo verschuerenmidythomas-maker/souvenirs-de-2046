@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Souvenirs de 2046</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Souvenirs de 2046 : le musée des réussites de l'Humanité, de 2006 à 2046. Six salles, trente œuvres, six fragments de mémoire à retrouver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Concept : un grand musée national (marbre, dorures, cartels, salles aux murs rouges) dont la mémoire s'efface ; on la restaure à la lumière holographique de 2046. */
+:root{
+  --marble:#f3f0ea; --marble-vein:#cfc6b8; --ink:#1d1a16; --ink-soft:#574f45; --line:#d8d0c3;
+  --gold:#7a5c14; --gold-deco:#b8923a; --holo:#0b7f96; --cartel:#fbfaf6; --cartel-ink:#1d1a16;
+  --ok:#1e6b3f; --ko:#a3271f;
+  --wall:#4b1c1e; --wall-deep:#2f1113; --wall-ink:#f6ecd8; --wall-soft:#dccbad;
+  --plate:#1c1814; --plate-line:#ecdcb2; --void:#d9d1c3; --holo-edge:#63e6ff;
+  --gilt-a:#7d5a1a; --gilt-b:#f1d98e; --gilt-c:#a77d2c; --gilt-d:#e3c46d;
+  --label:#f8f4ea; --label-ink:#1d1a16; --label-soft:#5b5143; --label-line:#d8ccb3;
+  --f-display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs:1.0625rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --marble:#15120e; --marble-vein:#2c261f; --ink:#f1ebe0; --ink-soft:#b8ad9b; --line:#3a332a;
+  --gold:#dcb65c; --gold-deco:#c9a54a; --holo:#62dcf2; --cartel:#1f1b16; --cartel-ink:#f1ebe0;
+  --ok:#73d69d; --ko:#ff9189; --wall:#3a1416; --wall-deep:#220a0c; --void:#2b251e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --marble:#15120e; --marble-vein:#2c261f; --ink:#f1ebe0; --ink-soft:#b8ad9b; --line:#3a332a;
+  --gold:#dcb65c; --gold-deco:#c9a54a; --holo:#62dcf2; --cartel:#1f1b16; --cartel-ink:#f1ebe0;
+  --ok:#73d69d; --ko:#ff9189; --wall:#3a1416; --wall-deep:#220a0c; --void:#2b251e; color-scheme:dark}
+:root[data-contrast="high"]{--ink-soft:var(--ink); --line:var(--ink); --wall-soft:var(--wall-ink); --label-soft:var(--label-ink)}
+:root[data-size="2"]{--fs:1.2rem} :root[data-size="3"]{--fs:1.35rem}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--marble);background-image:var(--marble-img,none);background-size:900px auto;color:var(--ink);font:400 var(--fs)/1.65 var(--f-body)}
+.wrap{max-width:76rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(2.1rem,5vw,3.4rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--gold);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--holo);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:.76em;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:var(--ink);color:var(--marble);padding:.7rem 1rem}
+.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px)}
+.eyebrow{color:var(--gold);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.lede{font-size:1.15em;max-width:38rem;color:var(--ink-soft)}
+main:focus{outline:none}
+[hidden]{display:none!important}
+.grand-chiffre,.gauge .val,.verdict-exp,.diplome h3{font-variant-numeric:lining-nums tabular-nums}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);background:var(--ink);color:var(--marble);padding:.65rem 1.1rem;font-size:.9rem;max-width:calc(100vw - 32px);transition:transform .4s ease;z-index:40;border:1px solid var(--gold-deco)}
+.toast.on{transform:translate(-50%,0)}
+@keyframes jackpot{0%,100%{filter:none}25%{filter:brightness(1.6) hue-rotate(20deg)}50%{filter:brightness(1.2) saturate(2)}75%{filter:brightness(1.6) hue-rotate(-20deg)}}
+.jackpot .cadre{animation:jackpot .6s ease 4}
+:root{--roue-a:#5a1d20;--roue-b:#16110d;--roue-fic:#1c5e6b}
+.annexes{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))!important}
+.verdict-exp{display:flex;gap:1rem;align-items:center;padding:.8rem 1rem;border:1px solid var(--line);border-left:6px solid var(--ink-soft)}
+.verdict-exp.ok{border-left-color:var(--ok)}.verdict-exp.moyen{border-left-color:var(--gold-deco)}.verdict-exp.ko{border-left-color:var(--ko)}
+.verdict-exp small{font-size:.45em;color:var(--ink-soft)}
+.echelle{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--ko) 55%,transparent),color-mix(in srgb,var(--gold-deco) 55%,transparent),color-mix(in srgb,var(--ok) 55%,transparent))}
+.echelle .zone{position:absolute;top:-3px;bottom:-3px;border:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.echelle .curseur{position:absolute;top:-7px;bottom:-7px;width:3px;margin-left:-1px;background:var(--ink)}
+.indices,.doutes,.alertes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+.indices li{display:grid;grid-template-columns:3.2rem 1fr;gap:.6rem;align-items:start}
+.indices .pts{font-family:var(--f-mono);font-weight:600;text-align:right}
+.indices .plus .pts,.mots .plus{color:var(--ok)}.indices .moins .pts,.mots .moins{color:var(--ko)}
+.mots span{border:1px solid currentColor;padding:.15rem .5rem;font-size:.85rem}
+.doutes li{padding-left:1.2rem;position:relative}.doutes li::before{content:"?";position:absolute;left:0;font-weight:700;color:var(--gold)}
+.annote{margin-top:.5rem;line-height:1.9}
+mark.plus{background:color-mix(in srgb,var(--ok) 22%,transparent);color:inherit;border-bottom:2px solid var(--ok)}
+mark.moins{background:color-mix(in srgb,var(--ko) 20%,transparent);color:inherit;border-bottom:2px solid var(--ko)}
+.salon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.6rem,4vw,3rem);margin-top:2.4rem;align-items:start}
+.roue-zone{display:grid;gap:1rem}
+.roue{max-width:26rem;width:100%;margin:0 auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.roue-svg{display:block;width:100%;height:auto;overflow:visible}
+.roue-svg text{font-family:var(--f-mono);font-size:8px;fill:#f6ecd8}
+.roue-svg .centre{font-family:var(--f-display);font-size:20px;font-weight:700;fill:#2b1d05}.roue-svg .centre.petit{font-size:10px;font-family:var(--f-mono)}
+.cotes{width:100%;border-collapse:collapse;font-size:.88rem}
+.cotes th,.cotes td{text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.cotes td:nth-child(2){font-family:var(--f-mono);white-space:nowrap}
+.jetons-pile{display:flex;gap:.8rem;align-items:center}
+.jeton{width:3.2rem;height:3.2rem;border-radius:50%;background:repeating-conic-gradient(var(--gilt-c) 0 15deg,var(--wall) 15deg 30deg);box-shadow:inset 0 0 0 6px var(--gilt-b),0 4px 10px rgba(0,0,0,.4)}
+.mur .panneau{color:var(--cartel-ink)}
+.bluff-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:start}
+.carte-ora{width:8.5rem;aspect-ratio:5/7;display:grid;place-content:center;gap:.4rem;text-align:center;background:linear-gradient(150deg,var(--wall),var(--wall-deep));color:var(--gilt-b);border:6px solid var(--gilt-c);box-shadow:inset 0 0 0 2px var(--gilt-b);font-family:var(--f-display);font-size:2rem;font-weight:700}
+.carte-ora .mono{font-size:.6rem;color:var(--wall-soft)}
+.citation{margin:0;font-family:var(--f-display);font-size:1.45rem;line-height:1.25;border-left:3px solid var(--gold-deco);padding-left:1rem;display:grid;gap:.4rem}
+.citation .note{font-family:var(--f-body);font-style:italic;font-size:.95rem}
+.resultat{display:grid;gap:.2rem}
+.comparaison{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.comparaison table,.journal{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;width:100%}
+.comparaison td,.comparaison th,.journal td,.journal th{border:1px solid var(--line);padding:.25rem .5rem;text-align:left}
+tr.fautive td{background:color-mix(in srgb,var(--ko) 18%,transparent);font-weight:700}
+.alertes li{font-size:.88rem;padding-left:.6rem;border-left:3px solid var(--line)}
+.alertes li.alerte{border-left-color:var(--ko)}.alertes li.ok{border-left-color:var(--ok)}
+@media (max-width:820px){.salon{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.bluff-in,.comparaison{grid-template-columns:minmax(0,1fr)}.carte-ora{width:6rem;font-size:1.4rem}}
+
+.stack{display:grid;gap:1rem;align-content:start}
+
+/* En-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--marble)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--marble) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding-block:.6rem}
+.logo{display:flex;align-items:baseline;gap:.5rem;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:.22em;white-space:nowrap}
+.logo small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;color:var(--gold);font-weight:600}
+nav.main{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink-soft);text-decoration:none;font-size:.9rem;padding-block:.2rem}
+nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold-deco);text-decoration-thickness:2px}
+.pass-count{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--gold-deco);color:var(--gold);padding:.05rem .35rem;margin-left:.3rem}
+.a11y-btn{font:inherit;font-size:.85rem;background:none;color:var(--ink);border:1px solid var(--line);padding:.35rem .7rem;cursor:pointer}
+.a11y-panel{position:absolute;right:0;top:100%;margin-top:.4rem;background:var(--cartel);color:var(--cartel-ink);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.5);padding:1rem 1.1rem;display:grid;gap:.75rem;width:min(21rem,calc(100vw - 32px));z-index:30}
+.a11y-panel h2{font-size:1.3rem}
+.a11y-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.92rem}
+.a11y-row input{width:1.1rem;height:1.1rem;accent-color:var(--gold)}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{font:inherit;font-size:.82rem;background:none;color:var(--ink);border:0;padding:.3rem .55rem;cursor:pointer;min-width:2.3rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--marble)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:700;font-size:.95rem;letter-spacing:.03em;padding:.8rem 1.3rem;border:1px solid var(--ink);background:var(--ink);color:var(--marble);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover:not(:disabled){box-shadow:0 0 0 3px color-mix(in srgb,var(--holo) 40%,transparent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.retour-lien{display:inline-flex;gap:.4rem;font-size:.9rem;color:var(--ink-soft);text-decoration:none}
+.retour-lien:hover{color:var(--ink);text-decoration:underline}
+
+/* Hall */
+.hall{padding-block:clamp(2.5rem,6vw,4.8rem) clamp(2rem,5vw,3.6rem)}
+.hall .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hall h1{font-size:clamp(3.2rem,9.4vw,7.2rem);font-weight:600;margin-top:.6rem;line-height:.92}
+.gilt{background:linear-gradient(100deg,var(--gilt-a),var(--gilt-b) 35%,var(--gilt-c) 55%,var(--gilt-d) 80%,var(--gilt-a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hall h1 em{display:block;font-style:italic;font-weight:500;font-size:.4em;color:var(--ink);margin-top:.45em}
+.hall .lede{margin-top:1.3rem}
+.hall .actions{margin-top:1.7rem}
+.gauge{margin-top:2rem;display:grid;gap:.5rem;max-width:30rem}
+.gauge .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.gauge .val{font-family:var(--f-display);font-size:2.3rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.bar{height:6px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar>span{position:absolute;inset:0 auto 0 0;width:var(--v,0%);background:linear-gradient(90deg,var(--gold-deco),var(--holo));transition:width .8s ease}
+.note{font-size:.88rem;color:var(--ink-soft)}
+
+/* Cadres dorés */
+.cadre{position:relative;padding:clamp(9px,1.4vw,15px);background:linear-gradient(135deg,var(--gilt-a),var(--gilt-b) 22%,var(--gilt-c) 46%,var(--gilt-d) 70%,var(--gilt-a));box-shadow:inset 0 0 0 1px rgba(60,40,10,.6),inset 0 0 0 4px rgba(255,240,200,.25),0 24px 40px -18px rgba(0,0,0,.65)}
+.cadre::after{content:"";position:absolute;inset:clamp(4px,.7vw,7px);border:1px solid rgba(70,45,10,.45);pointer-events:none}
+.cadre.fiction{background:linear-gradient(135deg,#1d4f5c,#8ff0ff 25%,#2a7f92 50%,#c6f8ff 75%,#1d4f5c)}
+.passe{background:#120e0a;padding:clamp(4px,.6vw,7px);box-shadow:inset 0 0 0 1px rgba(255,225,160,.35)}
+.cadre canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;max-width:100%}
+.tableau{position:relative}
+.hall .tableau::before{content:"";position:absolute;left:10%;right:10%;top:-18%;height:60%;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--gilt-b) 35%,transparent),transparent 70%);pointer-events:none;filter:blur(6px)}
+.cartel{background:var(--label);color:var(--label-ink);border:1px solid var(--label-line);padding:.75rem .9rem;display:grid;gap:.2rem;font-size:.9rem}
+.cartel .mono{color:var(--label-soft)}
+.cartel h3{font-size:1.3rem}
+.hall .cartel{max-width:21rem;margin:1.2rem 0 0 auto}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;padding:.1rem .4rem;border:1px solid currentColor;white-space:nowrap}
+.badge.fiction{border-style:dashed}
+.etat{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--label-soft)}
+.etat .bar{flex:1;height:4px;background:#e2d8c4}
+
+/* Mur rouge */
+.mur{background:radial-gradient(ellipse 80% 60% at 50% 0%,var(--wall),var(--wall-deep));color:var(--wall-ink);padding-block:clamp(3rem,7vw,5.5rem);border-top:10px solid var(--gilt-c);border-bottom:10px solid var(--gilt-c)}
+.mur a:not(.btn){color:var(--gilt-b)}
+.mur .eyebrow{color:var(--gilt-d)}
+.mur .lede,.mur .note{color:var(--wall-soft)}
+.mur .btn{background:var(--wall-ink);color:var(--wall-deep);border-color:var(--wall-ink)}
+.mur .btn.ghost{background:transparent;color:var(--wall-ink)}
+.mur .bar{background:color-mix(in srgb,var(--wall-ink) 25%,transparent)}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.2rem}
+.accroche{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;gap:clamp(1.8rem,3vw,2.8rem) clamp(1rem,2.4vw,2rem)}
+.accroche.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+.accroche.cinq{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.accroche.cinq{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.accroche.cinq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.oeuvre{display:grid;gap:.9rem;align-content:start}
+.ouvrir{all:unset;display:block;cursor:zoom-in}
+.ouvrir:focus-visible{outline:3px solid var(--holo-edge);outline-offset:4px}
+.oeuvre .cadre{transition:transform .4s ease}
+.ouvrir:hover .cadre{transform:translateY(-4px)}
+.oeuvre .cartel .actions{margin-top:.5rem}
+.oeuvre .cartel .btn{font-size:.85rem;padding:.55rem .9rem;background:var(--label-ink);color:var(--label);border-color:var(--label-ink)}
+.sceau{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gilt-b),var(--gilt-c) 60%,var(--gilt-a));color:#2b1d05;font-family:var(--f-display);font-weight:700;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sceau.vide{background:none;border:1px dashed currentColor;color:inherit;box-shadow:none;opacity:.6}
+
+/* Sections claires */
+section.salle{padding-block:clamp(3rem,7vw,5rem)}
+section.salle+section.salle{border-top:1px solid var(--line)}
+.panneau{align-content:start;background:var(--cartel);color:var(--cartel-ink);border:1px solid var(--line);padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem}
+.panneau h3{font-size:clamp(1.5rem,3vw,2rem)}
+.deux{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,2rem);margin-top:2rem}
+.choix{display:grid;gap:.6rem}
+.choix button{font:inherit;text-align:left;padding:.85rem 1rem;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.choix button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.choix button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.choix button.ko{border-color:var(--ko);box-shadow:inset 0 0 0 2px var(--ko)}
+.choix.duo{grid-template-columns:1fr 1fr}
+.choix.duo button{font-weight:700;display:grid;gap:.15rem}
+.choix.duo small{font-weight:400;font-size:.8rem;color:var(--ink-soft)}
+.choix button:disabled{cursor:default}
+.verdict{font-weight:700}.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem}
+.puces button{font:inherit;font-size:.92rem;padding:.5rem .95rem;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.puces button[aria-pressed="true"]{background:var(--ink);color:var(--marble);border-color:var(--ink)}
+.cases{display:grid;gap:.45rem}
+.cases label{display:flex;gap:.6rem;align-items:center;cursor:pointer}
+.cases input{width:1.1rem;height:1.1rem;accent-color:var(--gold)}
+.jauge-ram{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.jauge-ram span{height:22px;border:1px solid var(--line)}
+.jauge-ram span.on{background:var(--gold-deco);border-color:var(--gold-deco)}
+.jauge-ram.trop span.on{background:var(--ko);border-color:var(--ko)}
+textarea,input[type=text]{font:inherit;width:100%;background:var(--marble);color:var(--ink);border:1px solid var(--line);padding:.7rem}
+label.lab{font-weight:700;font-size:.95rem}
+kbd{font-family:var(--f-mono);font-size:.8em;border:1px solid var(--line);padding:0 .3em}
+.suivant{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+
+/* Passeport */
+.passeport{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid var(--line);background:var(--cartel);margin-top:2rem}
+.passeport .cover{background:linear-gradient(160deg,var(--wall),var(--wall-deep));color:var(--wall-ink);padding:clamp(1.4rem,4vw,2.4rem);display:grid;gap:1rem;align-content:space-between;min-height:22rem}
+.passeport .cover h3{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.08em}
+.passeport .cover .eyebrow{color:var(--gilt-d)}
+.passeport .cover input{background:transparent;color:var(--wall-ink);border:0;border-bottom:1px solid var(--gilt-d);font-family:var(--f-display);font-size:1.6rem;padding:.2rem 0}
+.passeport .cover label{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wall-soft)}
+.passeport .pages{padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1.4rem}
+.tampons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tampon{border:1px dashed var(--line);padding:.9rem;display:grid;gap:.4rem;justify-items:start}
+.tampon.ok{border-style:solid;border-color:var(--gold-deco)}
+.succes{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.succes li{display:flex;gap:.6rem;align-items:baseline}
+.succes .mono{min-width:5.5rem}
+
+/* Certificat */
+.diplome{margin-top:2rem;background:var(--label);color:var(--label-ink);padding:clamp(10px,1.6vw,16px);background-clip:padding-box;border:clamp(10px,1.6vw,16px) solid transparent;border-image:linear-gradient(135deg,var(--gilt-a),var(--gilt-b),var(--gilt-c),var(--gilt-d),var(--gilt-a)) 1;text-align:center}
+.diplome .in{border:1px solid var(--label-line);padding:clamp(1.4rem,5vw,3.4rem);display:grid;gap:.9rem;justify-items:center}
+.diplome h3{font-size:clamp(2.4rem,7vw,4.4rem);font-style:italic;font-weight:500}
+.diplome .profil{font-family:var(--f-display);font-size:1.7rem;font-weight:700;color:#7a5c14}
+.diplome .sceaux{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+
+/* Frise */
+.frise{margin-top:2.4rem;position:relative;height:72px}
+.frise .axe{position:absolute;left:0;right:0;top:30px;height:1px;background:color-mix(in srgb,var(--wall-ink) 40%,transparent)}
+.frise .maintenant{position:absolute;top:6px;bottom:8px;width:0;border-left:1px dashed var(--holo-edge)}
+.frise .maintenant span{position:absolute;left:6px;top:-4px;white-space:nowrap;color:var(--holo-edge)}
+.frise .an{position:absolute;top:44px;transform:translateX(-50%);color:var(--wall-soft)}
+.frise button{position:absolute;top:23px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--gilt-b);background:var(--wall-deep);padding:0;cursor:pointer}
+.frise button.fiction{border-style:dashed;border-color:var(--holo-edge)}
+.frise button.vu{background:var(--gilt-d)}
+.frise button.fiction.vu{background:var(--holo-edge)}
+
+/* Données */
+.onglets{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:2rem}
+.onglets button{font:inherit;font-size:.9rem;padding:.55rem 1rem;border:1px solid var(--line);background:var(--cartel);color:var(--ink);cursor:pointer}
+.onglets button[aria-selected="true"]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.graph{margin-top:1.2rem}
+.graph .titre{font-family:var(--f-display);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:600}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:520px;height:auto}
+.chart svg text{font-family:var(--f-mono);font-size:11px;fill:var(--ink-soft)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .reel{fill:none;stroke:var(--gold);stroke-width:2.5}
+.chart .pt{fill:var(--gold)}
+.chart .proj{fill:none;stroke:var(--holo);stroke-width:2;stroke-dasharray:6 5}
+.chart .bande{fill:var(--holo);opacity:.14}
+.chart .auj{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.chart svg .lab{fill:var(--ink);font-weight:600}
+.legende{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.85rem;color:var(--ink-soft)}
+.legende i{display:inline-block;width:22px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:.4rem}
+.legende i.p{border-top:2px dashed var(--holo)}
+details summary{cursor:pointer;font-size:.9rem}
+details table{border-collapse:collapse;margin-top:.6rem;font-variant-numeric:tabular-nums;font-size:.88rem}
+details td,details th{border:1px solid var(--line);padding:.25rem .6rem;text-align:right}
+
+/* Atelier */
+.atelier{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.6rem,4vw,3.5rem);margin-top:2.4rem;align-items:start}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:0;font-size:.92rem}
+.fiche dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding-top:.25rem}
+.fiche dd{margin:0}
+.jumeau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.capteur{display:grid;gap:.25rem}
+.capteur .l{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem}
+.capteur output{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600}
+.capteur input{width:100%;accent-color:var(--gold)}
+.capteur.alerte output{color:var(--ko)}
+.statut{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.92rem}
+.led{width:12px;height:12px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.led.alerte{background:var(--ko);box-shadow:0 0 0 3px color-mix(in srgb,var(--ko) 25%,transparent)}
+.spark{width:100%;height:46px;display:block}
+.spark path{fill:none;stroke:var(--holo);stroke-width:2}
+.spark .aire{fill:var(--holo);opacity:.12;stroke:none}
+.grand-chiffre{font-family:var(--f-display);font-size:2.4rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+
+/* Annexes */
+.annexes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2rem}
+.annexe{display:grid;gap:.6rem;border-top:3px solid var(--gold-deco);padding-top:1rem}
+.annexe h3{font-size:1.6rem}
+
+/* Crédits */
+.credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.4rem);margin-top:2rem}
+.credits h3{margin-bottom:.5rem}
+.credits ul{margin:0;padding-left:1.1rem;display:grid;gap:.3rem}
+.credits p+p{margin-top:.6rem}
+footer.pied{border-top:1px solid var(--line);padding-block:1.6rem 2.4rem;color:var(--ink-soft);font-size:.88rem}
+footer.pied .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* Fenêtre */
+dialog.vue{border:0;padding:0;background:var(--cartel);color:var(--cartel-ink);width:min(60rem,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}
+dialog.vue::backdrop{background:rgba(10,6,4,.8)}
+.vue .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.6rem;padding:clamp(1rem,3vw,2rem)}
+.vue .txt{display:grid;gap:.8rem;align-content:start}
+.vue h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.vue .fermer{position:sticky;top:0;float:right;margin:.6rem .6rem 0 0;font:inherit;background:var(--cartel);color:var(--ink);border:1px solid var(--line);padding:.3rem .7rem;cursor:pointer;z-index:2}
+
+@media (max-width:1000px){.accroche.trois{grid-template-columns:repeat(2,minmax(0,1fr))}.credits,.annexes{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+  .hall .wrap,.atelier,.vue .in,.passeport,.deux{grid-template-columns:minmax(0,1fr)}
+  .hall .cartel{margin-left:0}
+  nav.main{order:3;width:100%;margin-left:0}
+}
+@media (max-width:560px){.jumeau,.credits,.annexes,.accroche.trois{grid-template-columns:minmax(0,1fr)}.tampons{grid-template-columns:1fr 1fr}.frise .an:nth-of-type(even){display:none}.choix.duo{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+:root[data-motion="off"] *,.eco *{transition:none!important;animation:none!important}
+@media print{header.top,footer.pied,.btn,.actions,.retour-lien{display:none!important}body{background:#fff;color:#000}}
+/* ---------- ORA, guide-mascotte ---------- */
+.ora{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;pointer-events:none}
+.ora>*{pointer-events:auto}
+.ora-btn{position:relative;width:72px;height:72px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.ora-btn svg{width:100%;height:100%;display:block;animation:ora-flotte 5s ease-in-out infinite}
+.ora-btn:focus-visible{outline:3px solid var(--holo);outline-offset:3px}
+.ora-btn .pastille{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:var(--holo-edge);border:2px solid var(--wall-deep);transform:scale(0);transition:transform .3s}
+.ora-btn.a-dire .pastille{transform:scale(1)}
+@keyframes ora-flotte{50%{transform:translateY(-4px)}}
+.ora-bulle{width:min(340px,calc(100vw - 32px));background:var(--label);color:var(--label-ink);border:1px solid var(--gold-deco);box-shadow:0 0 0 4px var(--label),0 0 0 5px var(--gold-deco),0 18px 40px rgba(0,0,0,.35);padding:1rem 1.1rem 1.05rem;font-size:.95rem;line-height:1.45;max-height:min(70vh,560px);overflow:auto}
+.ora-bulle[hidden]{display:none}
+.ora-tete{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;border-bottom:1px solid var(--label-line);padding-bottom:.45rem;margin-bottom:.6rem}
+.ora-tete strong{font-family:var(--f-display);font-size:1.35rem;font-weight:600;letter-spacing:.04em}
+.ora-tete .mono{font-size:.7rem;color:var(--label-soft);text-transform:uppercase;letter-spacing:.08em}
+.ora-x{background:none;border:0;font-size:1.3rem;line-height:1;color:var(--label-ink);cursor:pointer;padding:.15rem .35rem;min-width:32px;min-height:32px}
+.ora-txt p{margin:0 0 .55rem}
+.ora-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+.ora-actions button{font:inherit;font-size:.88rem;padding:.45rem .75rem;border:1px solid var(--gold-deco);background:var(--wall);color:var(--wall-ink);cursor:pointer;min-height:36px}
+.ora-actions button.sec{background:transparent;color:var(--label-ink)}
+.ora-actions button:focus-visible,.ora-puces button:focus-visible,.ora-x:focus-visible{outline:2px solid var(--holo);outline-offset:2px}
+.ora-puces{display:flex;flex-wrap:wrap;gap:.35rem;border-top:1px dashed var(--label-line);padding-top:.6rem}
+.ora-puces button{font:inherit;font-size:.8rem;padding:.3rem .6rem;border-radius:999px;border:1px solid var(--label-line);background:transparent;color:var(--label-ink);cursor:pointer;min-height:32px}
+.ora-puces button[aria-pressed="true"]{border-color:var(--gold-deco);background:color-mix(in srgb,var(--gold-deco) 18%,transparent)}
+.ora-bulle details{margin-top:.6rem;font-size:.82rem;color:var(--label-soft)}
+.ora-bulle summary{cursor:pointer}
+@media (max-width:700px){.ora-btn{width:52px;height:52px}.pied .wrap{padding-right:64px}}
+.ora-flamme{transform-origin:32px 40px}
+.ora.parle .ora-flamme{animation:ora-vacille .45s ease-in-out 4 alternate}
+.ora.pale .ora-flamme path:first-child{fill:#bfe3ea}.ora.pale .ora-flamme{opacity:.55}.ora.pale .ora-halo{opacity:.25}
+.ora.alerte .ora-flamme path:first-child{fill:#ff9a6b}
+@keyframes ora-vacille{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+.ora.antan .ora-btn{animation:ora-rebond .7s ease-in-out infinite}
+@keyframes ora-rebond{50%{transform:translateY(-10px) rotate(-6deg)}}
+.ora-reglages{margin-top:.7rem;font-size:.86rem}
+.ora-reglages summary,.ora-bulle details summary{font-weight:700;color:var(--label-ink)}
+.ora-lab{display:block;margin:.6rem 0 .25rem}
+.ora-reglages input[type=range]{width:100%;accent-color:var(--gold)}
+.ora-aide{font-size:.8rem;color:var(--label-soft);margin:.3rem 0 .5rem}
+.ora-antan{display:flex;gap:.45rem;align-items:flex-start;font-size:.84rem}
+.ora-txt .ora-alerte{border-left:3px solid var(--ko);padding-left:.6rem}
+:root[data-motion="off"] .ora *,.eco .ora *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ora *,.ora-btn{animation:none!important}}
+
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil">MUSÉE 2046 <small>Souvenirs</small></a>
+    <nav class="main" aria-label="Plan du musée">
+      <a href="#accueil" data-nav="accueil">Collection</a>
+      <a href="#passeport" data-nav="passeport">Passeport<span class="pass-count" id="count">0/6</span></a>
+      <a href="#frise" data-nav="frise">Frise</a>
+      <a href="#salon" data-nav="salon">Salon de jeu<span class="pass-count" id="jetons" title="Jetons de mémoire">0</span></a>
+      <a href="#expertise" data-nav="expertise">Expertise</a>
+      <a href="#donnees" data-nav="donnees">Données</a>
+      <a href="#atelier" data-nav="atelier">Atelier</a>
+    </nav>
+    <div style="position:relative">
+      <button class="a11y-btn" id="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel">Confort et sobriété</button>
+      <div class="a11y-panel" id="a11y-panel" hidden>
+        <h2>Confort de visite</h2>
+        <div class="a11y-row"><span id="l-taille">Taille du texte</span>
+          <div class="seg" role="group" aria-labelledby="l-taille">
+            <button type="button" data-size="1" aria-pressed="true" aria-label="Texte normal">A</button>
+            <button type="button" data-size="2" aria-pressed="false" aria-label="Texte grand">A+</button>
+            <button type="button" data-size="3" aria-pressed="false" aria-label="Texte très grand">A++</button>
+          </div></div>
+        <div class="a11y-row"><span id="l-theme">Ambiance</span>
+          <div class="seg" role="group" aria-labelledby="l-theme">
+            <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-theme-set="light" aria-pressed="false">Jour</button>
+            <button type="button" data-theme-set="dark" aria-pressed="false">Nuit</button>
+          </div></div>
+        <div class="a11y-row"><label for="opt-contraste">Contraste renforcé</label><input type="checkbox" id="opt-contraste"></div>
+        <div class="a11y-row"><label for="opt-mouvement">Couper les animations</label><input type="checkbox" id="opt-mouvement"></div>
+        <div class="a11y-row"><label for="opt-eco">Mode éco (tableaux allégés, aucune animation)</label><input type="checkbox" id="opt-eco"></div>
+        <div class="a11y-row"><label for="opt-son">Son à chaque fragment</label><input type="checkbox" id="opt-son"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+
+<footer class="pied"><div class="wrap"><span>Souvenirs de 2046 · Nuit de l'Info 2026 · Licence MIT · <a href="#credits">Crédits et sources</a></span><span>Les archives de 2046 sont des fictions, distinguées des faits historiques.</span></div></footer>
+<aside class="ora" id="ora" aria-label="ORA, guide du musée">
+  <div class="ora-bulle" id="ora-bulle" hidden>
+    <div class="ora-tete"><div><strong>ORA</strong> <span class="mono">Lanterne-guide</span></div><button type="button" class="ora-x" id="ora-x" aria-label="Réduire ORA (Échap)">–</button></div>
+    <div class="ora-txt" id="ora-txt" aria-live="polite"></div>
+    <div class="ora-puces" role="group" aria-label="Demander à ORA">
+      <button type="button" data-ora="ici">Que faire ici ?</button><button type="button" data-ora="emmene">Emmène-moi</button><button type="button" data-ora="ou">Où en suis-je ?</button>
+    </div>
+    <details class="ora-reglages" id="ora-reglages"><summary>Réglages d'ORA</summary>
+      <label class="ora-lab" for="ora-niv">Discrète ↔ Bavarde : <strong id="ora-niv-txt">Normale</strong></label>
+      <input type="range" id="ora-niv" min="0" max="3" step="1" value="2" aria-describedby="ora-niv-aide">
+      <p class="ora-aide" id="ora-niv-aide">Silencieuse : ne parle que si vous cliquez. Discrète : erreurs et alertes. Normale : + arrivées en salle et réussites. Bavarde : + relance après une minute sans action.</p>
+      <div class="ora-actions"><button type="button" class="sec" data-ora="mute1">Se taire 1 h</button><button type="button" class="sec" data-ora="mute">Se taire pour de bon</button></div>
+      <label class="ora-antan"><input type="checkbox" id="ora-antan"> Mode d'antan (volontairement insistant, pour comparer)</label>
+    </details>
+    <details><summary>Comment ORA décide</summary><p style="margin:.4rem 0 0">ORA ne lit que la page où vous êtes et votre progression gardée sur cet appareil : vitrines ouvertes, fragments, jetons, capteur du Gardien. Des règles simples choisissent le conseil le plus utile. Pas d'IA générative, rien n'est envoyé. Raccourcis : Alt+O pour ouvrir ou fermer, Échap pour réduire.</p></details>
+  </div>
+  <button type="button" class="ora-btn" id="ora-btn" aria-expanded="false" aria-controls="ora-bulle" aria-keyshortcuts="Alt+O" aria-label="ORA, la lanterne-guide : ouvrir (Alt+O)">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ora-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d98e"/><stop offset=".5" stop-color="#b8923a"/><stop offset="1" stop-color="#6e4f14"/></linearGradient><radialGradient id="ora-halo" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#63e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#63e6ff" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="32" cy="36" r="26" fill="url(#ora-halo)" class="ora-halo"/>
+      <path d="M26 6a6 6 0 0 1 12 0" fill="none" stroke="url(#ora-or)" stroke-width="2.4"/>
+      <path d="M22 9h20l3 6H19z" fill="url(#ora-or)"/>
+      <path d="M20 15h24l-2 34H22z" fill="#0f1a1d" fill-opacity=".72" stroke="url(#ora-or)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M32 15v34M21 32h22" stroke="#e3c46d" stroke-width=".7" opacity=".55"/>
+      <g class="ora-flamme"><path d="M32 22c5 6 7 10 5 15a5.4 5.4 0 0 1-10 0c-2-5 1-8 3-11 0 3 1 5 2 5 1-3 0-6 0-9z" fill="#63e6ff"/><path d="M32 30c2 3 3 5 2 7a2.3 2.3 0 0 1-4 0c-1-2 1-4 2-7z" fill="#e8fbff"/></g>
+      <g class="ora-yeux" fill="#0f1a1d"><circle cx="29.6" cy="35.2" r="1"/><circle cx="34.4" cy="35.2" r="1"/></g>
+      <path d="M19 49h26l-3 6H22z" fill="url(#ora-or)"/><path d="M24 55h16" stroke="#6e4f14" stroke-width="2"/>
+    </svg><span class="pastille" aria-hidden="true"></span></button>
+</aside>
+
+
+<dialog class="vue" id="vue" aria-labelledby="vue-titre">
+  <button class="fermer" type="button" id="vue-fermer">Fermer</button>
+  <div class="in" id="vue-in"></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const tok=n=>getComputedStyle(root).getPropertyValue(n).trim();
+function rgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=v=>Math.round(v*100);
+const TAU=Math.PI*2;
+function line(c,a,b,x2,y2){c.beginPath();c.moveTo(a,b);c.lineTo(x2,y2);c.stroke()}
+function circ(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,TAU);fill?c.fill():c.stroke()}
+const M={
+ capside(c,w,h,r,s){const cx=w/2,cy=h/2,R=h*.33;c.lineWidth=1.4*s;circ(c,cx,cy,R);circ(c,cx,cy,R*1.06);
+  for(let k=0;k<6;k++){const a=k/6*TAU-Math.PI/2,b=(k+.5)/6*TAU-Math.PI/2;line(c,cx+Math.cos(a)*R,cy+Math.sin(a)*R,cx+Math.cos(b)*R*.55,cy+Math.sin(b)*R*.55);line(c,cx,cy,cx+Math.cos(b)*R*.55,cy+Math.sin(b)*R*.55)}
+  for(let k=1;k<=4;k++){const n=6*k;for(let i=0;i<n;i++){const a=i/n*TAU+k;const rr=k*R/4.6;c.globalAlpha=.85;c.lineWidth=1*s;circ(c,cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,3.2*s);}}
+  c.globalAlpha=.35;for(let i=0;i<70;i++){const a=r()*TAU,d=R*1.25+r()*h*.2;circ(c,cx+Math.cos(a)*d,cy+Math.sin(a)*d,.9*s,true)}c.globalAlpha=1},
+ genome(c,w,h,r,s){const cx=w/2,cy=h/2,R=h*.36;c.lineWidth=.8*s;circ(c,cx,cy,R*.82);circ(c,cx,cy,R*.62);
+  for(let i=0;i<140;i++){const a=i/140*TAU;circ(c,cx+Math.cos(a)*R,cy+Math.sin(a)*R,(1+r()*2.2)*s,true)}
+  c.lineWidth=5*s;for(let g=0;g<9;g++){const a=r()*TAU,l=.15+r()*.4;c.globalAlpha=.5+r()*.4;c.beginPath();c.arc(cx,cy,R*.72,a,a+l);c.stroke()}
+  c.globalAlpha=.5;c.lineWidth=.6*s;for(let i=0;i<72;i++){const a=i/72*TAU;line(c,cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88,cx+Math.cos(a)*R*.94,cy+Math.sin(a)*R*.94)}c.globalAlpha=1},
+ traces(c,w,h,r,s){const cx=w/2,cy=h/2;c.lineWidth=.6*s;c.globalAlpha=.3;[.1,.2,.38,.47].forEach(k=>circ(c,cx,cy,h*k));
+  c.globalAlpha=.8;for(let i=0;i<64;i++){const a=i/64*TAU,e=r();c.lineWidth=2*s;line(c,cx+Math.cos(a)*h*.39,cy+Math.sin(a)*h*.39,cx+Math.cos(a)*h*(.39+e*e*.08),cy+Math.sin(a)*h*(.39+e*e*.08))}
+  for(let i=0;i<46;i++){const a=r()*TAU,L2=h*(.15+r()*.27),k=(r()-.5)*1.4;c.globalAlpha=.35+r()*.4;c.lineWidth=.7*s;c.beginPath();c.moveTo(cx,cy);c.quadraticCurveTo(cx+Math.cos(a+k)*L2*.5,cy+Math.sin(a+k)*L2*.5,cx+Math.cos(a)*L2,cy+Math.sin(a)*L2);c.stroke()}
+  c.globalAlpha=1;c.lineWidth=2.2*s;[.4,2.3].forEach(a=>{line(c,cx,cy,cx+Math.cos(a)*h*.47,cy+Math.sin(a)*h*.47)});c.setLineDash([6*s,4*s]);[3.6,5.5].forEach(a=>line(c,cx,cy,cx+Math.cos(a)*h*.47,cy+Math.sin(a)*h*.47));c.setLineDash([]);circ(c,cx,cy,3*s,true)},
+ helice(c,w,h,r,s){const cy=h/2,A=h*.2,k=TAU/(w*.34),x0=w*.07,x1=w*.93,g0=w*.46,g1=w*.56;
+  for(let p=0;p<2;p++){c.lineWidth=2.2*s;c.beginPath();let on=false;for(let x=x0;x<=x1;x+=2){const y=cy+(p?-1:1)*A*Math.sin(x*k);if(x>g0&&x<g1){on=false;continue}on?c.lineTo(x,y):c.moveTo(x,y);on=true}c.stroke()}
+  c.lineWidth=1.1*s;for(let x=x0+4;x<x1;x+=9*s){if(x>g0-3&&x<g1+3)continue;const y1=cy+A*Math.sin(x*k),y2=cy-A*Math.sin(x*k);c.globalAlpha=.55;line(c,x,y1,x,y2)}c.globalAlpha=1;
+  const gx=(g0+g1)/2;c.lineWidth=1.6*s;line(c,gx-h*.05,cy-h*.36,gx+h*.012,cy-h*.02);line(c,gx+h*.05,cy-h*.36,gx-h*.012,cy-h*.02);circ(c,gx-h*.07,cy-h*.4,h*.035);circ(c,gx+h*.07,cy-h*.4,h*.035)},
+ comete(c,w,h,r,s){function lobe(x,y,rx,ry,rot){c.beginPath();for(let i=0;i<=48;i++){const a=i/48*TAU,j=1+.07*Math.sin(3*a+rot*5)+(r()-.5)*.05;const px=Math.cos(a)*rx*j,py=Math.sin(a)*ry*j;const X=x+px*Math.cos(rot)-py*Math.sin(rot),Y=y+px*Math.sin(rot)+py*Math.cos(rot);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath()}
+  c.globalAlpha=.6;for(let i=0;i<60;i++)circ(c,r()*w,r()*h,.8*s,true);c.globalAlpha=1;
+  c.save();lobe(w*.44,h*.58,w*.2,h*.17,-.3);lobe(w*.62,h*.37,w*.11,h*.1,.4);c.clip();c.lineWidth=.8*s;for(let d=-h;d<w+h;d+=4*s)line(c,d,0,d-h,h);c.restore();
+  c.lineWidth=1.8*s;lobe(w*.44,h*.58,w*.2,h*.17,-.3);c.stroke();lobe(w*.62,h*.37,w*.11,h*.1,.4);c.stroke();
+  c.globalAlpha=.45;c.lineWidth=.8*s;for(let i=0;i<9;i++){const x=w*(.55+r()*.14),y=h*(.28+r()*.05);line(c,x,y,x+w*.2+r()*w*.1,y-h*.25-r()*h*.1)}c.globalAlpha=1;
+  c.setLineDash([4*s,4*s]);c.beginPath();c.moveTo(w*.06,h*.12);c.quadraticCurveTo(w*.2,h*.15,w*.33,h*.45);c.stroke();c.setLineDash([]);c.strokeRect(w*.325,h*.44,7*s,7*s);line(c,w*.325,h*.44+7*s,w*.315,h*.44+11*s);line(c,w*.325+7*s,h*.44+7*s,w*.335+7*s,h*.44+11*s)},
+ globe(c,w,h,r,s){const cx=w/2,cy=h*.54,R=h*.34;c.lineWidth=1.6*s;circ(c,cx,cy,R);c.lineWidth=.8*s;
+  for(let k=1;k<6;k++){c.beginPath();c.ellipse(cx,cy,Math.abs(R*Math.cos(k/6*Math.PI/2))*.999,R,0,0,TAU);c.globalAlpha=.7;c.stroke()}
+  for(let k=-2;k<=2;k++){const y=cy+k*R*.36;const half=Math.sqrt(Math.max(0,R*R-(y-cy)**2));line(c,cx-half,y,cx+half,y)}c.globalAlpha=1;
+  c.lineWidth=2*s;c.beginPath();c.arc(cx,cy,R+16*s,-Math.PI*.85,-Math.PI*.15);c.stroke();
+  for(let i=0;i<=10;i++){const a=-Math.PI*.85+i/10*Math.PI*.7;c.lineWidth=(i%5?1:2)*s;line(c,cx+Math.cos(a)*(R+16*s),cy+Math.sin(a)*(R+16*s),cx+Math.cos(a)*(R+(i%5?22:26)*s),cy+Math.sin(a)*(R+(i%5?22:26)*s))}
+  const am=-Math.PI*.85+.42*Math.PI*.7;circ(c,cx+Math.cos(am)*(R+16*s),cy+Math.sin(am)*(R+16*s),4*s,true)},
+ chirp(c,w,h,r,s){const x0=w*.06,x1=w*.94;c.globalAlpha=.18;c.lineWidth=.6*s;for(let x=x0;x<=x1;x+=w*.04)line(c,x,h*.12,x,h*.88);c.globalAlpha=1;
+  for(let copy=0;copy<5;copy++){const off=(copy-2)*h*.13,al=copy===2?1:.28;c.globalAlpha=al;c.lineWidth=(copy===2?2:1)*s;c.beginPath();let ph=0;for(let i=0;i<=600;i++){const t=i/600,x=x0+(x1-x0)*t;const f=3+60*Math.pow(t,4);ph+=f/600*TAU;let a=(.08+.92*Math.pow(t/.86,3))*h*.17;if(t>.86)a=h*.17*Math.exp(-(t-.86)*40);const y=h/2+off+Math.sin(ph)*a*(copy===2?1:.6);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1},
+ anneau(c,w,h,r,s){const cx=w/2,cy=h/2;for(let rr=h*.12;rr<h*.44;rr+=1.3*s){const g=Math.exp(-Math.pow((rr-h*.27)/(h*.06),2));for(let k=0;k<72;k++){const a=k/72*TAU;const b=.35+.65*(1+Math.sin(a))/2;c.globalAlpha=Math.min(1,g*b*(.55+r()*.45));c.lineWidth=1.1*s;c.beginPath();c.arc(cx,cy,rr,a,a+TAU/72+.01);c.stroke()}}
+  c.globalAlpha=.5;for(let i=0;i<120;i++){const a=r()*TAU,d=h*(.45+r()*.3);circ(c,cx+Math.cos(a)*d*1.3,cy+Math.sin(a)*d,.7*s,true)}c.globalAlpha=1},
+ pli(c,w,h,r,s){let x=w*.5,y=h*.5,a=r()*TAU,va=0;const pts=[];for(let i=0;i<260;i++){va+=(r()-.5)*.35;va*=.9;a+=va;x+=Math.cos(a)*3.2*s;y+=Math.sin(a)*3.2*s;if(x<w*.12||x>w*.88)a=Math.PI-a;if(y<h*.14||y>h*.86)a=-a;pts.push([x,y])}
+  c.lineJoin="round";c.lineCap="round";[[6,.25],[2.4,1]].forEach(([lw,al])=>{c.lineWidth=lw*s;c.globalAlpha=al;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()});
+  c.globalAlpha=.9;c.lineWidth=1.2*s;for(let k=0;k<4;k++){const p=pts[30+k*55|0];for(let j=0;j<6;j++){c.beginPath();c.ellipse(p[0]+j*3.2*s,p[1],4*s,7*s,0,0,TAU);c.stroke()}}c.globalAlpha=1},
+ arn(c,w,h,r,s){const cy=h*.56,k=TAU/(w*.42);c.lineWidth=2*s;c.beginPath();for(let x=w*.05;x<=w*.95;x+=2){const y=cy+h*.1*Math.sin(x*k);x>w*.05?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+  const L4=[6,10,14,18];c.lineWidth=1.4*s;for(let x=w*.07;x<w*.94;x+=7*s){const y=cy+h*.1*Math.sin(x*k);line(c,x,y,x,y-L4[r()*4|0]*s)}
+  const lx=w*.5,ly=h*.38,R=h*.2;c.lineWidth=1*s;for(let i=0;i<44;i++){const a=i/44*TAU;circ(c,lx+Math.cos(a)*R,ly+Math.sin(a)*R,3*s,true);line(c,lx+Math.cos(a)*R,ly+Math.sin(a)*R,lx+Math.cos(a)*(R-9*s),ly+Math.sin(a)*(R-9*s))}c.globalAlpha=.4;circ(c,lx,ly,R*.55);c.globalAlpha=1},
+ miroir(c,w,h,r,s){const cx=w/2,cy=h*.55,a=h*.088;const hexes=[];for(let q=-2;q<=2;q++)for(let rr=-2;rr<=2;rr++){const d=Math.max(Math.abs(q),Math.abs(rr),Math.abs(-q-rr));if(d===0||d>2)continue;hexes.push([cx+a*1.5*q,cy+a*Math.sqrt(3)*(rr+q/2)])}
+  hexes.forEach(([x,y])=>{c.beginPath();for(let i=0;i<6;i++){const t=i/6*TAU;const X=x+Math.cos(t)*a*.94,Y=y+Math.sin(t)*a*.94;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.globalAlpha=.16;c.fill();c.globalAlpha=1;c.lineWidth=1.3*s;c.stroke();c.save();c.clip();c.globalAlpha=.35;c.lineWidth=.6*s;for(let d=-a;d<a;d+=3*s)line(c,x+d-a,y-a,x+d+a,y+a);c.restore();c.globalAlpha=1});
+  c.lineWidth=1.2*s;const top=[cx,cy-a*4.3];line(c,cx-a*2.6,cy+a*1.2,top[0],top[1]);line(c,cx+a*2.6,cy+a*1.2,top[0],top[1]);line(c,cx,cy+a*2.6,top[0],top[1]);circ(c,top[0],top[1],a*.32)},
+ faisceaux(c,w,h,r,s){const cx=w/2,cy=h/2;for(let i=0;i<48;i++){const up=i<24,j=i%24;const ang=(up?-Math.PI/2:Math.PI/2)+((j/23)-.5)*1.9;const d=Math.max(w,h);c.globalAlpha=.25+((j%3)?0:.35);c.lineWidth=(j%3?.7:1.4)*s;line(c,cx+Math.cos(ang)*d,cy+Math.sin(ang)*d,cx+Math.cos(ang)*h*.07,cy+Math.sin(ang)*h*.07)}
+  c.globalAlpha=1;c.lineWidth=1.6*s;c.strokeRect(cx-w*.03,cy-h*.06,w*.06,h*.12);const g=c.createRadialGradient(cx,cy,0,cx,cy,h*.12);g.addColorStop(0,c.strokeStyle);g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;circ(c,cx,cy,h*.12,true)},
+ reseau(c,w,h,r,s){const N=[];for(let i=0;i<30;i++)N.push([w*(.08+r()*.84),h*(.12+r()*.76)]);c.lineWidth=.8*s;c.globalAlpha=.55;N.forEach((p,i)=>{const d=N.map((q,j)=>[j,(q[0]-p[0])**2+(q[1]-p[1])**2]).sort((a,b)=>a[1]-b[1]);[1,2].forEach(k=>line(c,p[0],p[1],N[d[k][0]][0],N[d[k][0]][1]))});c.globalAlpha=1;N.forEach(p=>circ(c,p[0],p[1],2.4*s,true));
+  c.lineWidth=3*s;c.beginPath();c.moveTo(w*.1,h*.85);c.bezierCurveTo(w*.4,h*.7,w*.55,h*.4,w*.9,h*.15);c.stroke();const sx=w*.2,sy=h*.24;c.lineWidth=1.4*s;circ(c,sx,sy,h*.07);for(let i=0;i<16;i++){const a=i/16*TAU;line(c,sx+Math.cos(a)*h*.09,sy+Math.sin(a)*h*.09,sx+Math.cos(a)*h*.13,sy+Math.sin(a)*h*.13)}},
+ mars(c,w,h,r,s){c.globalAlpha=.6;for(let i=0;i<70;i++)circ(c,r()*w,r()*h*.6,.8*s,true);c.globalAlpha=1;const cx=w*.72,cy=h*1.02,R=h*.62;c.save();c.beginPath();c.arc(cx,cy,R,0,TAU);c.clip();c.lineWidth=.7*s;for(let y=cy-R;y<cy+R;y+=4*s){c.globalAlpha=.35+.5*((y-(cy-R))/(2*R));line(c,cx-R,y,cx+R,y)}c.restore();c.globalAlpha=1;c.lineWidth=1.8*s;circ(c,cx,cy,R);
+  c.setLineDash([5*s,5*s]);c.lineWidth=1*s;c.beginPath();c.ellipse(cx,cy,R*1.35,R*.55,-.25,Math.PI*1.05,Math.PI*1.55);c.stroke();c.setLineDash([]);
+  const px=w*.32,py=h*.3;c.lineWidth=1.4*s;c.beginPath();c.moveTo(px,py-10*s);c.lineTo(px-7*s,py+6*s);c.lineTo(px+7*s,py+6*s);c.closePath();c.stroke();c.setLineDash([2*s,4*s]);line(c,px,py+8*s,w*.45,h*.52);c.setLineDash([])},
+ signes(c,w,h,r,s){const cols=28,rows=19;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const x=w*(.06+.88*i/(cols-1)),y=h*(.08+.84*j/(rows-1));const v=(Math.sin(i*.45+j*.2)+Math.sin(j*.55-i*.15+1.3))/2;circ(c,x,y,Math.max(.4,(v+1)*1.9)*s,true)}
+  c.lineWidth=2*s;c.beginPath();for(let x=w*.06;x<=w*.94;x+=2){const t=(x-w*.06)/(w*.88);const y=h*.5+Math.sin(t*TAU*3)*h*.16*Math.sin(t*Math.PI);x>w*.06?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()},
+ spirale(c,w,h,r,s){const cx=w/2,cy=h/2;for(let i=0;i<170;i++){const a=i*.37,d=4*s+i*.92*s;const x=cx+Math.cos(a)*d*1.25,y=cy+Math.sin(a)*d;if(x<8||x>w-8||y<8||y>h-8)continue;c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.35+.65*(1-i/170);c.lineWidth=.9*s;const sz=(3+i*.05)*s;c.strokeRect(-sz,-sz*.7,sz*2,sz*1.4);c.restore()}c.globalAlpha=1;circ(c,cx,cy,5*s,true)}
+};
+
+/* ---------- Motifs supplémentaires ---------- */
+Object.assign(M,{
+ station(c,w,h,r,s){const cy=h*.5;c.globalAlpha=.6;for(let i=0;i<60;i++)circ(c,r()*w,r()*h,.7*s,true);c.globalAlpha=1;c.lineWidth=2*s;line(c,w*.1,cy,w*.9,cy);c.lineWidth=.8*s;for(let x=w*.1;x<w*.9;x+=10*s){line(c,x,cy-4*s,x+10*s,cy+4*s);line(c,x,cy+4*s,x+10*s,cy-4*s)}
+  [.16,.3,.7,.84].forEach(k=>[-1,1].forEach(d=>{const x=w*k-w*.05,y=d<0?cy-h*.36:cy+h*.06;c.lineWidth=1.2*s;c.strokeRect(x,y,w*.1,h*.3);c.save();c.beginPath();c.rect(x,y,w*.1,h*.3);c.clip();c.lineWidth=.5*s;c.globalAlpha=.6;for(let yy=y;yy<y+h*.3;yy+=4*s)line(c,x,yy,x+w*.1,yy);for(let xx=x;xx<x+w*.1;xx+=w*.025)line(c,xx,y,xx,y+h*.3);c.restore();c.globalAlpha=1;line(c,w*k,cy,w*k,d<0?y+h*.3:y)}));
+  c.lineWidth=1.4*s;[[.44,.1],[.52,.08],[.58,.06]].forEach(([k,rr])=>{c.beginPath();c.ellipse(w*k,cy,w*.035,h*rr,0,0,TAU);c.stroke()})},
+ vagues(c,w,h,r,s){for(let k=0;k<16;k++){const y0=h*(.18+k*.045),amp=(2+k*.9)*s,f=.018+k*.0015,ph=r()*TAU;c.globalAlpha=.3+k/16*.7;c.lineWidth=(.6+k*.08)*s;c.beginPath();for(let x=w*.05;x<=w*.95;x+=3){const y=y0+Math.sin(x*f/s+ph)*amp;x>w*.05?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1;for(let i=0;i<7;i++){const x=w*(.15+r()*.7),y=h*(.3+r()*.5);circ(c,x,y,3.5*s);line(c,x,y-3.5*s,x,y-12*s)}},
+ panneaux(c,w,h,r,s){const sx=w*.8,sy=h*.2;c.lineWidth=1.4*s;circ(c,sx,sy,h*.07);for(let i=0;i<20;i++){const a=i/20*TAU;line(c,sx+Math.cos(a)*h*.09,sy+Math.sin(a)*h*.09,sx+Math.cos(a)*h*(i%2?.12:.15),sy+Math.sin(a)*h*(i%2?.12:.15))}
+  for(let row=0;row<3;row++){const y=h*(.45+row*.16),sc=.75+row*.18;for(let col=0;col<4;col++){const x=w*(.08+col*.22)+row*8*s,pw=w*.18*sc,ph=h*.1*sc;c.beginPath();c.moveTo(x,y);c.lineTo(x+pw,y);c.lineTo(x+pw-8*s,y+ph);c.lineTo(x-8*s,y+ph);c.closePath();c.lineWidth=1.1*s;c.stroke();c.save();c.clip();c.globalAlpha=.55;c.lineWidth=.5*s;for(let k=1;k<4;k++)line(c,x+pw*k/4,y,x+pw*k/4-8*s,y+ph);line(c,x-4*s,y+ph/2,x+pw-4*s,y+ph/2);c.restore();c.globalAlpha=1}}},
+ foret(c,w,h,r,s){for(let layer=0;layer<3;layer++){const base=h*(.55+layer*.15);c.globalAlpha=.4+layer*.3;c.lineWidth=(.7+layer*.4)*s;line(c,0,base,w,base);for(let i=0;i<14-layer*3;i++){const x=r()*w,th=h*(.12+r()*.12)*(1+layer*.3),tw=th*.35;c.beginPath();c.moveTo(x,base-th);c.lineTo(x-tw,base);c.lineTo(x+tw,base);c.closePath();c.stroke();line(c,x,base-th*.7,x,base)}}c.globalAlpha=1;c.lineWidth=1.2*s;c.beginPath();c.moveTo(w*.05,h*.9);c.bezierCurveTo(w*.35,h*.8,w*.6,h*.98,w*.95,h*.86);c.stroke()},
+ velo(c,w,h,r,s){const y=h*.62,R=h*.17,x1=w*.3,x2=w*.7;[x1,x2].forEach(x=>{c.lineWidth=1.8*s;circ(c,x,y,R);c.lineWidth=.5*s;for(let i=0;i<24;i++){const a=i/24*TAU;line(c,x,y,x+Math.cos(a)*R,y+Math.sin(a)*R)}});
+  c.lineWidth=2*s;const p=[w*.47,y],seat=[w*.43,y-R*1.3],bar=[w*.64,y-R*1.4];line(c,x1,y,p[0],p[1]);line(c,p[0],p[1],seat[0],seat[1]);line(c,seat[0],seat[1],x1,y);line(c,seat[0]+3*s,y-R*1.05,bar[0]-4*s,y-R*1.1);line(c,p[0],p[1],bar[0]-4*s,y-R*1.1);line(c,bar[0],bar[1],x2,y);line(c,seat[0]-8*s,seat[1],seat[0]+8*s,seat[1]);line(c,bar[0]-6*s,bar[1],bar[0]+6*s,bar[1]-3*s);
+  c.lineWidth=1*s;c.globalAlpha=.5;for(let i=0;i<6;i++){const x=w*(.08+i*.17);line(c,x,h*.88,x,h*.8);circ(c,x,h*.78,3*s)}c.globalAlpha=1;line(c,0,h*.88,w,h*.88)},
+ gouttes(c,w,h,r,s){const cx=w*.5,cy=h*.72;for(let k=1;k<9;k++){c.globalAlpha=1-k/10;c.lineWidth=1.2*s;c.beginPath();c.ellipse(cx,cy,k*w*.05,k*h*.016,0,0,TAU);c.stroke()}c.globalAlpha=1;
+  const dx=cx,dy=h*.3,dr=h*.08;c.lineWidth=1.8*s;c.beginPath();c.moveTo(dx,dy-dr*2.1);c.bezierCurveTo(dx+dr*.4,dy-dr,dx+dr,dy-dr*.2,dx+dr,dy+dr*.3);c.arc(dx,dy+dr*.3,dr,0,Math.PI);c.bezierCurveTo(dx-dr,dy-dr*.2,dx-dr*.4,dy-dr,dx,dy-dr*2.1);c.stroke();c.lineWidth=.8*s;c.globalAlpha=.5;for(let i=0;i<5;i++)line(c,dx,dy+dr*1.6+i*7*s,dx,dy+dr*1.6+i*7*s+3*s);c.globalAlpha=1},
+ livres(c,w,h,r,s){let y=h*.86;c.lineWidth=1.3*s;for(let i=0;i<7;i++){const bh=h*(.06+r()*.04),bw=w*(.36+r()*.2),x=w*.5-bw/2+(r()-.5)*w*.06;y-=bh;c.strokeRect(x,y,bw,bh);c.globalAlpha=.5;line(c,x+bw*.1,y,x+bw*.1,y+bh);line(c,x+bw*.9,y,x+bw*.9,y+bh);c.globalAlpha=1}
+  const cx=w*.5,by=y-h*.02;c.lineWidth=1.5*s;c.beginPath();c.moveTo(cx,by);c.quadraticCurveTo(cx-w*.12,by-h*.1,cx-w*.24,by-h*.04);c.lineTo(cx-w*.24,by-h*.2);c.quadraticCurveTo(cx-w*.12,by-h*.26,cx,by-h*.16);c.quadraticCurveTo(cx+w*.12,by-h*.26,cx+w*.24,by-h*.2);c.lineTo(cx+w*.24,by-h*.04);c.quadraticCurveTo(cx+w*.12,by-h*.1,cx,by);c.closePath();c.stroke();line(c,cx,by,cx,by-h*.16);
+  c.globalAlpha=.5;c.lineWidth=.6*s;for(let i=0;i<4;i++){line(c,cx-w*.2,by-h*(.17-i*.03),cx-w*.04,by-h*(.13-i*.03));line(c,cx+w*.04,by-h*(.13-i*.03),cx+w*.2,by-h*(.17-i*.03))}c.globalAlpha=1;
+  c.globalAlpha=.55;for(let i=0;i<40;i++){const a=r()*TAU,d=h*(.15+r()*.2);c.font=`${(7+r()*5)*s}px serif`;c.fillText("abcdefghijklmnopqrstuvwxyz"[r()*26|0],cx+Math.cos(a)*d*1.6,by-h*.26+Math.sin(a)*d*.5)}c.globalAlpha=1},
+ pouls(c,w,h,r,s){c.globalAlpha=.2;c.lineWidth=.5*s;for(let x=0;x<w;x+=12*s)line(c,x,0,x,h);for(let y=0;y<h;y+=12*s)line(c,0,y,w,y);c.globalAlpha=1;c.lineWidth=2*s;c.beginPath();const cy=h*.55;let x=w*.04;c.moveTo(x,cy);while(x<w*.96){const u=w*.18;c.lineTo(x+u*.3,cy);c.lineTo(x+u*.36,cy-h*.05);c.lineTo(x+u*.42,cy);c.lineTo(x+u*.5,cy);c.lineTo(x+u*.54,cy+h*.06);c.lineTo(x+u*.6,cy-h*.32);c.lineTo(x+u*.66,cy+h*.1);c.lineTo(x+u*.72,cy);c.lineTo(x+u,cy);x+=u}c.stroke();
+  const hx=w*.82,hy=h*.2,k=h*.06;c.lineWidth=1.4*s;c.beginPath();c.moveTo(hx,hy+k*1.2);c.bezierCurveTo(hx-k*2,hy,hx-k,hy-k*1.2,hx,hy-k*.3);c.bezierCurveTo(hx+k,hy-k*1.2,hx+k*2,hy,hx,hy+k*1.2);c.stroke()},
+ puces(c,w,h,r,s){const x=w*.08,y=h*.34,bw=w*.84,bh=h*.32;c.lineWidth=1.8*s;c.strokeRect(x,y,bw,bh);c.lineWidth=1*s;for(let i=0;i<8;i++){const cx=x+bw*(.04+i*.12),cw=bw*.09;c.strokeRect(cx,y+bh*.15,cw,bh*.5);c.save();c.beginPath();c.rect(cx,y+bh*.15,cw,bh*.5);c.clip();c.globalAlpha=.4;for(let d=0;d<cw+bh;d+=3*s)line(c,cx+d,y+bh*.15,cx+d-bh*.5,y+bh*.65);c.restore();c.globalAlpha=1}
+  c.lineWidth=1.4*s;for(let px=x+4*s;px<x+bw-4*s;px+=5*s){if(Math.abs(px-(x+bw*.42))<5*s)continue;line(c,px,y+bh,px,y+bh+8*s)}c.globalAlpha=.6;c.font=`${9*s}px "JetBrains Mono",monospace`;c.fillText("DDR · 8 Go · 2026",x+6*s,y-8*s);c.globalAlpha=1;
+  c.setLineDash([3*s,5*s]);c.lineWidth=.8*s;for(let i=0;i<5;i++)line(c,w*(.15+i*.17),h*.12,w*(.15+i*.17),y-14*s);c.setLineDash([])},
+ engrenages(c,w,h,r,s){function gear(x,y,R,n,rot){c.beginPath();for(let i=0;i<n*2;i++){const a0=rot+i/(n*2)*TAU,a1=rot+(i+1)/(n*2)*TAU,rr=i%2?R:R*1.16;c.arc(x,y,rr,a0,a1)}c.closePath();c.lineWidth=1.6*s;c.stroke();circ(c,x,y,R*.35);c.lineWidth=.8*s;for(let i=0;i<5;i++){const a=rot+i/5*TAU;line(c,x+Math.cos(a)*R*.35,y+Math.sin(a)*R*.35,x+Math.cos(a)*R*.8,y+Math.sin(a)*R*.8)}}
+  gear(w*.38,h*.52,h*.24,14,.1);gear(w*.68,h*.32,h*.14,9,.3);gear(w*.7,h*.74,h*.11,7,.5);c.lineWidth=2*s;line(c,w*.08,h*.9,w*.24,h*.74);c.strokeRect(w*.22,h*.68,w*.06,h*.06)},
+ code(c,w,h,r,s){c.font=`${h*.42}px "Cormorant Garamond",serif`;c.globalAlpha=.35;c.fillText("{",w*.05,h*.66);c.fillText("}",w*.84,h*.66);c.globalAlpha=1;let y=h*.2,ind=0;c.lineWidth=3*s;c.lineCap="round";for(let i=0;i<12;i++){const l=w*(.1+r()*.35);c.globalAlpha=.5+r()*.5;line(c,w*.2+ind*w*.05,y,w*.2+ind*w*.05+l,y);if(r()<.35)line(c,w*.2+ind*w*.05+l+8*s,y,w*.2+ind*w*.05+l+8*s+w*.06,y);y+=h*.055;ind=Math.max(0,Math.min(3,ind+(r()<.4?1:r()<.5?-1:0)))}c.globalAlpha=1},
+ cubes(c,w,h,r,s){function cube(x,y,a){const dx=a*.87,dy=a*.5;c.beginPath();c.moveTo(x,y-a);c.lineTo(x+dx,y-a+dy);c.lineTo(x+dx,y+dy);c.lineTo(x,y+a);c.lineTo(x-dx,y+dy);c.lineTo(x-dx,y-a+dy);c.closePath();c.lineWidth=1.3*s;c.stroke();line(c,x,y,x,y+a);line(c,x,y,x+dx,y-a+dy);line(c,x,y,x-dx,y-a+dy);c.globalAlpha=.4;c.lineWidth=.5*s;for(let k=1;k<4;k++)line(c,x-dx,y-a+dy+k*a/4,x,y+k*a/4);c.globalAlpha=1}
+  const a=h*.13,pos=[[0,0],[1,0],[2,0],[.5,-1],[1.5,-1],[1,-2],[-1,0],[3,0]];pos.forEach(([i,j])=>cube(w*.28+i*a*.87*2*.98+(j%2?0:0),h*.74+j*a*1.5,a))},
+ cycle(c,w,h,r,s){const cx=w/2,cy=h/2,R=h*.34;c.lineWidth=2.2*s;for(let k=0;k<3;k++){const a0=k/3*TAU+.25,a1=a0+TAU/3-.45;c.beginPath();c.arc(cx,cy,R,a0,a1);c.stroke();const ex=cx+Math.cos(a1)*R,ey=cy+Math.sin(a1)*R,t=a1+Math.PI/2;line(c,ex,ey,ex-Math.cos(t-.5)*10*s,ey-Math.sin(t-.5)*10*s);line(c,ex,ey,ex-Math.cos(t+.5)*10*s,ey-Math.sin(t+.5)*10*s)}
+  c.lineWidth=1*s;const sq=h*.09;[[-1,-.6],[1,-.6],[0,.8]].forEach(([i,j])=>{const x=cx+i*R*.45,y=cy+j*R*.45;c.strokeRect(x-sq,y-sq*.7,sq*2,sq*1.4);for(let k=-2;k<=2;k++)line(c,x+k*sq*.35,y+sq*.7,x+k*sq*.35,y+sq*.95)})},
+ cadres(c,w,h,r,s){[[.32,.45,-.12],[.62,.42,.1],[.48,.62,-.03]].forEach(([x,y,a],k)=>{c.save();c.translate(w*x,h*y);c.rotate(a);const pw=w*.3,ph=h*.36;c.fillStyle=tok("--plate");c.fillRect(-pw/2,-ph/2,pw,ph);c.fillStyle=c.strokeStyle;c.lineWidth=1.4*s;c.strokeRect(-pw/2,-ph/2,pw,ph);c.strokeRect(-pw/2+6*s,-ph/2+6*s,pw-12*s,ph*.7);c.save();c.beginPath();c.rect(-pw/2+6*s,-ph/2+6*s,pw-12*s,ph*.7);c.clip();c.globalAlpha=.45;c.lineWidth=.6*s;for(let yy=-ph/2;yy<ph*.25;yy+=3*s)line(c,-pw/2,yy,pw/2,yy);c.globalAlpha=1;c.lineWidth=1.2*s;circ(c,-pw*.12,-ph*.02,ph*.09);circ(c,pw*.12,0,ph*.11);c.restore();c.restore()})},
+ lettre(c,w,h,r,s){const x=w*.18,y=h*.26,ew=w*.64,eh=h*.48;c.lineWidth=1.8*s;c.strokeRect(x,y,ew,eh);c.beginPath();c.moveTo(x,y);c.lineTo(x+ew/2,y+eh*.55);c.lineTo(x+ew,y);c.stroke();c.lineWidth=1*s;line(c,x,y+eh,x+ew*.4,y+eh*.45);line(c,x+ew,y+eh,x+ew*.6,y+eh*.45);
+  c.setLineDash([2*s,2*s]);c.strokeRect(x+ew*.78,y+eh*.08,ew*.16,eh*.28);c.setLineDash([]);c.lineWidth=.8*s;circ(c,x+ew*.7,y+eh*.24,eh*.16);for(let i=0;i<4;i++){c.beginPath();for(let xx=0;xx<ew*.3;xx+=2){const yy=y+eh*(.12+i*.07)+Math.sin(xx*.25)*2*s;xx?c.lineTo(x+ew*.55+xx,yy):c.moveTo(x+ew*.55+xx,yy)}c.stroke()}
+  c.font=`italic ${12*s}px "Cormorant Garamond",serif`;c.globalAlpha=.8;c.fillText("à ouvrir en 2046",x+ew*.12,y+eh*.85);c.globalAlpha=1},
+ roue17(c,w,h,r,s){const cx=w/2,cy=h/2,R=h*.38;for(let k=0;k<17;k++){const a0=k/17*TAU-Math.PI/2+.02,a1=(k+1)/17*TAU-Math.PI/2-.02;c.globalAlpha=.35+(k%3)*.25;c.lineWidth=R*.32;c.beginPath();c.arc(cx,cy,R*.78,a0,a1);c.stroke()}c.globalAlpha=1;c.lineWidth=1*s;circ(c,cx,cy,R);circ(c,cx,cy,R*.55);c.font=`600 ${h*.14}px "Cormorant Garamond",serif`;c.textAlign="center";c.fillText("17",cx,cy+h*.045);c.textAlign="start"},
+ balance(c,w,h,r,s){const cx=w/2;c.lineWidth=2*s;line(c,cx,h*.18,cx,h*.82);line(c,cx-w*.1,h*.82,cx+w*.1,h*.82);c.save();c.translate(cx,h*.26);c.rotate(-.06);line(c,-w*.3,0,w*.3,0);[-1,1].forEach(d=>{const px=d*w*.3;c.lineWidth=1*s;line(c,px,0,px-w*.07,h*.28);line(c,px,0,px+w*.07,h*.28);c.lineWidth=1.8*s;c.beginPath();c.arc(px,h*.28,w*.08,0,Math.PI);c.stroke()});c.restore();circ(c,cx,h*.17,5*s,true);
+  c.globalAlpha=.6;c.font=`${10*s}px "JetBrains Mono",monospace`;c.fillText("01001",w*.13,h*.62);c.fillText("humain",w*.68,h*.6);c.globalAlpha=1},
+ rails(c,w,h,r,s){const vx=w*.5,vy=h*.32;c.lineWidth=1.6*s;line(c,w*.18,h,vx-3*s,vy);line(c,w*.82,h,vx+3*s,vy);for(let k=0;k<14;k++){const t=Math.pow(k/14,1.8),y=vy+(h-vy)*t,half=(w*.33)*t+3*s;c.lineWidth=(.5+t*2)*s;line(c,vx-half*1.15,y,vx+half*1.15,y)}c.globalAlpha=.5;c.lineWidth=.8*s;line(c,0,vy,w,vy);c.globalAlpha=1;
+  c.lineWidth=1.4*s;const tw=w*.16,th=h*.16;c.beginPath();c.moveTo(vx-tw/2,vy+th*.3);c.quadraticCurveTo(vx,vy-th*.9,vx+tw/2,vy+th*.3);c.lineTo(vx+tw/2,vy+th*.6);c.lineTo(vx-tw/2,vy+th*.6);c.closePath();c.stroke();c.strokeRect(vx-tw*.3,vy-th*.1,tw*.6,th*.25);circ(c,vx-tw*.3,vy+th*.45,2.5*s,true);circ(c,vx+tw*.3,vy+th*.45,2.5*s,true)},
+ quartier(c,w,h,r,s){const base=h*.82;c.lineWidth=1.2*s;line(c,0,base,w,base);let x=w*.05;while(x<w*.92){const bw=w*(.08+r()*.07),bh=h*(.2+r()*.38);c.strokeRect(x,base-bh,bw,bh);c.globalAlpha=.55;for(let yy=base-bh+6*s;yy<base-6*s;yy+=8*s)for(let xx=x+4*s;xx<x+bw-5*s;xx+=7*s)c.strokeRect(xx,yy,3*s,4*s);c.globalAlpha=1;for(let t=0;t<2;t++)circ(c,x+bw*(.3+t*.4),base-bh-5*s,4*s);x+=bw+w*.02}
+  c.lineWidth=1*s;for(let i=0;i<9;i++){const tx=w*(.06+i*.11);circ(c,tx,base+h*.06,5*s);line(c,tx,base+h*.06+5*s,tx,base+h*.12)}}
+});
+
+function drawPlate(c,w,h,m,r,an){const s=w/360;c.fillStyle=tok("--plate");c.fillRect(0,0,w,h);
+  const g=c.createRadialGradient(w*.5,h*.35,0,w*.5,h*.5,w*.75);g.addColorStop(0,"rgba(255,230,170,.10)");g.addColorStop(1,"rgba(0,0,0,.35)");c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.globalAlpha=.06;c.fillStyle=tok("--plate-line");for(let i=0;i<900;i++)c.fillRect(r()*w,r()*h,s,s);c.globalAlpha=1;
+  const ink=tok("--plate-line");c.strokeStyle=ink;c.fillStyle=ink;c.lineCap="round";c.lineJoin="round";(M[m]||M.spirale)(c,w,h,r,s);c.globalAlpha=1;c.setLineDash([]);
+  c.strokeStyle=ink;c.globalAlpha=.3;c.lineWidth=s;c.strokeRect(8*s,8*s,w-16*s,h-16*s);if(an){c.globalAlpha=.7;c.fillStyle=ink;c.font=`${9*s}px "JetBrains Mono",monospace`;c.fillText(an,14*s,h-14*s)}c.globalAlpha=1}
+
+/* ---------- Collection de l'équipe ---------- */
+const F=t=>/fiction/.test(t);
+const rooms=[
+{title:"Explorer l’inconnu",m:"anneau",theme:"Science et espace",fragment:"Curiosité",intro:"Observer, mesurer et partager pour repousser les frontières du savoir.",items:[
+ ["comete","Rosetta et la comète 67P","2014","La mission européenne a placé une sonde en orbite autour d’une comète et déposé Philae à sa surface.","https://www.esa.int/Science_Exploration/Space_Science/Rosetta"],
+ ["miroir","James Webb","2021","Un télescope spatial issu d’une coopération internationale observe parmi les premières galaxies de l’Univers.","https://science.nasa.gov/mission/webb/"],
+ ["station","Station spatiale internationale","1998","Des équipes de plusieurs nations construisent et exploitent un laboratoire orbital.","https://www.nasa.gov/international-space-station/"],
+ ["anneau","Image d’un trou noir","2019","Un réseau mondial de radiotélescopes produit la première image d’un trou noir.","https://eventhorizontelescope.org/"],
+ ["vagues","Atlas des océans","2046 · fiction","Des citoyens et chercheurs réunissent leurs observations dans une archive ouverte."]],
+ q:"Quelle méthode a permis de photographier un trou noir ?",opts:["Un seul appareil photo","Un réseau mondial de radiotélescopes","Une simulation sans observations"],correct:1,ex:"La coopération permet de relier des instruments très éloignés."},
+{title:"Réparer la planète",m:"globe",theme:"Environnement",fragment:"Résilience",intro:"Les réussites écologiques montrent que des règles communes et des actions concrètes peuvent changer les trajectoires.",items:[
+ ["globe","Protocole de Montréal","1987","Un accord mondial organise la réduction des substances qui détruisent la couche d’ozone.","https://ozone.unep.org/"],
+ ["panneaux","Panneau solaire","2006–2026","Le déploiement du photovoltaïque contribue à diversifier la production électrique.","https://www.iea.org/energy-system/renewables/solar-pv"],
+ ["foret","Forêt citoyenne","2046 · fiction","Des habitants restaurent ensemble des corridors écologiques."],
+ ["velo","Mobilité partagée","2007","En 2007, Vélib’ lance à Paris l’un des plus grands systèmes de vélos en libre-service au monde. Ces systèmes rendent certains déplacements urbains moins dépendants de la voiture.","https://www.velib-metropole.fr/"],
+ ["gouttes","Réserve d’eau commune","2046 · fiction","Une ville partage ses données de consommation pour mieux gérer ses réserves."]],
+ q:"Quel accord vise la protection de la couche d’ozone ?",opts:["Protocole de Montréal","Traité de Rome","Accord de Schengen"],correct:0,ex:"Le protocole de Montréal illustre la force d’une coopération internationale."},
+{title:"Soigner et transmettre",m:"helice",theme:"Santé et savoir",fragment:"Solidarité",intro:"La connaissance partagée transforme la santé et l’accès à l’éducation.",items:[
+ ["arn","Vaccins à ARN messager","2020","Des décennies de recherche permettent de développer rapidement des vaccins contre la COVID-19. Katalin Karikó et Drew Weissman reçoivent le prix Nobel de médecine 2023.","https://www.nobelprize.org/prizes/medicine/2023/summary/"],
+ ["livres","Wikipédia","2001–2026","Une encyclopédie collaborative rend des connaissances accessibles dans de nombreuses langues.","https://www.wikipedia.org/"],
+ ["pouls","Télémédecine","2018","En France, la téléconsultation est remboursée par l’Assurance maladie depuis le 15 septembre 2018. La consultation à distance peut faciliter certains accès aux soins.","https://www.ameli.fr/assure/remboursements/rembourse/telemedecine/teleconsultation"],
+ ["helice","CRISPR","2012","Des travaux sur les mécanismes bactériens ouvrent de nouvelles possibilités de modification génétique. Emmanuelle Charpentier et Jennifer Doudna reçoivent le prix Nobel de chimie 2020.","https://www.nobelprize.org/prizes/chemistry/2020/summary/"],
+ ["livres","Bibliothèque universelle","2046 · fiction","Des ressources libres et accessibles sont conservées hors ligne pour les écoles."]],
+ q:"Quelle pratique renforce la fiabilité d’une connaissance ?",opts:["La garder secrète","La partager sans vérifier","La soumettre à vérification et discussion"],correct:2,ex:"La vérification collective permet de corriger les erreurs."},
+{title:"Le dRAMe de la pénurie",m:"puces",theme:"Numérique et sobriété",fragment:"Sobriété",intro:"Le progrès consiste aussi à faire mieux avec moins de ressources.",items:[
+ ["puces","Barrette de mémoire","2026","La RAM conserve temporairement les données utilisées par les programmes. En 2026, la demande des centres de données d’IA rend la mémoire plus rare et plus chère : l’économiser redevient une réussite."],
+ ["engrenages","Atelier de réparation","2021","En 2021, la France impose un indice de réparabilité sur certains appareils. Réparer prolonge leur durée de vie et évite un remplacement.","https://www.ecologie.gouv.fr/indice-reparabilite"],
+ ["code","Logiciel libre","2006–2026","Les licences libres permettent de partager et modifier du code selon leurs conditions.","https://www.gnu.org/"],
+ ["cubes","Conteneur logiciel","2013–2026","La conteneurisation facilite la reproduction d’un environnement logiciel.","https://docs.docker.com/"],
+ ["cycle","Ordinateur circulaire","2046 · fiction","Des composants standardisés permettent de réparer un ordinateur pendant des décennies."]],
+ q:"Avec des ressources limitées, quel choix prolonge la vie du matériel ?",opts:["Remplacer tous les appareils","Réparer et optimiser les logiciels","Augmenter inutilement la mémoire utilisée"],correct:1,ex:"La sobriété logicielle et la réparation limitent les besoins matériels."},
+{title:"Préserver nos mémoires",m:"lettre",theme:"Culture et humanité",fragment:"Mémoire",intro:"Nos souvenirs individuels deviennent un patrimoine lorsqu’ils sont préservés et transmis.",items:[
+ ["cadres","Album dans la poche","2007","En 2007, le smartphone met un appareil photo dans toutes les poches : les albums de famille deviennent numériques et se partagent en un instant."],
+ ["chirp","Voix des générations","2046 · fiction","Une archive recueille les récits de personnes ayant vécu les transformations du siècle."],
+ ["reseau","Archive du Web","1996–2026","Des initiatives préservent les pages web afin de garder une trace de leur évolution.","https://archive.org/"],
+ ["signes","Patrimoine numérisé","2008","La numérisation facilite la consultation de collections éloignées.","https://www.europeana.eu/"],
+ ["lettre","Lettre à demain","2046 · fiction","Un enfant découvre un message écrit vingt ans auparavant."]],
+ q:"Quelle stratégie protège le mieux une archive précieuse ?",opts:["Une seule copie","Un format propriétaire sans sauvegarde","Plusieurs copies et formats durables"],correct:2,ex:"La redondance et les formats ouverts aident à préserver les archives."},
+{title:"Construire demain",m:"roue17",theme:"Coopération et futur",fragment:"Espoir",intro:"En 2046, les plus belles réussites sont celles que nous avons choisi de construire ensemble.",items:[
+ ["roue17","Objectifs de développement durable","2015","Les Nations unies adoptent 17 objectifs communs pour le développement durable.","https://sdgs.un.org/goals"],
+ ["balance","Charte pour une IA responsable","2046 · fiction","Des citoyens exigent transparence, contrôle humain et évaluation des risques. Point de départ réel : le règlement européen sur l’IA, entré en vigueur en 2024.","https://eur-lex.europa.eu/eli/reg/2024/1689/oj"],
+ ["rails","Train du futur","2046 · fiction","Un réseau accessible relie villes et campagnes avec une énergie mieux maîtrisée."],
+ ["quartier","Quartier régénératif","2046 · fiction","Des habitants partagent énergie, jardins et espaces de réparation."],
+ ["spirale","Pacte des générations","2046 · fiction","Un engagement collectif place les effets à long terme au cœur des décisions."]],
+ q:"Quel principe guide un progrès durable ?",opts:["Les bénéfices immédiats uniquement","Les effets à long terme et l’inclusion","L’innovation sans évaluation"],correct:1,ex:"Un progrès durable tient compte des générations futures et de la diversité des besoins."}
+];
+rooms.forEach((r,i)=>r.items=r.items.map((a,j)=>({m:a[0],t:a[1],an:a[2],txt:a[3],url:a[4],fic:F(a[2]),id:i*5+j,i,j,inv:`Inv. S${i+1}-${String(j+1).padStart(2,"0")}`})));
+const allItems=rooms.flatMap(r=>r.items);
+
+/* ---------- Vrai ou Futur (Info ou intox) ---------- */
+const O=[
+ {id:"hpv",an:2006,t:"Le bouclier du col",type:"archive",m:"capside",q:"En 2006, un premier vaccin contre les papillomavirus humains, responsables de la plupart des cancers du col de l'utérus, est autorisé.",txt:"Le premier vaccin contre les papillomavirus (HPV) est autorisé en 2006. Dans les pays qui vaccinent largement, les lésions précancéreuses du col reculent nettement.",src:"Agence américaine du médicament (FDA), juin 2006 ; OMS."},
+ {id:"genome",an:2010,t:"La cellule écrite",type:"archive",m:"genome",q:"En 2010, des chercheurs font vivre une bactérie dont tout le génome a été synthétisé en laboratoire.",txt:"L'équipe du J. Craig Venter Institute fabrique chimiquement un génome bactérien complet et le transplante dans une cellule, qui se met à vivre et à se diviser.",src:"Revue Science, mai 2010."},
+ {id:"higgs",an:2012,t:"La particule manquante",type:"archive",m:"traces",q:"En 2012, le CERN annonce la découverte du boson de Higgs.",txt:"Le 4 juillet 2012, les expériences ATLAS et CMS du LHC annoncent une nouvelle particule compatible avec le boson de Higgs, prédit en 1964.",src:"CERN, 4 juillet 2012.",url:"https://home.cern/science/physics/higgs-boson"},
+ {id:"crispr",an:2012,t:"Les ciseaux du vivant",type:"archive",m:"helice",q:"En 2012, Emmanuelle Charpentier et Jennifer Doudna décrivent l'outil CRISPR-Cas9, des « ciseaux génétiques ».",txt:"CRISPR-Cas9 permet de couper l'ADN à un endroit choisi. L'outil a valu le prix Nobel de chimie 2020 à ses deux inventrices.",src:"Revue Science, juin 2012 ; prix Nobel de chimie 2020."},
+ {id:"philae",an:2014,t:"Atterrir sur une comète",type:"archive",m:"comete",q:"En 2014, le robot Philae de la mission Rosetta se pose sur la comète 67P.",txt:"Le 12 novembre 2014, après dix ans de voyage, l'atterrisseur Philae touche la comète 67P/Tchourioumov-Guérassimenko.",src:"Agence spatiale européenne (ESA).",url:"https://www.esa.int/Science_Exploration/Space_Science/Rosetta"},
+ {id:"paris",an:2015,t:"Un accord pour la Terre",type:"archive",m:"globe",q:"En 2015, près de 200 pays adoptent l'Accord de Paris pour limiter le réchauffement bien en dessous de 2 °C.",txt:"Le 12 décembre 2015, la COP21 adopte l'Accord de Paris : contenir le réchauffement bien en dessous de 2 °C et poursuivre les efforts pour 1,5 °C.",src:"CCNUCC, décembre 2015."},
+ {id:"ondes",an:2016,t:"Le chant de l'espace-temps",type:"archive",m:"chirp",q:"En 2016, on annonce la première détection directe d'ondes gravitationnelles, prédites par Einstein un siècle plus tôt.",txt:"Le signal capté le 14 septembre 2015 par LIGO vient de la fusion de deux trous noirs. L'annonce, en février 2016, ouvre une nouvelle astronomie.",src:"Collaboration LIGO-Virgo, février 2016.",url:"https://www.ligo.caltech.edu/"},
+ {id:"m87",an:2019,t:"L'ombre de M87*",type:"archive",m:"anneau",q:"En 2019, un réseau mondial de radiotélescopes publie la première image d'un trou noir.",txt:"Le 10 avril 2019, l'Event Horizon Telescope montre l'anneau de lumière autour du trou noir de la galaxie M87, à 55 millions d'années-lumière.",src:"Event Horizon Telescope, avril 2019.",url:"https://eventhorizontelescope.org/"},
+ {id:"proteines",an:2020,t:"Le pli des protéines",type:"archive",m:"pli",q:"En 2020, une intelligence artificielle prédit la forme 3D des protéines avec une précision proche de l'expérience.",txt:"AlphaFold 2 résout en 2020 un problème vieux de cinquante ans. Plus de 200 millions de structures sont aujourd'hui en accès libre.",src:"Compétition CASP14, 2020 ; prix Nobel de chimie 2024.",url:"https://alphafold.ebi.ac.uk/"},
+ {id:"arnm",an:2020,t:"Le message qui protège",type:"archive",m:"arn",q:"Fin 2020, les premiers vaccins à ARN messager sont autorisés, moins d'un an après l'identification du virus.",txt:"En décembre 2020, les vaccins à ARN messager contre la Covid-19 sont autorisés. Des décennies de recherche aboutissent en quelques mois.",src:"Agences du médicament, décembre 2020 ; prix Nobel de médecine 2023."},
+ {id:"webb",an:2021,t:"Le miroir d'or",type:"archive",m:"miroir",q:"Fin 2021, le télescope spatial James Webb est lancé avec un miroir de 18 segments dorés.",txt:"Lancé le 25 décembre 2021 depuis Kourou, Webb observe les premières galaxies de l'Univers grâce à un miroir de 6,5 mètres.",src:"NASA, ESA, ASC.",url:"https://science.nasa.gov/mission/webb/"},
+ {id:"fusion",an:2022,t:"Allumer une étoile",type:"archive",m:"faisceaux",q:"En 2022, une expérience de fusion produit pour la première fois plus d'énergie que celle apportée par les lasers à la cible.",txt:"Le 5 décembre 2022, au National Ignition Facility, 192 lasers déclenchent une fusion qui libère plus d'énergie que celle reçue par la cible.",src:"Lawrence Livermore National Laboratory, décembre 2022.",url:"https://lasers.llnl.gov/"},
+ {id:"reseau",an:2031,t:"Le soleil partagé",type:"futur",m:"reseau",q:"En 2031, un réseau électrique relie l'Afrique du Nord et l'Europe pour partager l'énergie solaire jour et nuit.",txt:"Futur imaginé. Des câbles sous la Méditerranée relient des centrales solaires à des villes européennes. Ce projet n'existe pas encore à cette échelle.",src:"Fiction de l'équipe, inspirée des projets d'interconnexion actuels."},
+ {id:"mars",an:2038,t:"Premiers pas rouges",type:"futur",m:"mars",q:"En 2038, un équipage humain se pose sur Mars.",txt:"Futur imaginé. Aucun humain n'a encore marché sur Mars. Plusieurs agences évoquent les années 2030 ou 2040 pour une première mission.",src:"Fiction de l'équipe."},
+ {id:"signes",an:2041,t:"Toutes les langues",type:"futur",m:"signes",q:"En 2041, des lunettes traduisent en temps réel la langue des signes en voix, et la voix en signes.",txt:"Futur imaginé. Des prototypes de traduction existent, mais aucun outil ne traduit encore la langue des signes de façon fiable et naturelle.",src:"Fiction de l'équipe."},
+ {id:"memoire",an:2046,t:"La mémoire de tous",type:"futur",m:"spirale",q:"En 2046, un musée participatif conserve les souvenirs de millions de visiteurs.",txt:"Futur imaginé : c'est le musée que vous visitez. Chaque partie jouée ajoute un fragment à la mémoire collective.",src:"Fiction de l'équipe."}
+];
+/* ============================================================
+   Vrai ou Futur ? — 4 nouvelles affirmations (partie maths / IA)
+   Total après ajout : 20 affirmations (15 archives, 5 futurs).
+   OÙ COLLER : dans index.html, juste avant la ligne
+       const byO=Object.fromEntries(O.map(o=>[o.id,o]));
+   Les motifs "m" réutilisent des dessins existants du site.
+   ============================================================ */
+O.push(
+ {id:"poincare",an:2006,t:"La sphère démontrée",type:"archive",m:"spirale",
+  q:"En 2006, le mathématicien Grigori Perelman refuse la médaille Fields, décernée pour sa preuve de la conjecture de Poincaré.",
+  txt:"La conjecture de Poincaré, posée en 1904, résistait depuis un siècle. Perelman publie sa preuve en ligne en 2002-2003. En 2006, elle est validée et il refuse la médaille Fields, puis en 2010 le prix du Millénaire d'un million de dollars.",
+  src:"Union mathématique internationale, congrès de Madrid, août 2006 ; Clay Mathematics Institute, 2010.",
+  url:"https://www.claymath.org/millennium/poincare-conjecture/"},
+ {id:"alphago",an:2016,t:"Le coup 37",type:"archive",m:"code",
+  q:"En 2016, le programme AlphaGo bat Lee Sedol, l'un des meilleurs joueurs de go au monde, par 4 victoires à 1.",
+  txt:"En mars 2016 à Séoul, AlphaGo combine réseaux de neurones et recherche arborescente. Son 37e coup de la deuxième partie, jugé improbable par les humains, devient célèbre. Le go compte plus de positions possibles que d'atomes dans l'Univers observable.",
+  src:"Google DeepMind, mars 2016 ; revue Nature, janvier 2016.",
+  url:"https://deepmind.google/research/breakthroughs/alphago/"},
+ {id:"aiact",an:2024,t:"La loi des machines",type:"archive",m:"balance",
+  q:"En 2024, l'Union européenne fait entrer en vigueur la première loi générale au monde encadrant l'intelligence artificielle selon le niveau de risque.",
+  txt:"Le règlement européen sur l'IA (AI Act) entre en vigueur le 1er août 2024. Il interdit certains usages, encadre les systèmes à haut risque et impose de la transparence. Ses obligations s'appliquent progressivement jusqu'en 2027.",
+  src:"Journal officiel de l'Union européenne, règlement (UE) 2024/1689.",
+  url:"https://eur-lex.europa.eu/eli/reg/2024/1689/oj"},
+ {id:"preuve",an:2034,t:"La preuve sans auteur",type:"futur",m:"pli",
+  q:"En 2034, une intelligence artificielle démontre seule une conjecture ouverte depuis plus d'un siècle, et la preuve est vérifiée par ordinateur.",
+  txt:"Futur imaginé. Aujourd'hui, des IA résolvent des problèmes d'olympiades et aident à formaliser des preuves (assistants comme Lean), mais aucune n'a démontré seule une grande conjecture historique. Attention au piège : « vérifiée par ordinateur » ne veut pas dire « comprise par les humains ».",
+  src:"Fiction de l'équipe, inspirée des progrès des assistants de preuve."}
+);
+
+const byO=Object.fromEntries(O.map(o=>[o.id,o]));
+const seed=mulberry(42),vofStart=Object.fromEntries(O.map(o=>[o.id,+(0.38+seed()*0.14).toFixed(3)]));
+
+/* ---------- État (clé compatible avec la version de l'équipe) ---------- */
+let s={done:[],seen:[],choices:[],name:"",letter:"",eco:false,vof:{}};
+try{s={...s,...JSON.parse(localStorage.getItem("musee2046v2")||"{}")}}catch(e){}
+s.vof=Object.assign({},vofStart,s.vof||{});
+let prefs={};try{prefs=JSON.parse(localStorage.getItem("musee2046-prefs")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("musee2046v2",JSON.stringify(s))}catch(e){}$("#count").textContent=s.done.length+"/6";const jt=$("#jetons");if(jt)jt.textContent=s.jetons}
+const calm=()=>s.eco||root.dataset.motion==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Niveaux de mémoire ---------- */
+function lvl(k){const p=k.split(":");
+  if(p[0]==="i"){const it=allItems[+p[1]];return s.done.includes(it.i)?1:s.seen.includes(it.id)?.78:.44}
+  if(p[0]==="r"){const i=+p[1];if(s.done.includes(i))return 1;const n=rooms[i].items.filter(it=>s.seen.includes(it.id)).length;return .44+.34*n/5}
+  if(p[0]==="h")return .38+.62*(s.done.length/6*.7+s.seen.length/30*.3);
+  if(p[0]==="v")return s.vof[p[1]];
+  return 1}
+
+/* ---------- Tableaux qui s'effacent ---------- */
+class Plate{
+ constructor(canvas,m,k,w,an,label,start){this.c=canvas;this.m=m;this.k=k;this.w=w;this.h=Math.round(w*.75);this.an=an;this.label=label;this.disp=start==null?lvl(k):start;this.drawn=-1;this.build()}
+ build(){const dpr=s.eco?1:Math.min(2,window.devicePixelRatio||1),W=Math.round(this.w*dpr),H=Math.round(this.h*dpr);this.c.width=W;this.c.height=H;const ctx=this.c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  drawPlate(ctx,this.w,this.h,this.m,mulberry(hash(this.k+this.m)),this.an);ctx.setTransform(1,0,0,1,0,0);this.base=ctx.getImageData(0,0,W,H).data;this.W=W;this.H=H;this.ctx=ctx;
+  const B=Math.max(2,Math.round(2.5*dpr)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),n=bw*bh,raw=new Float32Array(n),r2=mulberry(hash(this.k+"#")),gx=7,gy=5,g=[];
+  for(let i=0;i<(gx+1)*(gy+1);i++)g.push(r2());
+  for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const fx=x/bw*gx,fy=y/bh*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),G=gx+1;const a=g[iy*G+ix],b=g[iy*G+ix+1],c=g[(iy+1)*G+ix],d=g[(iy+1)*G+ix+1];raw[y*bw+x]=.62*(a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy)+.38*r2()}
+  const idx=new Uint32Array(n);for(let i=0;i<n;i++)idx[i]=i;idx.sort((p,q)=>raw[p]-raw[q]);const thr=new Float32Array(n);for(let k=0;k<n;k++)thr[idx[k]]=(k+.5)/n;
+  this.B=B;this.bw=bw;this.thr=thr;
+  const vd=new Uint8ClampedArray(W*H*4),[vr,vg,vb]=rgb(tok("--void")),r3=mulberry(7);for(let i=0;i<W*H;i++){const j=(r3()-.5)*16;vd[i*4]=vr+j;vd[i*4+1]=vg+j;vd[i*4+2]=vb+j;vd[i*4+3]=255}
+  this.vd=vd;this.edge=rgb(tok("--holo-edge"));this.out=ctx.createImageData(W,H);this.drawn=-1;this.paint()}
+ tick(){const t=lvl(this.k);if(calm()||Math.abs(t-this.disp)<.003)this.disp=t;else this.disp+=(t-this.disp)*.055;this.paint()}
+ paint(){const level=this.disp;if(Math.abs(level-this.drawn)<.0008)return;this.drawn=level;const{W,H,B,bw,thr,base,vd,out}=this,od=out.data,[er,eg,eb]=this.edge,ew=.035;
+  for(let y=0;y<H;y++){const row=((y/B)|0)*bw;for(let x=0;x<W;x++){const t=thr[row+((x/B)|0)],i=(y*W+x)*4;let src=vd;if(t<=level){if(level<.995&&t>level-ew){const k=(t-(level-ew))/ew;od[i]=base[i]+(er-base[i])*k;od[i+1]=base[i+1]+(eg-base[i+1])*k;od[i+2]=base[i+2]+(eb-base[i+2])*k;od[i+3]=255;continue}src=base}od[i]=src[i];od[i+1]=src[i+1];od[i+2]=src[i+2];od[i+3]=255}}
+  this.ctx.putImageData(out,0,0);this.c.setAttribute("aria-label",`${this.label}. Œuvre restaurée à ${pct(level)} %.`)}
+}
+let plates=[];
+function mount(scope,startMap){$$("canvas[data-k]",scope).forEach(cv=>{const st=startMap&&startMap[cv.dataset.k];plates.push(new Plate(cv,cv.dataset.m,cv.dataset.k,+cv.dataset.w||300,cv.dataset.an||"",cv.dataset.label||"",st))})}
+function loop(){plates=plates.filter(p=>p.c.isConnected);plates.forEach(p=>p.tick());requestAnimationFrame(loop)}
+const tableau=(m,k,w,an,label,fic)=>`<div class="cadre${fic?" fiction":""}"><div class="passe"><canvas data-m="${m}" data-k="${k}" data-w="${w}" data-an="${esc(an||"")}" data-label="${esc(label)}" role="img" aria-label="${esc(label)}"></canvas></div></div>`;
+
+/* ---------- Gabarits ---------- */
+const main=$("#contenu");
+const barre=(v,label)=>`<span class="bar" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(v)}"><span style="--v:${pct(v)}%"></span></span>`;
+const badge=fic=>`<span class="badge${fic?" fiction":""}">${fic?"Fiction 2046":"Archive"}</span>`;
+const sceau=(r,ok)=>`<span class="sceau${ok?"":" vide"}" aria-hidden="true">${ok?r.fragment[0]:""}</span>`;
+const imprimable=(()=>{try{return window.self===window.top}catch(e){return false}})();
+
+function vAccueil(){const d=s.done.length,v=s.seen.length,m=lvl("h");
+ return `<section class="hall" aria-labelledby="t-hall"><div class="wrap">
+  <div><p class="eyebrow">Musée des réussites de l'Humanité · 2006 — 2046</p>
+   <h1 id="t-hall"><span class="gilt">Souvenirs de 2046</span><em>Mémoire en fuite</em></h1>
+   <p class="lede">De retour de 2046, il nous reste les traces de ce que des humains ont réussi à accomplir ensemble. Ces souvenirs s'effacent : retrouvez les six fragments de cette mémoire collective pour les restaurer.</p>
+   <div class="actions"><a class="btn" href="#salle-1">Commencer la visite</a><a class="btn ghost" href="#collection" data-scroll="collection">Voir les six salles</a><a class="btn ghost" href="#salon">Laisser ORA choisir</a></div>
+   <div class="gauge"><div class="row"><span class="mono">Mémoire du musée</span><span class="val">${pct(m)} %</span></div>${barre(m,"Mémoire du musée")}
+    <p class="note">${d} fragment${d>1?"s":""} sur 6 · ${v} vitrine${v>1?"s":""} découverte${v>1?"s":""} sur 30</p></div></div>
+  <div class="tableau">${tableau("anneau","h",520,"","Tableau du hall : l'anneau de lumière d'un trou noir, reflet de toute la mémoire du musée")}
+   <div class="cartel"><span class="mono">Inv. H-01 · Hall d'honneur</span><strong>L'ombre d'un trou noir</strong><span>Ce tableau reflète l'état de toute la mémoire du musée. Il se restaure à chaque vitrine ouverte et à chaque fragment retrouvé.</span></div></div>
+ </div></section>
+ <section class="mur" id="collection" aria-labelledby="t-coll"><div class="wrap">
+  <div class="head-row"><div><p class="eyebrow">La collection permanente</p><h2 id="t-coll">Six salles, trente histoires</h2>
+   <p class="lede" style="margin-top:1rem">Guide ORA : ouvrez les vitrines, puis résolvez l'épreuve de chaque salle pour gagner son fragment. Les cadres bleutés signalent une archive fictive de 2046.</p></div>
+   <div style="min-width:14rem;flex:1;max-width:22rem" class="stack"><span class="mono">${d} / 6 fragments</span>${barre(d/6,"Fragments retrouvés")}</div></div>
+  <ul class="accroche trois">${rooms.map((r,i)=>`<li class="oeuvre"><a class="ouvrir" href="#salle-${i+1}" aria-label="Entrer dans la salle ${i+1} : ${esc(r.title)}">${tableau(r.m,"r:"+i,360,"","Salle "+(i+1)+", "+r.title)}</a>
+   <div class="cartel"><span class="mono">Salle 0${i+1} · ${r.theme}</span><h3>${r.title}</h3><span>${r.intro}</span>
+    <div class="etat">${sceau(r,s.done.includes(i))}<span>${s.done.includes(i)?"Fragment "+r.fragment+" retrouvé":"Fragment à retrouver : "+r.fragment}</span></div>
+    <div class="actions"><a class="btn" href="#salle-${i+1}">${s.done.includes(i)?"Revoir la salle":"Explorer"}</a></div></div></li>`).join("")}</ul>
+ </div></section>
+ <section class="salle"><div class="wrap"><div class="deux" style="margin-top:0">
+  <div class="panneau"><p class="eyebrow">Salle secrète</p><h3>Le cœur de la mémoire</h3><p>Une salle secrète attend les visiteurs qui réunissent les six fragments.</p><div class="actions">${d<6?`<button class="btn" type="button" disabled>Encore ${6-d} fragment${6-d>1?"s":""}</button>`:`<a class="btn" href="#secret">Ouvrir la salle secrète</a>`}</div></div>
+  <div class="panneau"><p class="eyebrow">Frise des réussites</p><h3>De 1987 à 2046</h3><p>Explorez les événements réels et les archives fictives du futur, dans l'ordre du temps.</p><div class="actions"><a class="btn ghost" href="#frise">Ouvrir la frise</a></div></div></div>
+  <p class="eyebrow" style="margin-top:3.5rem">Expositions temporaires</p>
+  <div class="annexes">
+   <div class="annexe"><h3>Le salon de jeu</h3><p>Roue d’ORA, bluff et Vrai ou Futur : misez vos jetons de mémoire, jamais d’argent.</p><a href="#salon">Faites vos jeux</a></div>
+   <div class="annexe"><h3>Laboratoire d’expertise</h3><p>Collez un texte : score de fiabilité expliqué, indices et incertitudes.</p><a href="#expertise">Expertiser</a></div>
+   <div class="annexe"><h3>Ce que disent les chiffres</h3><p>Internet, mortalité infantile, électricité solaire : données réelles et projection 2046.</p><a href="#donnees">Consulter</a></div>
+   <div class="annexe"><h3>L'atelier du Gardien</h3><p>Un objet connecté imaginaire et son jumeau numérique protègent les œuvres.</p><a href="#atelier">Entrer</a></div></div>
+ </div></section>`}
+
+function vSalle(i){const r=rooms[i],seenN=r.items.filter(it=>s.seen.includes(it.id)).length,ok=s.done.includes(i);
+ const extra=i===3?`<div class="panneau"><p class="eyebrow">Laboratoire de sobriété</p><h3>Huit unités de mémoire, pas une de plus</h3><p>Budget simulé : 8 unités de mémoire vive. Choisissez des usages sans dépasser le budget.</p>
+   <div class="cases" id="lab">${[["Archives",2],["Navigation accessible",2],["Animations haute définition",5],["Recherche locale",2],["Son optionnel",1]].map(([n,v],k)=>`<label><input type="checkbox" value="${v}" id="lab-${k}"> ${n} : ${v} unité${v>1?"s":""}</label>`).join("")}</div>
+   <div class="jauge-ram" id="ram" aria-hidden="true">${"<span></span>".repeat(8)}</div><p id="labresult" role="status"></p><p class="note">Simulation pédagogique, pas une mesure réelle de la mémoire.</p></div>`
+ :i===4?`<div class="panneau"><p class="eyebrow">Capsule temporelle</p><h3>Une lettre pour 2046</h3><label class="lab" for="letter">Votre message pour 2046 (gardé uniquement sur cet appareil)</label><textarea id="letter" rows="4">${esc(s.letter)}</textarea><div class="actions"><button class="btn" type="button" id="keep">Conserver dans la capsule</button></div><p role="status" id="keep-st" class="note"></p></div>`
+ :i===5?`<div class="panneau"><p class="eyebrow">Simulateur de décisions</p><h3>Vos trois priorités pour demain</h3><p>Choisissez jusqu'à trois priorités. Elles composent votre profil sur le certificat.</p><div class="puces" id="priorities"></div><p class="note" id="prio-st" role="status"></p></div>`
+ :`<div class="panneau"><p class="eyebrow">Fragment de la salle</p><h3>${r.fragment}</h3><div class="etat" id="frag-etat" style="color:inherit">${sceau(r,ok)}<span>${ok?"Retrouvé. Il est tamponné dans votre passeport.":"Résolvez l'épreuve pour le retrouver."}</span></div><p class="note">${seenN} vitrine${seenN>1?"s":""} ouverte${seenN>1?"s":""} sur 5 dans cette salle. Chaque vitrine ouverte restaure une partie de son tableau.</p></div>`;
+ return `<section class="mur" aria-labelledby="t-salle"><div class="wrap">
+  <a class="retour-lien" href="#accueil" style="color:var(--wall-soft)">← Collection</a>
+  <div class="head-row" style="margin-top:1.2rem"><div><p class="eyebrow">Salle 0${i+1} / 06 · ${r.theme}</p><h2 id="t-salle">${r.title}</h2><p class="lede" style="margin-top:1rem">${r.intro}</p></div>
+   <div style="min-width:14rem;flex:1;max-width:22rem" class="stack"><span class="mono">${seenN} / 5 vitrines · ${ok?"fragment retrouvé":"fragment à retrouver"}</span>${barre(seenN/5,"Vitrines ouvertes dans cette salle")}</div></div>
+  <ul class="accroche cinq">${r.items.map(it=>`<li class="oeuvre"><button class="ouvrir" type="button" data-art="${it.id}" aria-haspopup="dialog" aria-label="Ouvrir la vitrine : ${esc(it.t)}">${tableau(it.m,"i:"+it.id,300,it.an,it.t+", "+it.an,it.fic)}</button>
+   <div class="cartel"><span class="mono">${it.inv} · ${badge(it.fic)}</span><h3>${it.t}</h3><span>${it.an.replace(" · fiction","")}</span>
+    <div class="actions"><button class="btn" type="button" data-art="${it.id}">${s.seen.includes(it.id)?"Relire":"Ouvrir la vitrine"}</button></div></div></li>`).join("")}</ul>
+ </div></section>
+ <section class="salle"><div class="wrap"><div class="deux" style="margin-top:0">
+  <div class="panneau"><p class="eyebrow">Épreuve du fragment</p><h3 id="q-t">${r.q}</h3>
+   <div class="choix" role="group" aria-labelledby="q-t">${r.opts.map((o,j)=>`<button type="button" data-ans="${j}" class="${ok&&j===r.correct?"ok":""}">${o}</button>`).join("")}</div>
+   <p id="feedback" role="status">${ok?`Fragment déjà obtenu : <strong>${r.fragment}</strong>. ${r.ex}`:""}</p></div>
+  ${extra}</div>
+  <nav class="suivant" aria-label="Salles">${i>0?`<a class="btn ghost" href="#salle-${i}">← Salle ${i}</a>`:`<a class="btn ghost" href="#accueil">← Collection</a>`}${i<5?`<a class="btn" href="#salle-${i+2}">Salle suivante →</a>`:`<a class="btn" href="#passeport">Voir mon passeport →</a>`}</nav>
+ </div></section>`}
+
+function succes(){return[["Explorateur du passé","Un premier fragment",s.done.length>0],["Gardien des archives","Les 30 vitrines",s.seen.length===30],["Maître de la pénurie","Le fragment de la salle 4",s.done.includes(3)],["Visionnaire 2046","Les 6 fragments",s.done.length===6]]}
+function vPasseport(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
+ <p class="eyebrow" style="margin-top:1.2rem">Document de voyage temporel</p><h2>Passeport du visiteur</h2>
+ <div class="passeport"><div class="cover"><div><p class="eyebrow">Musée 2046 · République des souvenirs</p><h3>PASSEPORT</h3></div>
+   <div class="stack" style="gap:.3rem"><label for="pname">Nom du visiteur</label><input type="text" id="pname" value="${esc(s.name)}" autocomplete="given-name" placeholder="Votre prénom"></div>
+   <p class="mono" style="color:var(--wall-soft)">${s.done.length}/6 fragments · ${s.seen.length}/30 vitrines</p></div>
+  <div class="pages"><div class="tampons">${rooms.map((r,i)=>`<div class="tampon${s.done.includes(i)?" ok":""}">${sceau(r,s.done.includes(i))}<strong>${r.fragment}</strong><span class="note">${r.title}</span><a href="#salle-${i+1}" class="note">${s.done.includes(i)?"Revoir":"Aller à la salle"}</a></div>`).join("")}</div>
+   ${barre(s.done.length/6,"Fragments retrouvés")}
+   <div><h3 style="margin-bottom:.6rem">Succès</h3><ul class="succes">${succes().map(([n,c,ok])=>`<li><span class="mono" style="color:${ok?"var(--ok)":"var(--ink-soft)"}">${ok?"Obtenu":"À venir"}</span><span><strong>${n}</strong> · ${c}</span></li>`).join("")}</ul></div>
+   <div class="actions">${s.done.length<6?`<button class="btn" type="button" disabled>Certificat : ${6-s.done.length} fragment${6-s.done.length>1?"s":""} manquant${6-s.done.length>1?"s":""}</button>`:`<a class="btn" href="#secret">Certificat et salle secrète</a>`}</div></div></div>
+ </div></section>`}
+
+function profil(){return s.choices.includes("Écologie")||s.choices.includes("Sobriété")?"Réparateur du monde":s.choices.includes("Éthique")?"Veilleur éthique":s.choices.includes("Innovation")?"Architecte du futur":"Gardien de la mémoire"}
+function vSecret(){if(s.done.length<6)return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a><p class="eyebrow" style="margin-top:1.2rem">Accès refusé</p><h2>La salle secrète est scellée</h2><p class="lede" style="margin-top:1rem">Il vous manque ${6-s.done.length} fragment${6-s.done.length>1?"s":""}. Revenez quand les six sceaux seront réunis.</p><div class="actions" style="margin-top:1.4rem"><a class="btn" href="#passeport">Voir mon passeport</a></div></div></section>`;
+ return `<section class="mur"><div class="wrap"><p class="eyebrow">Archive confidentielle · déverrouillée</p><h2>Le cœur de la mémoire</h2><p class="lede" style="margin-top:1rem">Le monde de 2046 commence par les décisions prises aujourd'hui. Les six fragments sont réunis, et le musée se souvient.</p>
+  <div class="diplome"><div class="in"><p class="mono" style="color:var(--label-soft)">Certificat de visite · Musée 2046</p><p>Le musée des réussites de l'Humanité certifie que</p><h3>${esc(s.name||"Visiteur")}</h3><p>a restauré la mémoire collective et reçoit le titre de</p><p class="profil">${profil()}</p>
+   <div class="sceaux">${rooms.map(r=>sceau(r,true)).join("")}</div><p class="note" style="color:var(--label-soft)">6 fragments retrouvés · ${s.seen.length} vitrines découvertes · Priorités : ${s.choices.map(esc).join(", ")||"Préserver et transmettre"}</p></div></div>
+  <div class="actions" style="margin-top:1.6rem">${imprimable?`<button class="btn" type="button" id="print">Imprimer le certificat</button>`:""}<a class="btn ghost" href="#accueil">Retour au musée</a></div></div></section>`}
+
+const X=a=>((a-1985)/61*100);
+function vFrise(){const list=[...allItems].sort((a,b)=>parseInt(a.an)-parseInt(b.an)),cnt={},tot={};list.forEach(it=>{const a=parseInt(it.an);tot[a]=(tot[a]||0)+1});const FH=56+Math.max(...Object.values(tot))*12;
+ return `<section class="mur"><div class="wrap"><a class="retour-lien" href="#accueil" style="color:var(--wall-soft)">← Collection</a>
+  <p class="eyebrow" style="margin-top:1.2rem">Frise chronologique</p><h2>De 1987 à 2046</h2><p class="lede" style="margin-top:1rem">Trente réussites, réelles ou imaginées. Les losanges dorés sont des archives, les losanges bleus des fictions de 2046. Un losange plein signale une vitrine déjà ouverte.</p>
+  <div class="frise mono" style="height:${FH}px" aria-label="Frise de 1985 à 2046"><div class="axe" style="top:${FH-34}px"></div><div class="maintenant" style="left:${X(2026)}%;top:0;bottom:30px"><span style="top:auto;bottom:6px">Aujourd'hui</span></div>
+   ${[1985,1995,2006,2016,2026,2036,2046].map(a=>`<span class="an" style="left:${X(a)}%;top:${FH-24}px">${a}</span>`).join("")}
+   ${list.map(it=>{const a=parseInt(it.an);cnt[a]=(cnt[a]||0)+1;return`<button type="button" class="${it.fic?"fiction":""}${s.seen.includes(it.id)?" vu":""}" style="left:${X(a)}%;top:${FH-41-(cnt[a]-1)*12}px" data-art="${it.id}" aria-label="${esc(it.an)} : ${esc(it.t)}"></button>`}).join("")}</div>
+  <ul class="accroche cinq">${list.map(it=>`<li class="oeuvre"><button class="ouvrir" type="button" data-art="${it.id}" aria-haspopup="dialog" aria-label="Ouvrir la vitrine : ${esc(it.t)}">${tableau(it.m,"i:"+it.id,280,it.an,it.t+", "+it.an,it.fic)}</button>
+   <div class="cartel"><span class="mono">${esc(it.an)} · ${badge(it.fic)}</span><h3>${it.t}</h3><span class="note" style="color:var(--label-soft)">Salle ${it.i+1} · ${rooms[it.i].title}</span></div></li>`).join("")}</ul>
+ </div></section>`}
+
+/* Vrai ou Futur */
+let ordre=[],qn=0,score=0,repondu=false;
+function melanger(){const r=mulberry(Date.now()&0xffffffff);ordre=O.map(o=>o.id).sort(()=>r()-.5);qn=0;score=0}
+melanger();
+function vVof(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
+ <p class="eyebrow" style="margin-top:1.2rem">Exposition temporaire · Info ou intox</p><h2>Vrai ou Futur ?</h2>
+ <p class="lede" style="margin-top:1rem">Une affirmation, deux portes : est-ce arrivé, ou est-ce un futur imaginé ? Une bonne réponse restaure le tableau. Chaque réponse cite sa source. Raccourcis : <kbd>V</kbd> pour « C'est arrivé », <kbd>F</kbd> pour « C'est imaginé ».</p>
+ <div class="deux"><div class="tableau" id="vof-tab"></div><div class="panneau" id="jeu"></div></div></div></section>`}
+function vofTab(){const o=byO[ordre[Math.min(qn,ordre.length-1)]];const t=$("#vof-tab");if(!t)return;
+ t.innerHTML=tableau(o.m,"v:"+o.id,480,repondu?String(o.an):"",repondu?o.t+", "+o.an:"Œuvre mystère")+`<div class="cartel" style="margin-top:1rem"><span class="mono">Inv. V-${String(O.indexOf(o)+1).padStart(2,"0")} · En restauration</span><strong>${repondu?o.t:"Œuvre mystère"}</strong><span>${repondu?o.an+" · "+(o.type==="futur"?"futur imaginé":"archive vérifiée"):"Année masquée jusqu'à votre réponse"}</span></div>`;mount(t)}
+function question(){repondu=false;const jeu=$("#jeu");if(!jeu)return;if(qn>=ordre.length)return fin();const o=byO[ordre[qn]];vofTab();
+ jeu.innerHTML=`<div class="mono" style="display:flex;justify-content:space-between;gap:1rem;color:var(--ink-soft)"><span>Affirmation ${qn+1} sur ${ordre.length}</span><span id="score">Score : ${score}</span></div>
+  <h3 id="q-txt" style="font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.15">« ${o.q} »</h3>
+  <div class="choix duo" role="group" aria-labelledby="q-txt"><button type="button" data-r="archive" aria-keyshortcuts="V">C'est arrivé<small>Archive vérifiable</small></button><button type="button" data-r="futur" aria-keyshortcuts="F">C'est imaginé<small>Futur inventé</small></button></div>
+  <div id="retour" role="status" aria-live="polite" class="stack" style="gap:.6rem"></div>`}
+function repondre(b){if(repondu)return;repondu=true;const o=byO[ordre[qn]],bon=b.dataset.r===o.type;if(bon){score++;gain(1,"bonne réponse")}
+ $$("#jeu [data-r]").forEach(x=>{x.disabled=true;if(x.dataset.r===o.type)x.classList.add("ok")});if(!bon)b.classList.add("ko");
+ const before=s.vof[o.id];s.vof[o.id]=bon?1:Math.max(.04,before-.08);save();const t=$("#vof-tab");const keep={};keep["v:"+o.id]=before;
+ t.innerHTML="";vofTab();plates.filter(p=>p.k==="v:"+o.id).forEach(p=>{p.disp=before;p.drawn=-1;p.paint()});
+ $("#retour").innerHTML=`<p class="verdict ${bon?"ok":"ko"}">${bon?"Exact : le tableau est restauré.":"Raté : la mémoire s'efface un peu plus."}</p><p>${o.type==="archive"?`C'est arrivé, en ${o.an}. `:""}${o.txt}</p><p class="note">Source : ${o.src}${o.url?` <a href="${o.url}" rel="noopener" target="_blank">Consulter</a>`:""}</p>
+  <div class="actions"><button class="btn" type="button" id="suite">${qn+1<ordre.length?"Affirmation suivante":"Voir le bilan"}</button></div>`;
+ $("#score").textContent="Score : "+score;$("#suite").focus({preventScroll:true})}
+function fin(){const m=O.reduce((a,o)=>a+s.vof[o.id],0)/O.length;$("#jeu").innerHTML=`<p class="mono">Bilan</p><h3>Vous avez reconnu ${score} affirmation${score>1?"s":""} sur ${ordre.length}.</h3><p>Les tableaux de cette exposition sont restaurés à ${pct(m)} %.</p><div class="actions"><button class="btn" type="button" id="rejouer">Rejouer</button><button class="btn ghost" type="button" id="effacer">Effacer et recommencer</button></div>`;$("#rejouer").focus({preventScroll:true})}
+
+/* Données */
+const SERIES=[
+ {id:"internet",nom:"Internet",titre:"De 18 % à 67 % de l'Humanité connectée",unite:"% de la population mondiale",max:100,reel:[[2006,17.6],[2008,23],[2010,28.7],[2012,35],[2014,40],[2016,45],[2018,51],[2020,59],[2022,64],[2023,67]],proj:[[2023,67,67,67],[2030,75,71,79],[2035,81,75,86],[2040,86,78,91],[2046,90,80,95]],src:"Union internationale des télécommunications, via Our World in Data.",url:"https://ourworldindata.org/internet"},
+ {id:"enfants",nom:"Mortalité infantile",titre:"Deux fois moins d'enfants meurent avant 5 ans",unite:"% des enfants qui meurent avant 5 ans",max:7,reel:[[2006,6.1],[2008,5.7],[2010,5.3],[2012,4.9],[2014,4.6],[2016,4.3],[2018,4.0],[2020,3.8],[2022,3.7]],proj:[[2022,3.7,3.7,3.7],[2030,3.1,2.8,3.4],[2035,2.7,2.3,3.1],[2040,2.4,1.9,2.9],[2046,2.0,1.5,2.7]],src:"Groupe inter-agences des Nations unies (UN IGME), via Our World in Data.",url:"https://ourworldindata.org/child-mortality"},
+ {id:"solaire",nom:"Électricité solaire",titre:"Le soleil passe de 0,02 % à 5,5 % de l'électricité mondiale",unite:"% de la production d'électricité mondiale",max:50,reel:[[2006,.02],[2008,.06],[2010,.15],[2012,.5],[2014,.9],[2016,1.4],[2018,2.2],[2019,2.6],[2020,3.2],[2021,3.7],[2022,4.5],[2023,5.5]],proj:[[2023,5.5,5.5,5.5],[2030,16,12,20],[2035,23,16,30],[2040,30,20,40],[2046,37,24,48]],src:"Ember, via Our World in Data.",url:"https://ourworldindata.org/renewable-energy"}
+];
+const fmt=v=>v.toLocaleString("fr-FR",{maximumFractionDigits:v<1?2:1});
+function vDonnees(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
+ <p class="eyebrow" style="margin-top:1.2rem">Exposition temporaire · Data Detective</p><h2>Ce que disent les chiffres</h2>
+ <p class="lede" style="margin-top:1rem">Trois réussites mesurées de 2006 à 2023, puis prolongées jusqu'en 2046. Le trait doré montre les données observées ; le pointillé et sa zone montrent une projection, donc une hypothèse.</p>
+ <div class="onglets" role="tablist" aria-label="Choisir une série" id="onglets">${SERIES.map((x,i)=>`<button role="tab" type="button" id="tab-${x.id}" aria-controls="graph" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-s="${x.id}">${x.nom}</button>`).join("")}</div>
+ <div class="panneau graph" role="tabpanel" id="graph"></div><div class="panneau" id="controle" style="margin-top:1.6rem"></div></div></section>`}
+function graph(id){const S=SERIES.find(x=>x.id===id);$$("#onglets [role=tab]").forEach(t=>{const on=t.dataset.s===id;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1});$("#graph").setAttribute("aria-labelledby","tab-"+id);
+ const W=680,H=320,ml=46,mr=70,mt=18,mb=34,x=a=>ml+(a-2006)/40*(W-ml-mr),y=v=>mt+(1-v/S.max)*(H-mt-mb),P=(arr,k)=>arr.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+","+y(p[k]).toFixed(1)).join("");
+ const bande=P(S.proj,3)+[...S.proj].reverse().map(p=>"L"+x(p[0]).toFixed(1)+","+y(p[2]).toFixed(1)).join("")+"Z",last=S.reel[S.reel.length-1],end=S.proj[S.proj.length-1];
+ $("#graph").innerHTML=`<p class="titre">${S.titre}</p><p class="note">${S.unite}, monde, 2006 à 2046</p>
+ <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.nom} : ${fmt(S.reel[0][1])} en ${S.reel[0][0]}, ${fmt(last[1])} en ${last[0]}, projection de ${fmt(end[1])} en 2046, entre ${fmt(end[2])} et ${fmt(end[3])}.">
+  ${[0,.25,.5,.75,1].map(k=>k*S.max).map(t=>`<line class="grid" x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}"/><text x="${ml-8}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join("")}
+  ${[2006,2016,2026,2036,2046].map(a=>`<text x="${x(a)}" y="${H-10}" text-anchor="middle">${a}</text>`).join("")}
+  <line class="auj" x1="${x(2026)}" x2="${x(2026)}" y1="${mt}" y2="${H-mb}"/><text x="${x(2026)+5}" y="${mt+10}">Aujourd'hui</text>
+  <path class="bande" d="${bande}"/><path class="proj" d="${P(S.proj,1)}"/><path class="reel" d="${P(S.reel,1)}"/>
+  ${S.reel.map(p=>`<circle class="pt" cx="${x(p[0])}" cy="${y(p[1])}" r="3.2"/>`).join("")}<circle class="pt" cx="${x(last[0])}" cy="${y(last[1])}" r="5.5"/>
+  <text class="lab" x="${x(last[0])-8}" y="${y(last[1])-12}" text-anchor="end">${fmt(last[1])} (${last[0]})</text><text class="lab" x="${x(2046)+6}" y="${y(end[1])+4}">${fmt(end[1])} ?</text></svg></div>
+ <div class="legende"><span><i></i>Données observées</span><span><i class="p"></i>Projection 2046 : tendance prolongée, hypothèse</span></div>
+ <p class="note">Source : <a href="${S.url}" rel="noopener" target="_blank">${S.src}</a></p>
+ <details><summary>Voir les données en tableau</summary><table><thead><tr><th scope="col">Année</th><th scope="col">Valeur</th><th scope="col">Statut</th></tr></thead><tbody>${S.reel.map(p=>`<tr><td>${p[0]}</td><td>${fmt(p[1])}</td><td>Observé</td></tr>`).join("")}${S.proj.slice(1).map(p=>`<tr><td>${p[0]}</td><td>${fmt(p[1])} (${fmt(p[2])} à ${fmt(p[3])})</td><td>Projection</td></tr>`).join("")}</tbody></table></details>`}
+
+/* Atelier */
+function vAtelier(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
+ <p class="eyebrow" style="margin-top:1.2rem">Exposition temporaire · Ctrl+Alt+Lab</p><h2>Le Gardien, et son jumeau numérique</h2>
+ <p class="lede" style="margin-top:1rem">Le Gardien est un objet connecté imaginaire posé dans chaque vitrine. Il mesure la lumière, l'humidité et la température. Son jumeau numérique simule une vitrine : sortez des normes de conservation et regardez l'œuvre s'effacer.</p>
+ <div class="atelier"><div class="stack">${tableau("comete","v:philae",420,"2014","Atterrir sur une comète, 2014")}
+  <div class="panneau fiche"><span class="mono">Fiche technique · objet imaginé</span><dl><dt>Nom</dt><dd>Le Gardien, capteur de vitrine</dd><dt>Lieu</dt><dd>Vitrine S1-01, salle « Explorer l’inconnu »</dd><dt>Utilité</dt><dd>Prévenir le conservateur avant qu’une œuvre fragile ne s’abîme</dd><dt>Carte</dt><dd>Microcontrôleur ESP32, Wi-Fi basse consommation</dd><dt>Lumière</dt><dd>Capteur BH1750, en lux</dd><dt>Climat</dt><dd>Capteur SHT31, humidité relative et température</dd><dt>Envoi</dt><dd>Une mesure par minute vers le jumeau numérique</dd><dt>Alerte</dt><dd>Diode et notification au conservateur</dd></dl></div></div>
+  <div class="panneau jumeau"><div class="stack">
+   <div class="statut" role="status" aria-live="polite"><span class="led" id="led" aria-hidden="true"></span><span id="statut-txt">Conditions conformes</span></div>
+   <div class="capteur" id="c-lux"><div class="l"><label for="s-lux">Éclairement</label><output id="o-lux" for="s-lux">50 lx</output></div><input type="range" id="s-lux" min="0" max="400" step="5" value="50"><span class="note">Norme œuvres fragiles : 50 lx au plus</span></div>
+   <div class="capteur" id="c-hr"><div class="l"><label for="s-hr">Humidité relative</label><output id="o-hr" for="s-hr">50 %</output></div><input type="range" id="s-hr" min="20" max="85" step="1" value="50"><span class="note">Norme : entre 45 et 55 %</span></div>
+   <div class="capteur" id="c-t"><div class="l"><label for="s-t">Température</label><output id="o-t" for="s-t">20 °C</output></div><input type="range" id="s-t" min="10" max="35" step="0.5" value="20"><span class="note">Norme : entre 18 et 22 °C</span></div></div>
+   <div class="stack" style="gap:.6rem"><span class="mono">Intégrité de l'œuvre</span><span class="grand-chiffre" id="twin-val">${pct(s.vof.philae)} %</span>
+    <svg class="spark" id="spark" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path class="aire" d=""></path><path class="ligne" d=""></path></svg>
+    <p class="note">Remettez les curseurs dans les normes pour arrêter l'effacement, puis restaurez l'œuvre dans Vrai ou Futur.</p><div class="actions"><button class="btn" type="button" id="spike">Simuler un dépassement</button><button class="btn ghost" type="button" id="twin-reset">Revenir aux normes</button></div><div><p class="lab">Journal des alertes</p><ol class="alertes" id="alertes"><li class="note">Aucune alerte pour l'instant.</li></ol></div></div></div></div></div></section>`}
+const hist=[];
+function lire(){const L=$("#s-lux");if(!L)return 0;const lux=+L.value,hr=+$("#s-hr").value,t=+$("#s-t").value,j=()=>Math.random()-.5;
+ $("#o-lux").textContent=Math.max(0,Math.round(lux+j()*4))+" lx";$("#o-hr").textContent=(hr+j()*.8).toFixed(1).replace(".",",")+" %";$("#o-t").textContent=(t+j()*.3).toFixed(1).replace(".",",")+" °C";
+ const st={lux:Math.max(0,lux-50)/150,hr:Math.max(0,Math.abs(hr-50)-5)/15,t:Math.max(0,Math.abs(t-20)-2)/6};
+ $("#c-lux").classList.toggle("alerte",st.lux>0);$("#c-hr").classList.toggle("alerte",st.hr>0);$("#c-t").classList.toggle("alerte",st.t>0);
+ const _c=0;const causes=[st.lux>0&&"lumière trop forte",st.hr>0&&(hr>55?"air trop humide":"air trop sec"),st.t>0&&(t>22?"trop chaud":"trop froid")].filter(Boolean),total=st.lux+st.hr+st.t;
+ $("#led").classList.toggle("alerte",total>0);const msg=total>0?"Alerte : "+causes.join(", ")+". L'œuvre s'efface.":"Conditions conformes";if($("#statut-txt").textContent!==msg)$("#statut-txt").textContent=msg;if(total>0&&!alerteActive){alerteActive=true;logAlerte("Seuil dépassé : "+causes.join(", ")+". Diode rouge, notification envoyée au conservateur.","alerte")}if(total===0&&alerteActive){alerteActive=false;logAlerte("Conditions revenues dans les normes.","ok")}return total}
+setInterval(()=>{if(document.hidden||route!=="atelier")return;const st=lire();if(st>0){s.vof.philae=Math.max(.02,s.vof.philae-.012*Math.min(3,st));save()}hist.push(s.vof.philae);if(hist.length>60)hist.shift();const v=$("#twin-val");if(v)v.textContent=pct(s.vof.philae)+" %";
+ const p=$("#spark"),n=hist.length;if(p&&n){const pts=hist.map((v,i)=>[(n<2?0:i/(n-1))*200,44-v*42]),d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join("");$(".ligne",p).setAttribute("d",d);$(".aire",p).setAttribute("d",d+`L${pts[n-1][0]},46L0,46Z`)}},1000);
+
+function vCredits(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
+ <p class="eyebrow" style="margin-top:1.2rem">Cartels, sources et mentions</p><h2>Crédits et sources</h2><div class="credits">
+ <div><h3>L'équipe</h3><p>Thomas, Thibault, Noé et Nouhayla, pour la Nuit de l'Info 2026 à l'EdN, Lille.</p><p>Textes de médiation et scénarios prospectifs originaux. Les dates 2046 sont fictives. Code et tableaux génératifs sous licence MIT : chaque tableau est dessiné par le navigateur, aucune image tierce.</p></div>
+ <div><h3>Sources</h3><ul><li>Liens institutionnels indiqués dans chaque vitrine (ESA, NASA, EHT, OMS, PNUE, ONU, AIE, GNU, Internet Archive, Europeana)</li><li><a href="https://ourworldindata.org/" rel="noopener" target="_blank">Our World in Data</a> pour le Cabinet des données (UIT, UN IGME, Ember)</li><li>Vrai ou Futur : CERN, ESA, LIGO, EHT, LLNL, CCNUCC, revue Science, Clay Institute, DeepMind, EUR-Lex</li></ul></div>
+ <div><h3>Mentions et vie privée</h3><p>Aucun compte, aucun cookie, aucun traceur. Votre progression, votre prénom et votre lettre restent dans votre navigateur. Les polices viennent de Google Fonts.</p><p>Le laboratoire de mémoire est une simulation pédagogique. Les projections 2046 sont des hypothèses.</p><p>Éditeur : équipe Souvenirs de 2046 (Thomas Verschueren-Midy, Nouhayla Hanfouri, Noé Labbé, Thibault Lancelle), École du Numérique by FGES, Lille, dans le cadre de la Nuit de l’Info 2026. Hébergeur : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Code sous licence MIT.</p></div></div></div></section>`}
+
+/* ---------- Fenêtre vitrine ---------- */
+const vue=$("#vue");let vueItem=null;
+function vitrine(id){const it=allItems[id],before=lvl("i:"+id);if(!s.seen.includes(id)){s.seen.push(id);save();gain(1,"vitrine ouverte")}vueItem=id;const r=rooms[it.i];
+ $("#vue-in").innerHTML=`${tableau(it.m,"i:"+id,520,it.an,it.t+", "+it.an,it.fic)}<div class="txt"><span class="mono">${it.inv} · Salle ${it.i+1} · Vitrine ${it.j+1}/5</span><h2 id="vue-titre">${it.t}</h2><span>${badge(it.fic)} <span class="mono">${esc(it.an)}</span></span><p>${it.txt}</p>
+  ${it.url?`<p><a href="${it.url}" target="_blank" rel="noopener">Consulter la source institutionnelle</a></p>`:it.fic?`<p class="note">Archive fictive : ce récit imagine 2046.</p>`:""}
+  <p class="note">${s.done.includes(it.i)?"Fragment de la salle retrouvé : le tableau est entièrement restauré.":"Vitrine ouverte : le tableau est en partie restauré. Le fragment de la salle le restaurera entièrement."}</p>
+  <div class="actions">${it.j<4?`<button class="btn" type="button" data-art="${id+1}">Vitrine suivante</button>`:""}<button class="btn ghost" type="button" data-close>Retour à la salle ${it.i+1}</button></div></div>`;
+ const st={};st["i:"+id]=before;mount($("#vue-in"),st);if(!vue.open)typeof vue.showModal==="function"?vue.showModal():vue.setAttribute("open","")}
+function fermer(){if(vue.open)vue.close?vue.close():vue.removeAttribute("open")}
+vue.addEventListener("close",()=>{const id=vueItem;vueItem=null;rerender();const b=$(`.ouvrir[data-art="${id}"]`);b&&b.focus({preventScroll:true})});
+vue.addEventListener("click",e=>{if(e.target===vue||e.target.closest("[data-close]"))fermer();const a=e.target.closest("[data-art]");if(a)vitrine(+a.dataset.art)});
+$("#vue-fermer").addEventListener("click",fermer);
+
+/* ---------- Jetons de mémoire (aucun argent réel) ---------- */
+if(typeof s.jetons!=="number")s.jetons=10;s.bluff=s.bluff||{plays:0,wins:0};
+const toastEl=document.createElement("div");toastEl.className="toast";toastEl.setAttribute("role","status");document.body.appendChild(toastEl);let toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("on"),2800)}
+function gain(n,why){s.jetons=Math.max(0,s.jetons+n);save();const j=$("#jetons");if(j)j.textContent=s.jetons;const js=$("#jetons-salon");if(js)js.textContent=s.jetons;const sp=$("#spin");if(sp&&!spinning)sp.disabled=s.jetons<1;if(n)toast(`${n>0?"+":""}${n} jeton${Math.abs(n)>1?"s":""} de mémoire · ${why}`)}
+
+/* ---------- Laboratoire d'expertise (Info ou intox) ---------- */
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const STOP=new Set("les des une un le la de du et en au aux pour par sur dans que qui est sont avec plus ont pas ce cette ces il elle ils elles nous vous leur leurs son sa ses on a se ne y d l s c qu n m t j".split(" "));
+const toks=t=>norm(t).split(/[^a-z0-9%]+/).filter(w=>w.length>2&&!STOP.has(w));
+const CORPUS=[
+ [1,"Selon l'Organisation mondiale de la santé, la mortalité infantile a baissé de moitié depuis 1990, d'après le rapport publié en 2023."],
+ [1,"L'Agence spatiale européenne indique que la sonde Rosetta a atteint la comète 67P en août 2014, après dix ans de voyage."],
+ [1,"D'après une étude publiée dans la revue Nature, les chercheurs estiment l'effet à environ 12 %, avec une marge d'erreur de 3 points."],
+ [1,"Les données de l'Insee montrent une hausse de 1,2 % sur un an ; ces chiffres provisoires pourraient être révisés."],
+ [1,"Le CERN a annoncé le 4 juillet 2012 l'observation d'une nouvelle particule compatible avec le boson de Higgs."],
+ [1,"Selon Our World in Data, la part du solaire dans l'électricité mondiale atteignait 5,5 % en 2023."],
+ [1,"Les premiers résultats suggèrent une amélioration, mais l'équipe précise que d'autres essais sont nécessaires."],
+ [1,"Le rapport du Giec, publié en 2023, synthétise des milliers d'études et indique plusieurs scénarios possibles."],
+ [1,"L'université de Lille a publié ses résultats dans une revue à comité de lecture, accessibles en ligne."],
+ [1,"Les Nations unies ont adopté en 2015 dix-sept objectifs de développement durable, consultables sur leur site officiel."],
+ [1,"Le ministère précise que l'enquête porte sur 2 000 personnes interrogées entre mars et avril 2024."],
+ [1,"Les astronomes de l'Event Horizon Telescope ont publié l'image le 10 avril 2019 après deux ans d'analyse."],
+ [1,"Cette estimation reste incertaine ; elle dépend des hypothèses retenues par les auteurs de l'étude."],
+ [1,"Le Lawrence Livermore National Laboratory a annoncé en décembre 2022 un gain d'énergie lors d'une expérience de fusion."],
+ [0,"INCROYABLE : les scientifiques vous CACHENT la vérité sur ce remède miracle !!! Partagez avant que ce soit supprimé."],
+ [0,"On vous ment depuis des années, les médias ne veulent pas que vous sachiez ça. Faites tourner !"],
+ [0,"Un ami médecin m'a dit que ce produit guérit 100 % des maladies, c'est prouvé, personne n'en parle."],
+ [0,"Choc ! Ce que le gouvernement cache sur l'eau du robinet va vous faire peur."],
+ [0,"Des experts affirment que tout le monde sera remplacé par des robots l'année prochaine, c'est certain."],
+ [0,"Scandale : big pharma et les élites ont tout organisé, ouvrez les yeux !!!"],
+ [0,"Il paraît que la NASA a trouvé une ville sur Mars mais ils ont effacé les photos."],
+ [0,"Méthode secrète garantie : perdez dix kilos en trois jours sans aucun effort."],
+ [0,"Hallucinant ! Cette vidéo prouve définitivement que la Terre est plate, les médias mainstream se taisent."],
+ [0,"Tout le monde sait que les vaccins contiennent des puces, c'est la vérité qu'on ne dit jamais."],
+ [0,"URGENT : partagez à tous vos contacts, le réseau va être coupé demain soir par les autorités."],
+ [0,"Certains scientifiques disent que le soleil va s'éteindre bientôt, ils ne veulent pas que ça se sache."],
+ [0,"La vérité enfin révélée : ce complot mondial explique tout ce qui vous arrive."],
+ [0,"Ce remède naturel totalement sans danger remplace tous les médicaments, les docteurs détestent cette astuce."]
+];
+const NB=(()=>{const c={0:{},1:{}},n={0:0,1:0},d={0:0,1:0},V=new Set();CORPUS.forEach(([y,t])=>{d[y]++;toks(t).forEach(w=>{c[y][w]=(c[y][w]||0)+1;n[y]++;V.add(w)})});
+ return{predict(t){const ws=toks(t);let l1=Math.log(d[1]/(d[0]+d[1])),l0=Math.log(d[0]/(d[0]+d[1]));const contrib=[];
+  ws.forEach(w=>{const p1=((c[1][w]||0)+1)/(n[1]+V.size),p0=((c[0][w]||0)+1)/(n[0]+V.size);l1+=Math.log(p1);l0+=Math.log(p0);if(V.has(w))contrib.push([w,Math.log(p1/p0)])});
+  const m=Math.max(l1,l0),p=Math.exp(l1-m)/(Math.exp(l1-m)+Math.exp(l0-m));const seen={};const top=contrib.filter(([w])=>!seen[w]&&(seen[w]=1)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6);return{p,top,known:contrib.length}}}})();
+const RULES=[
+ {id:"source",re:/\b(selon|d['’]apr[eè]s)\s+(l['’]|le |la |les |une |un )?[A-ZÉ][\wÀ-ÿ'’-]*|source\s*:|étude publiée|rapport (de|du|publié)|revue [A-Z]|https?:\/\/\S+/g,pts:15,max:1,lab:"Source nommée",exp:"Le texte dit d'où vient l'information : on peut aller la vérifier."},
+ {id:"insti",re:/\b(OMS|ONU|Nations unies|CNRS|Inserm|INSEE|Insee|NASA|ESA|CERN|UNESCO|Giec|GIEC|Nature|Science|Lancet|université|Our World in Data|ministère|Agence [a-zé]+)\b/g,pts:8,max:1,lab:"Institution identifiable",exp:"Une organisation connue est citée. Il reste à vérifier qu'elle a vraiment dit cela."},
+ {id:"date",re:/\b(1[0-9]|2[0-9]|3[01]|1er)?\s?(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)?\s?\b(19[5-9]\d|20[0-2]\d)\b/gi,pts:6,max:1,lab:"Date précise",exp:"Une date permet de retrouver l'événement et son contexte."},
+ {id:"chiffre",re:/\b\d+([,.]\d+)?\s?(%|millions?|milliards?|km|°C|kg|personnes|ans|points)\b/g,pts:5,max:1,lab:"Chiffre avec unité",exp:"Un chiffre précis et son unité se vérifient plus facilement qu'une impression."},
+ {id:"nuance",re:/\b(environ|estim\w+|pourrai\w+|probablement|il semble|marge d['’]erreur|provisoires?|incertain\w*|suggèrent|nécessaires|hypothèses?)\b/gi,pts:6,max:2,lab:"Nuance et prudence",exp:"Le texte reconnaît ses limites. C'est un bon signe de sérieux."},
+ {id:"sensas",re:/\b(incroyable|choc|choquant|scandale|hallucinant|miracle|révélée?s?|secrète?s?|urgent|garanti\w*|astuce|vous cache\w*|la vérité)\b/gi,pts:-12,max:3,lab:"Vocabulaire sensationnel",exp:"Ces mots cherchent l'émotion plutôt que l'information."},
+ {id:"vague",re:/\b(on dit|on vous|des experts|certains scientifiques|un ami|il paraît|tout le monde sait|personne n['’]en parle|ils ne veulent pas)\b/gi,pts:-12,max:2,lab:"Source vague ou anonyme",exp:"Impossible de savoir qui parle, donc impossible de vérifier."},
+ {id:"partage",re:/\b(partage[zr]?|faites tourner|avant que (ce soit|ça soit) supprim\w+)\b/gi,pts:-10,max:1,lab:"Appel à partager",exp:"Pousser à partager vite empêche de prendre le temps de vérifier."},
+ {id:"complot",re:/\b(complot|big pharma|élites|mainstream|ouvrez les yeux|on vous ment|médias (cachent|se taisent|ne veulent))\b/gi,pts:-10,max:2,lab:"Récit complotiste",exp:"Le texte accuse un groupe caché au lieu d'apporter des preuves."},
+ {id:"absolu",re:/\b(toujours|jamais|totalement|100 ?%|prouvé|définitivement|certain|tous les)\b/gi,pts:-5,max:2,lab:"Affirmation absolue",exp:"La science parle rarement en « toujours » ou « 100 % »."},
+ {id:"futur",re:/\b(en|d['’]ici|dès) (20(2[7-9]|[3-9]\d))\b/gi,pts:-6,max:1,lab:"Affirmation sur le futur",exp:"Un événement futur ne peut pas encore être vérifié : c'est une prévision, au mieux."}
+];
+function expertiser(text){const found=[],marks=[];let rule=50;
+ RULES.forEach(r=>{const ms=[...text.matchAll(r.re)].filter(m=>m[0].trim().length>1);if(!ms.length)return;const k=Math.min(r.max,ms.length);rule+=r.pts*k;found.push({...r,n:k,ex:ms[0][0].trim()});ms.forEach(m=>marks.push([m.index,m.index+m[0].length,r.pts>0?"plus":"moins",r.lab]))});
+ const words=text.trim().split(/\s+/).filter(Boolean).length,caps=(text.match(/\b[A-ZÀ-Ý]{4,}\b/g)||[]).filter(w=>!/^(NASA|CERN|INSEE|UNESCO|GIEC|CNRS|LIGO)$/.test(w)).length,excl=(text.match(/!/g)||[]).length;
+ if(caps>=2){rule-=10;found.push({lab:"Majuscules criées",pts:-10,n:1,ex:caps+" mots en capitales",exp:"Écrire en capitales sert à alarmer, pas à informer."})}
+ if(excl>=3||/[!?]{2,}/.test(text)){rule-=8;found.push({lab:"Ponctuation alarmiste",pts:-8,n:1,ex:excl+" points d'exclamation",exp:"L'excès de « ! » vise l'émotion."})}
+ rule=Math.max(0,Math.min(100,rule));const nb=NB.predict(text),ia=Math.round(nb.p*100),score=Math.round(.7*rule+.3*ia);
+ let marge=8;const doutes=[];
+ if(words<40){marge+=10;doutes.push("Le texte est court : peu d'indices pour juger.")}
+ if(Math.abs(rule-ia)>35){marge+=8;doutes.push("Les règles et le modèle d'IA ne sont pas d'accord : le résultat est fragile.")}
+ if(!found.length){marge+=6;doutes.push("Aucun indice net n'a été repéré, ni positif ni négatif.")}
+ if(nb.known<3){marge+=4;doutes.push("Le modèle d'IA connaît peu de mots de ce texte.")}
+ if(found.some(f=>f.id==="source"))doutes.push("Une source est citée, mais l'outil ne peut pas vérifier qu'elle dit vraiment cela.");
+ doutes.push("L'outil analyse la forme du texte, pas la vérité des faits : il aide à douter, il ne remplace pas la vérification.");
+ return{score,rule,ia,marge:Math.min(30,marge),found,marks,top:nb.top,doutes}}
+function surligner(text,marks){marks.sort((a,b)=>a[0]-b[0]);let out="",i=0;marks.forEach(([a,b,c,l])=>{if(a<i)return;out+=esc(text.slice(i,a))+`<mark class="${c}" title="${esc(l)}">${esc(text.slice(a,b))}</mark>`;i=b});return out+esc(text.slice(i))}
+const EXEMPLES=[
+ ["Article sourcé","Selon l'Agence spatiale européenne, la sonde Rosetta a déposé le robot Philae sur la comète 67P le 12 novembre 2014, après un voyage d'environ dix ans et 6,4 milliards de km. Les données recueillies sont encore étudiées et certaines conclusions pourraient évoluer."],
+ ["Message viral","INCROYABLE !!! Les scientifiques vous CACHENT la vérité : un remède miracle guérit 100 % des maladies. Un ami médecin me l'a confirmé, personne n'en parle. Partagez avant que ce soit supprimé !"],
+ ["Prévision présentée comme un fait","Des experts affirment qu'en 2040 toutes les voitures voleront au-dessus des villes. C'est prouvé, la technologie est prête et le changement sera total."]
+];
+function vExpertise(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
+ <p class="eyebrow" style="margin-top:1.2rem">Laboratoire d'expertise · Info ou intox</p><h2>Authentifier une information</h2>
+ <p class="lede" style="margin-top:1rem">Au musée, chaque œuvre est expertisée avant d'être exposée. Faites de même avec une information : collez un texte, le laboratoire repère des indices, calcule un score de fiabilité, l'explique et dit ce qui reste incertain.</p>
+ <div class="deux"><div class="panneau"><label class="lab" for="txt-exp">Texte à expertiser</label><textarea id="txt-exp" rows="8" placeholder="Collez ici un article, une publication ou un message reçu."></textarea>
+   <div class="actions"><button class="btn" type="button" id="go-exp">Expertiser</button></div>
+   <p class="note" id="ex-lab">Ou essayez un exemple :</p><div class="puces" role="group" aria-labelledby="ex-lab">${EXEMPLES.map((e,i)=>`<button type="button" data-ex="${i}">${e[0]}</button>`).join("")}</div>
+   <details><summary>Comment le score est calculé</summary><div class="stack" style="margin-top:.6rem;font-size:.92rem"><p><strong>70 % règles expliquées.</strong> On part de 50. Chaque indice ajoute ou retire des points (source nommée +15, vocabulaire sensationnel −12…), avec un plafond par indice.</p><p><strong>30 % modèle d'IA.</strong> Un classifieur bayésien naïf, entraîné dans votre navigateur sur ${CORPUS.length} phrases étiquetées, estime la probabilité que le style ressemble à une information fiable. On affiche les mots qui ont pesé.</p><p><strong>Marge d'incertitude.</strong> Elle grandit quand le texte est court, quand l'IA et les règles se contredisent, ou quand peu d'indices sont trouvés.</p><p>Rien n'est envoyé sur Internet : tout est calculé sur votre appareil.</p></div></details></div>
+  <div class="panneau" id="res-exp" aria-live="polite"><p class="eyebrow">Rapport d'expertise</p><p class="note">Le rapport apparaîtra ici. Commencez par un exemple si vous voulez voir le laboratoire en action.</p></div></div>
+ </div></section>`}
+function rapport(text){const r=expertiser(text),band=r.score>=65?["Plutôt fiable","ok"]:r.score>=40?["À vérifier","moyen"]:["Douteux","ko"];
+ $("#res-exp").innerHTML=`<p class="eyebrow">Rapport d'expertise</p>
+ <div class="verdict-exp ${band[1]}"><span class="grand-chiffre">${r.score}<small>/100</small></span><div><strong>${band[0]}</strong><br><span class="note">Marge d'incertitude : ± ${r.marge} points</span></div></div>
+ <div class="echelle" role="img" aria-label="Score ${r.score} sur 100, entre ${Math.max(0,r.score-r.marge)} et ${Math.min(100,r.score+r.marge)}"><span class="zone" style="left:${Math.max(0,r.score-r.marge)}%;width:${Math.min(100,r.score+r.marge)-Math.max(0,r.score-r.marge)}%"></span><span class="curseur" style="left:${r.score}%"></span></div>
+ <p class="note">Règles : ${r.rule}/100 · Modèle d'IA : ${r.ia}/100</p>
+ <div><h3 style="font-size:1.3rem;margin-bottom:.4rem">Indices repérés</h3>${r.found.length?`<ul class="indices">${r.found.map(f=>`<li class="${f.pts>0?"plus":"moins"}"><span class="pts">${f.pts>0?"+":"−"}${Math.abs(f.pts*f.n)}</span><span><strong>${f.lab}</strong> · « ${esc(f.ex)} »<br><span class="note">${f.exp}</span></span></li>`).join("")}</ul>`:`<p class="note">Aucun indice net.</p>`}</div>
+ ${r.top.length?`<div><h3 style="font-size:1.3rem;margin-bottom:.4rem">Ce que l'IA a remarqué</h3><p class="puces mots">${r.top.map(([w,v])=>`<span class="${v>0?"plus":"moins"}">${esc(w)} ${v>0?"↑ fiable":"↓ douteux"}</span>`).join("")}</p></div>`:""}
+ <div><h3 style="font-size:1.3rem;margin-bottom:.4rem">Ce qui reste incertain</h3><ul class="doutes">${r.doutes.map(d=>`<li>${d}</li>`).join("")}</ul></div>
+ <details open><summary>Texte annoté</summary><p class="annote">${surligner(text,r.marks)}</p></details>
+ <p class="note">Pour aller plus loin : cherchez la source d'origine, comparez avec un deuxième média, vérifiez la date.</p>`;
+ if(!s.expertises){s.expertises=1;gain(1,"première expertise")}}
+
+/* ---------- Salon de jeu (All in sur l'expérience utilisateur) ---------- */
+const PRIO_SALLE={"Écologie":[1],"Innovation":[0,5],"Solidarité":[2],"Sobriété":[3],"Éducation":[2,4],"Éthique":[5]};
+function reco(){return allItems.map(it=>{let w=1;const why=[];
+  if(!s.seen.includes(it.id)){w*=3;why.push("jamais ouverte")}else w*=.5;
+  if(!s.done.includes(it.i)){w*=1.6;why.push("salle sans fragment")}
+  const pr=s.choices.filter(p=>(PRIO_SALLE[p]||[]).includes(it.i));if(pr.length){w*=1+pr.length;why.push("priorité "+pr.join(", "))}
+  const aff=rooms[it.i].items.filter(x=>s.seen.includes(x.id)).length;if(aff>0&&aff<5){w*=1+aff*.15;why.push("salle qui vous intéresse")}
+  return{it,w,why}}).map((r,_,a)=>r).map(r=>r)}
+let angle=0,spinning=false;
+function roueSVG(){const n=30,R=150,cx=160,cy=160;let g="";allItems.forEach((it,k)=>{const a0=k/n*TAU-Math.PI/2,a1=(k+1)/n*TAU-Math.PI/2;const p=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r];const[x0,y0]=p(a0,R),[x1,y1]=p(a1,R),[x2,y2]=p(a1,58),[x3,y3]=p(a0,58);
+  const col=it.fic?"var(--roue-fic)":k%2?"var(--roue-a)":"var(--roue-b)";const[tx,ty]=p((a0+a1)/2,R-18);
+  g+=`<path d="M${x3.toFixed(1)},${y3.toFixed(1)}L${x0.toFixed(1)},${y0.toFixed(1)}A${R},${R} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}A58,58 0 0 0 ${x3.toFixed(1)},${y3.toFixed(1)}Z" fill="${col}" stroke="var(--gilt-c)" stroke-width=".8"/><text x="${tx.toFixed(1)}" y="${(ty+3.5).toFixed(1)}" text-anchor="middle" transform="rotate(${((a0+a1)/2*180/Math.PI+90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${k+1}</text>`});
+ return `<svg viewBox="0 0 320 320" class="roue-svg" aria-hidden="true"><circle cx="160" cy="160" r="158" fill="none" stroke="var(--gilt-c)" stroke-width="5"/><g id="roue-g" style="transform-origin:160px 160px;transform:rotate(${angle}deg)">${g}<circle cx="160" cy="160" r="56" fill="url(#or)"/><text x="160" y="157" text-anchor="middle" class="centre">ORA</text><text x="160" y="173" text-anchor="middle" class="centre petit">2046</text></g><defs><radialGradient id="or" cx=".35" cy=".3"><stop offset="0" stop-color="#f1d98e"/><stop offset=".6" stop-color="#a77d2c"/><stop offset="1" stop-color="#7d5a1a"/></radialGradient></defs><path d="M160,0 L150,-2 L160,22 L170,-2Z" fill="var(--holo-edge)" stroke="#000" stroke-width=".6"/></svg>`}
+function vSalon(){const rs=reco(),tot=rs.reduce((a,r)=>a+r.w,0),top=[...rs].sort((a,b)=>b.w-a.w).slice(0,5),acc=(s.bluff.wins+1)/(s.bluff.plays+2);
+ return `<section class="mur"><div class="wrap"><a class="retour-lien" href="#accueil" style="color:var(--wall-soft)">← Collection</a>
+ <div class="head-row" style="margin-top:1.2rem"><div><p class="eyebrow">Salon de jeu du musée · All in sur l'expérience utilisateur</p><h2>Faites vos jeux, pas vos comptes</h2>
+  <p class="lede" style="margin-top:1rem">Ici on mise des jetons de mémoire, jamais d'argent. Vous en gagnez en visitant : +1 par vitrine ouverte, +3 par fragment, +1 par bonne réponse à Vrai ou Futur.</p></div>
+  <div class="jetons-pile" aria-live="polite"><span class="jeton" aria-hidden="true"></span><span><span class="grand-chiffre" id="jetons-salon">${s.jetons}</span><br><span class="mono">jetons de mémoire</span></span></div></div>
+ <div class="salon"><div class="roue-zone"><div class="roue" id="roue">${roueSVG()}</div>
+   <div class="actions" style="justify-content:center"><button class="btn" type="button" id="spin" ${s.jetons<1?"disabled":""}>Lancer la roue · 1 jeton</button></div><p class="note" id="spin-res" role="status" style="text-align:center"></p></div>
+  <div class="stack"><div class="panneau"><p class="eyebrow">La roue d'ORA</p><h3>Une roue qui vous connaît</h3><p>Chaque case est une vitrine. ORA ne tire pas au hasard pur : son moteur de recommandation calcule vos chances à partir de votre parcours, de vos priorités et de ce qui vous reste à découvrir. Les cases turquoise sont les fictions de 2046.</p>
+   <table class="cotes"><caption class="note" style="text-align:left">Vos cinq cases les plus probables maintenant</caption><thead><tr><th scope="col">Vitrine</th><th scope="col">Chance</th><th scope="col">Pourquoi</th></tr></thead><tbody>${top.map(r=>`<tr><td>${r.it.id+1}. ${r.it.t}</td><td>${(r.w/tot*100).toFixed(1).replace(".",",")} %</td><td>${r.why.join(", ")||"déjà bien connue"}</td></tr>`).join("")}</tbody></table>
+   <p class="note">Un tirage au hasard pur donnerait 3,3 % à chaque case. Choisissez des priorités en salle 6 et regardez les chances changer.</p></div></div></div>
+
+ <div class="panneau bluff" id="bluff" style="margin-top:2.4rem"></div>
+ <div class="annexes" style="margin-top:2.4rem"><div class="annexe"><h3>Vrai ou Futur ?</h3><p>Vingt affirmations, chaque bonne réponse rapporte un jeton.</p><a href="#vrai-ou-futur">Jouer</a></div><div class="annexe"><h3>Laboratoire d'expertise</h3><p>Collez un texte, obtenez un score de fiabilité expliqué.</p><a href="#expertise">Expertiser</a></div><div class="annexe"><h3>Une case cachée</h3><p>Les habitués des casinos connaissent un vieux code de jeu vidéo. Il fonctionne ici aussi.</p></div></div>
+ </div></section>`}
+function spin(){if(spinning||s.jetons<1)return;spinning=true;gain(-1,"mise sur la roue");const rs=reco(),tot=rs.reduce((a,r)=>a+r.w,0);let x=Math.random()*tot,pick=rs[0];for(const r of rs){x-=r.w;if(x<=0){pick=r;break}}
+ const k=pick.it.id,center=(k+.5)/30*360,target=360-center,cur=((angle%360)+360)%360;angle+=(calm()?0:360*5)+((target-cur+360)%360);const g=$("#roue-g");
+ if(g){g.style.transition=calm()?"none":"transform 4.2s cubic-bezier(.12,.75,.12,1)";g.style.transform=`rotate(${angle}deg)`}
+ $("#spin").disabled=true;$("#spin-res").textContent="La roue tourne…";
+ setTimeout(()=>{spinning=false;$("#spin-res")&&($("#spin-res").textContent=`Case ${k+1} : ${pick.it.t}. Chance de ce tirage : ${(pick.w/tot*100).toFixed(1).replace(".",",")} %.`);beep();vitrine(k)},calm()?150:4300)}
+/* Le bluff d'ORA : un adversaire qui s'adapte */
+let bluffQ=null,mise=1;
+function bluffNouveau(){const arch=O.filter(o=>o.type==="archive"),o=arch[Math.random()*arch.length|0],acc=(s.bluff.wins+1)/(s.bluff.plays+2),pb=Math.max(.2,Math.min(.75,.25+.5*acc)),b=Math.random()<pb;
+ let fake=o.an;if(b){do{fake=o.an+(Math.random()<.5?-1:1)*(1+(Math.random()*4|0))}while(fake===o.an||fake>2025)}
+ const tells=b?(Math.random()<.7?["J'en suis absolument certaine.","Aucun doute possible, croyez-moi.","Je le jure sur mes archives."]:["Je l'ai lu dans mes archives."]):(Math.random()<.7?["Je l'ai lu dans mes archives.","C'est noté dans mon registre.","Mes cartels le disent."]:["J'en suis absolument certaine."]);
+ bluffQ={o,b,fake,pb,phrase:o.q.replace(String(o.an),String(fake)),tell:tells[Math.random()*tells.length|0]};renderBluff()}
+function renderBluff(res){const el=$("#bluff");if(!el)return;const q=bluffQ,max=Math.max(1,Math.min(3,s.jetons));mise=Math.min(mise,max);
+ el.innerHTML=`<div class="bluff-in"><div class="carte-ora" aria-hidden="true"><span>ORA</span><span class="mono">Guide du musée</span></div><div class="stack">
+  <p class="eyebrow">Le bluff d'ORA</p><h3>ORA dit-elle vrai ?</h3><p>ORA, la guide du musée, affirme un fait. Parfois elle bluffe en changeant l'année. Misez vos jetons.</p>
+  <blockquote class="citation">« ${q.phrase} » <span class="note">${q.tell}</span></blockquote>
+  ${res?`<p role="status" class="verdict ${res.ok?"ok":"ko"}">${res.ok?`Gagné : +${res.m} jeton${res.m>1?"s":""}.`:`Perdu : −${res.m} jeton${res.m>1?"s":""}.`} ${q.b?`ORA bluffait : c'était en ${q.o.an}, pas en ${q.fake}.`:`ORA disait vrai.`}</p><p class="note">Source : ${q.o.src}</p><div class="actions"><button class="btn" type="button" id="bluff-next">Nouvelle donne</button></div>
+   <details><summary>Comment ORA joue contre vous</summary><p class="note" style="margin-top:.5rem">ORA estime votre niveau avec vos résultats passés (${s.bluff.wins} victoires sur ${s.bluff.plays} parties). Plus vous gagnez, plus elle bluffe : sa probabilité de bluff était de ${Math.round(q.pb*100)} % pour cette donne. Et elle a un tic : quand elle bluffe, elle insiste souvent un peu trop sur sa certitude.</p></details>`
+  :`<div class="actions"><span class="note" id="mise-l">Mise :</span><div class="seg" role="group" aria-labelledby="mise-l">${[1,2,3].map(m=>`<button type="button" data-mise="${m}" aria-pressed="${m===mise}" ${m>max?"disabled":""}>${m}</button>`).join("")}</div></div>
+   <div class="choix duo"><button type="button" data-bluff="vrai">ORA dit vrai<small>Je la crois</small></button><button type="button" data-bluff="bluff">ORA bluffe<small>L'année est fausse</small></button></div>
+   ${s.jetons<1?`<p class="note">Plus de jetons ? ORA vous prête un jeton de courtoisie pour cette donne.</p>`:""}`}</div></div>`}
+function parier(choix){const q=bluffQ,ok=(choix==="bluff")===q.b,m=Math.max(1,Math.min(mise,s.jetons||1));s.bluff.plays++;if(ok)s.bluff.wins++;gain(ok?m:-Math.min(m,s.jetons),ok?"bluff d'ORA déjoué":"ORA vous a eu");if(ok)beep();renderBluff({ok,m})}
+/* Bonus casino : code secret et page 404 */
+let buf="";document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;buf=(buf+e.key).slice(-4);if(buf==="2046"){buf="";document.body.classList.add("jackpot");setTimeout(()=>document.body.classList.remove("jackpot"),2600);toast("Machine à sous du temps : 2046 ! Les cadres tournent.");beep()}});
+const KONAMI=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let kpos=0;
+document.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kpos=k===KONAMI[kpos]?kpos+1:(k===KONAMI[0]?1:0);if(kpos===KONAMI.length){kpos=0;document.body.classList.add("jackpot");setTimeout(()=>document.body.classList.remove("jackpot"),2600);beep();if(!s.jackpot){s.jackpot=1;gain(7,"Jackpot ! Code secret trouvé")}else toast("Jackpot ! Le code ne paie qu'une fois.")}});
+function v404(){return `<section class="mur"><div class="wrap" style="text-align:center;display:grid;gap:1rem;justify-items:center;padding-block:2rem">
+ <p class="eyebrow">Erreur 404 · Zéro</p><h2>La bille est tombée sur le zéro</h2><p class="lede">Cette salle n'existe pas, ou elle s'est effacée de la mémoire du musée. La banque ne prend rien : vos jetons sont intacts.</p>
+ <div class="actions" style="justify-content:center"><a class="btn" href="#accueil">Retour à la collection</a><a class="btn ghost" href="#salon">Tenter la roue</a></div></div></section>`}
+
+/* ---------- Data Detective : peut-on faire confiance à ce résultat ? ---------- */
+s.journal=s.journal||[];let ano=null,serieCourante="internet";
+const moy=rows=>{const v=rows.map(r=>r[1]==null?0:r[1]);return v.reduce((a,b)=>a+b,0)/v.length};
+const fmt2=v=>v.toLocaleString("fr-FR",{maximumFractionDigits:2,minimumFractionDigits:1});
+function controle(id){serieCourante=id;ano=null;const S=SERIES.find(x=>x.id===id),r=S.reel,m=moy(r);
+ $("#controle").innerHTML=`<p class="eyebrow">Data Detective</p><h3>Peut-on faire confiance à ce résultat ?</h3>
+ <div class="resultat"><span class="mono">Résultat affiché</span><span class="grand-chiffre">${fmt2(m)} %</span><span>Moyenne mondiale de « ${S.nom.toLowerCase()} » sur ${r[0][0]}–${r[r.length-1][0]} (${r.length} relevés)</span></div>
+ <details><summary>Voir la source et la règle de calcul</summary><div class="stack" style="margin-top:.6rem;font-size:.92rem"><p><strong>Source :</strong> ${S.src}</p><p><strong>Règle :</strong> moyenne des ${r.length} valeurs annuelles publiées, une seule ligne par année, chaque valeur comprise entre 0 et 100 %.</p>
+  <p><strong>Contrôles automatiques :</strong> ✓ années uniques · ✓ aucune valeur manquante · ✓ toutes les valeurs entre 0 et 100 %.</p></div></details>
+ <div><p class="lab" id="ano-l">Rejouer une incohérence dans les données</p><div class="puces" role="group" aria-labelledby="ano-l"><button type="button" data-ano="doublon">Année en double</button><button type="button" data-ano="manquant">Valeur manquante</button><button type="button" data-ano="incoherent">Valeur incohérente</button></div></div>
+ <div id="ano-zone" aria-live="polite"></div>
+ <div><h3 style="font-size:1.3rem;margin:.4rem 0">Journal des décisions</h3><div id="journal"></div></div>`;journal()}
+function rejouer(type){const S=SERIES.find(x=>x.id===serieCourante),clean=S.reel.map(r=>[...r]),k=Math.floor(clean.length/2);let bad=clean.map(r=>[...r]),fixed,quoi,regle,naive;
+ if(type==="doublon"){bad.splice(k+1,0,[clean[k][0],+(clean[k][1]*1.3).toFixed(2)]);fixed=bad.filter((r,i)=>i!==k+1);quoi=`L'année ${clean[k][0]} apparaît deux fois, avec deux valeurs différentes.`;regle="Contrôle « une ligne par année » : doublon détecté.";naive="Le calcul compte la même année deux fois.";}
+ if(type==="manquant"){bad[k]=[clean[k][0],null];const a=clean[k-1],b=clean[k+1];fixed=bad.map((r,i)=>i===k?[r[0],+(a[1]+(b[1]-a[1])*(r[0]-a[0])/(b[0]-a[0])).toFixed(2)]:r);quoi=`La valeur de ${clean[k][0]} est vide.`;regle="Contrôle « aucune valeur manquante » : cellule vide détectée.";naive="Un tableur pressé compte la cellule vide comme un zéro.";}
+ if(type==="incoherent"){bad[k]=[clean[k][0],-clean[k][1]];const a=clean[k-1],b=clean[k+1];fixed=bad.map((r,i)=>i===k?[r[0],+(a[1]+(b[1]-a[1])*(r[0]-a[0])/(b[0]-a[0])).toFixed(2)]:r);quoi=`La valeur de ${clean[k][0]} est négative (${fmt(bad[k][1])} %), ce qui est impossible pour un pourcentage.`;regle="Contrôle « valeur entre 0 et 100 % » : valeur impossible détectée.";naive="La valeur négative tire la moyenne vers le bas.";}
+ const mClean=moy(clean),mBad=moy(bad),mFix=moy(fixed),ec=(a,b)=>((a-b)/b*100);
+ const corr=type==="doublon"?"Supprimer la ligne en double et garder la valeur de la source.":"Remplacer par une estimation : interpolation linéaire entre les années voisines ("+clean[k-1][0]+" et "+clean[k+1][0]+").";
+ ano={type,serie:S.nom,quoi,mBad,mFix,mClean,corr};
+ const rowsHTML=(rows,fault)=>rows.map((r,i)=>`<tr class="${fault(r,i)?"fautive":""}"><td>${r[0]}</td><td>${r[1]==null?"vide":fmt(r[1])}</td></tr>`).join("");
+ const isBad=(r,i)=>type==="doublon"?i===k+1:i===k;
+ $("#ano-zone").innerHTML=`<div class="stack"><p class="verdict ko">Anomalie injectée : ${quoi}</p><p class="note">${regle} ${naive}</p>
+  <div class="comparaison"><div><p class="mono">Avant correction</p><table><thead><tr><th scope="col">Année</th><th scope="col">Valeur</th></tr></thead><tbody>${rowsHTML(bad,isBad)}</tbody></table><p><strong>${fmt2(mBad)} %</strong> <span class="note">écart ${ec(mBad,mClean)>=0?"+":""}${fmt2(ec(mBad,mClean))} % avec la source</span></p></div>
+   <div><p class="mono">Après correction proposée</p><table><thead><tr><th scope="col">Année</th><th scope="col">Valeur</th></tr></thead><tbody>${rowsHTML(fixed,(r,i)=>type!=="doublon"&&i===k)}</tbody></table><p><strong>${fmt2(mFix)} %</strong> <span class="note">écart ${ec(mFix,mClean)>=0?"+":""}${fmt2(ec(mFix,mClean))} % avec la source</span></p></div></div>
+  <p><strong>Correction proposée :</strong> ${corr}</p>
+  <form id="decision" class="stack" novalidate><fieldset class="cases" style="border:0;padding:0;margin:0"><legend class="lab">Votre décision</legend>
+   <label><input type="radio" name="choix" value="Correction acceptée" checked> Accepter la correction</label><label><input type="radio" name="choix" value="Laissé à vérifier"> Laisser l'anomalie à vérifier</label></fieldset>
+   <label class="lab" for="motif">Motif (obligatoire)</label><textarea id="motif" rows="2" aria-describedby="motif-err" placeholder="Exemple : la source officielle n'a qu'une valeur pour cette année."></textarea><p id="motif-err" class="note" role="alert"></p>
+   <div class="actions"><button class="btn" type="submit">Enregistrer la décision</button></div></form></div>`}
+function journal(){const el=$("#journal");if(!el)return;el.innerHTML=s.journal.length?`<div class="chart"><table class="journal"><thead><tr><th scope="col">Date</th><th scope="col">Série</th><th scope="col">Anomalie</th><th scope="col">Résultat avant → après</th><th scope="col">Décision</th><th scope="col">Motif</th></tr></thead><tbody>${s.journal.slice().reverse().map(j=>`<tr><td>${esc(j.date)}</td><td>${esc(j.serie)}</td><td>${esc(j.anomalie)}</td><td>${esc(j.avant)} → ${esc(j.apres)}</td><td>${esc(j.choix)}</td><td>${esc(j.motif)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="note">Aucune décision pour l'instant. Rejouez une incohérence ci-dessus : chaque décision et son motif seront listés ici.</p>`}
+function decider(form){const motif=$("#motif").value.trim();if(motif.length<3){$("#motif-err").textContent="Écrivez un motif d'au moins quelques mots pour garder une trace de la décision.";$("#motif").focus();return}
+ const choix=form.querySelector("input[name=choix]:checked").value,lab={doublon:"Année en double",manquant:"Valeur manquante",incoherent:"Valeur incohérente"}[ano.type];
+ s.journal.push({date:new Date().toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}),serie:ano.serie,anomalie:lab,avant:fmt2(ano.mBad)+" %",apres:choix==="Correction acceptée"?fmt2(ano.mFix)+" %":"non corrigé",choix,motif});save();
+ $("#ano-zone").innerHTML=`<p class="verdict ok" role="status">Décision enregistrée dans le journal : ${esc(choix)}.</p>`;journal();if(s.journal.length===1)gain(1,"première décision tracée")}
+
+/* ---------- Atelier : simuler un dépassement ---------- */
+let alerteActive=false,spikeT;const alertes=[];
+function logAlerte(txt,type){alertes.unshift({h:new Date().toLocaleTimeString("fr-FR"),txt,type});const el=$("#alertes");if(el)el.innerHTML=alertes.slice(0,8).map(a=>`<li class="${a.type}"><span class="mono">${a.h}</span> ${esc(a.txt)}</li>`).join("")}
+function depassement(){$("#s-lux").value=320;$("#s-hr").value=72;lire();logAlerte("Pic simulé : un projecteur s'allume sur la vitrine et l'humidité grimpe.","alerte");clearTimeout(spikeT);
+ spikeT=setTimeout(()=>{if(route!=="atelier")return;if(+$("#s-lux").value===320){$("#s-lux").value=50;$("#s-hr").value=50;$("#s-t").value=20;lire();logAlerte("Le conservateur a reçu l'alerte : volets fermés, déshumidificateur relancé. Retour aux normes.","ok")}},10000)}
+
+/* ---------- Routes ---------- */
+let route="accueil";
+const VIEWS={"404":v404,salon:vSalon,expertise:vExpertise,accueil:vAccueil,passeport:vPasseport,secret:vSecret,frise:vFrise,"vrai-ou-futur":vVof,donnees:vDonnees,atelier:vAtelier,credits:vCredits};
+function draw(r){if(/^salle-[1-6]$/.test(r))main.innerHTML=vSalle(+r.slice(6)-1);else main.innerHTML=(VIEWS[r]||vAccueil)();mount(main);after(r)}
+function after(r){if(r==="vrai-ou-futur")question();if(r==="donnees"){graph("internet");controle("internet")}if(r==="salon")bluffNouveau();if(r==="atelier")lire();
+ if(r==="salle-4")budget();if(r==="salle-6")prio();
+ $$("nav.main a").forEach(a=>a.dataset.nav===r||(r.startsWith("salle")&&a.dataset.nav==="accueil")||(r==="vrai-ou-futur"&&a.dataset.nav==="salon")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function go(){const h=(location.hash||"#accueil").slice(1);if(h==="collection"){route="accueil";draw("accueil");$("#collection").scrollIntoView();return}route=(VIEWS[h]||/^salle-[1-6]$/.test(h))?h:"404";fermer();draw(route);window.scrollTo(0,0);main.focus({preventScroll:true});
+ const titles={"404":"Rien ne va plus · Souvenirs de 2046",salon:"Salon de jeu · Souvenirs de 2046",expertise:"Expertise · Souvenirs de 2046",accueil:"Souvenirs de 2046",passeport:"Passeport · Souvenirs de 2046",secret:"Salle secrète · Souvenirs de 2046",frise:"Frise · Souvenirs de 2046","vrai-ou-futur":"Vrai ou Futur ? · Souvenirs de 2046",donnees:"Données · Souvenirs de 2046",atelier:"Atelier · Souvenirs de 2046",credits:"Crédits · Souvenirs de 2046"};
+ document.title=route.startsWith("salle")?rooms[+route.slice(6)-1].title+" · Souvenirs de 2046":titles[route]}
+function rerender(){const y=window.scrollY;draw(route);window.scrollTo(0,y)}
+window.addEventListener("hashchange",go);
+
+/* ---------- Interactions des salles ---------- */
+let ac;function beep(){if(!prefs.son||s.eco)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type="sine";[523,659,784].forEach((f,k)=>o.frequency.setValueAtTime(f,ac.currentTime+k*.12));g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
+function answer(btn){const i=+route.slice(6)-1,r=rooms[i],j=+btn.dataset.ans,f=$("#feedback");
+ if(j!==r.correct){btn.classList.add("ko");f.innerHTML=`<span class="verdict ko">Pas encore.</span> Réessayez en consultant les vitrines.`;return}
+ $$("[data-ans]").forEach(b=>b.classList.remove("ko"));btn.classList.add("ok");const first=!s.done.includes(i);if(first){s.done.push(i);beep();gain(3,"fragment "+r.fragment)}save();
+ f.innerHTML=`<span class="verdict ok">Fragment ${r.fragment} obtenu.</span> ${r.ex} Les tableaux de la salle se restaurent.`+(s.done.length===6?` <a href="#secret">La salle secrète est débloquée.</a>`:"");
+ const fe=$("#frag-etat");if(fe)fe.innerHTML=`${sceau(r,true)}<span>Retrouvé. Il est tamponné dans votre passeport.</span>`;const hm=$(".mur .head-row .mono");if(hm)hm.textContent=hm.textContent.replace("fragment à retrouver","fragment retrouvé")}
+function budget(){const n=$$("#lab input:checked").reduce((a,b)=>a+Number(b.value),0),ram=$("#ram");$$("span",ram).forEach((sp,k)=>sp.classList.toggle("on",k<Math.min(8,n)));ram.classList.toggle("trop",n>8);
+ $("#labresult").innerHTML=`<strong>${n}/8 unités</strong> · ${n>8?'<span class="verdict ko">Budget dépassé</span>':n===0?"Choisissez des usages":'<span class="verdict ok">Budget respecté</span>'}`}
+const ps=["Écologie","Innovation","Solidarité","Sobriété","Éducation","Éthique"];
+function prio(){const el=$("#priorities");if(!el)return;el.innerHTML=ps.map(p=>`<button type="button" data-prio="${p}" aria-pressed="${s.choices.includes(p)}">${p}</button>`).join("");$("#prio-st").textContent=`${s.choices.length}/3 priorités · profil actuel : ${profil()}`}
+main.addEventListener("click",e=>{const t=e.target;
+ if(t.closest("#spin")){spin();return}
+ const mz=t.closest("[data-mise]");if(mz){mise=+mz.dataset.mise;$$("[data-mise]").forEach(b=>b.setAttribute("aria-pressed",b===mz));return}
+ const bf=t.closest("[data-bluff]");if(bf){parier(bf.dataset.bluff);return}
+ if(t.closest("#bluff-next")){bluffNouveau();$("#bluff [data-bluff]")?.focus({preventScroll:true});return}
+ const ex=t.closest("[data-ex]");if(ex){const v=EXEMPLES[+ex.dataset.ex][1];$("#txt-exp").value=v;rapport(v);return}
+ if(t.closest("#go-exp")){const v=$("#txt-exp").value.trim();if(!v){$("#res-exp").innerHTML='<p class="eyebrow">Rapport d\'expertise</p><p class="verdict ko" role="alert">Collez d\'abord un texte, ou choisissez un exemple.</p>';$("#txt-exp").focus();return}rapport(v);return}
+ const an2=t.closest("[data-ano]");if(an2){rejouer(an2.dataset.ano);return}
+ if(t.closest("#spike")){depassement();return}
+ const art=t.closest("[data-art]");if(art){vitrine(+art.dataset.art);return}
+ const an=t.closest("[data-ans]");if(an){answer(an);return}
+ const pr=t.closest("[data-prio]");if(pr){const p=pr.dataset.prio;if(s.choices.includes(p))s.choices=s.choices.filter(x=>x!==p);else if(s.choices.length<3)s.choices.push(p);save();prio();$(`[data-prio="${p}"]`).focus();return}
+ if(t.closest("#keep")){s.letter=$("#letter").value;save();$("#keep-st").textContent="Message conservé dans la capsule.";return}
+ if(t.closest("#print")){window.print();return}
+ if(t.closest("[data-scroll]")){e.preventDefault();$("#"+t.closest("[data-scroll]").dataset.scroll).scrollIntoView({behavior:calm()?"auto":"smooth"});return}
+ const rb=t.closest("[data-r]");if(rb&&!rb.disabled){repondre(rb);return}
+ if(t.closest("#suite")){qn++;question();$("#jeu [data-r]")?.focus({preventScroll:true});return}
+ if(t.closest("#rejouer")){melanger();question();return}
+ if(t.closest("#effacer")){O.forEach(o=>s.vof[o.id]=vofStart[o.id]);save();melanger();question();return}
+ if(t.closest("#twin-reset")){$("#s-lux").value=50;$("#s-hr").value=50;$("#s-t").value=20;lire();return}
+ const tab=t.closest("#onglets [role=tab]");if(tab){graph(tab.dataset.s);controle(tab.dataset.s)}});
+main.addEventListener("submit",e=>{if(e.target.id==="decision"){e.preventDefault();decider(e.target)}});
+main.addEventListener("change",e=>{if(e.target.closest("#lab"))budget()});
+main.addEventListener("input",e=>{if(e.target.id==="pname"){s.name=e.target.value;save()}if(e.target.type==="range")lire()});
+main.addEventListener("keydown",e=>{const tabs=$$("#onglets [role=tab]"),i=tabs.indexOf(document.activeElement);if(i<0)return;let j=null;if(e.key==="ArrowRight")j=(i+1)%tabs.length;if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;if(j!==null){e.preventDefault();tabs[j].focus();graph(tabs[j].dataset.s);controle(tabs[j].dataset.s)}});
+document.addEventListener("keydown",e=>{if(route!=="vrai-ou-futur"||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||vue.open)return;const k=e.key.toLowerCase(),b=k==="v"?$('#jeu [data-r="archive"]'):k==="f"?$('#jeu [data-r="futur"]'):null;if(b&&!b.disabled){e.preventDefault();repondre(b)}});
+
+/* ---------- Confort et sobriété ---------- */
+const btn=$("#a11y-btn"),pan=$("#a11y-panel");
+btn.addEventListener("click",()=>{const o=pan.hidden;pan.hidden=!o;btn.setAttribute("aria-expanded",o)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pan.hidden){pan.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus()}});
+document.addEventListener("click",e=>{if(!pan.hidden&&!pan.contains(e.target)&&e.target!==btn){pan.hidden=true;btn.setAttribute("aria-expanded","false")}});
+function applyPrefs(){root.dataset.size=prefs.size||"1";if(prefs.theme&&prefs.theme!=="auto")root.dataset.theme=prefs.theme;else delete root.dataset.theme;
+ prefs.contrast?root.dataset.contrast="high":delete root.dataset.contrast;prefs.motion?root.dataset.motion="off":delete root.dataset.motion;document.body.classList.toggle("eco",!!s.eco);
+ $$("[data-size]",pan).forEach(b=>b.setAttribute("aria-pressed",b.dataset.size===(prefs.size||"1")));$$("[data-theme-set]",pan).forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeSet===(prefs.theme||"auto")));
+ $("#opt-contraste").checked=!!prefs.contrast;$("#opt-mouvement").checked=!!prefs.motion;$("#opt-eco").checked=!!s.eco;$("#opt-son").checked=!!prefs.son}
+function savePrefs(rebuild){try{localStorage.setItem("musee2046-prefs",JSON.stringify(prefs))}catch(e){}save();applyPrefs();if(rebuild){marble();plates.forEach(p=>p.build())}}
+$$("[data-size]",pan).forEach(b=>b.addEventListener("click",()=>{prefs.size=b.dataset.size;savePrefs()}));
+$$("[data-theme-set]",pan).forEach(b=>b.addEventListener("click",()=>{prefs.theme=b.dataset.themeSet;savePrefs(true)}));
+$("#opt-contraste").addEventListener("change",e=>{prefs.contrast=e.target.checked;savePrefs()});
+$("#opt-mouvement").addEventListener("change",e=>{prefs.motion=e.target.checked;savePrefs()});
+$("#opt-eco").addEventListener("change",e=>{s.eco=e.target.checked;savePrefs(true)});
+$("#opt-son").addEventListener("change",e=>{prefs.son=e.target.checked;savePrefs();beep()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!prefs.theme||prefs.theme==="auto"){marble();plates.forEach(p=>p.build())}});
+
+/* ---------- Marbre ---------- */
+function marble(){if(s.eco){root.style.setProperty("--marble-img","none");return}try{const w=450,h=300,cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d"),img=c.createImageData(w,h),d=img.data;
+ const[br,bg,bb]=rgb(tok("--marble")),[vr,vg,vb]=rgb(tok("--marble-vein")),r=mulberry(11),G=[],gs=9;for(let i=0;i<(gs+1)*(gs+1);i++)G.push(r());
+ const vn=(x,y)=>{x=((x%gs)+gs)%gs;y=((y%gs)+gs)%gs;const ix=x|0,iy=y|0,tx=x-ix,ty=y-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),q=(a,b)=>G[(b%gs)*(gs+1)+(a%gs)],a=q(ix,iy),b=q(ix+1,iy),c2=q(ix,iy+1),e=q(ix+1,iy+1);return a+(b-a)*sx+(c2-a)*sy+(a-b-c2+e)*sx*sy};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=0,f=1,amp=1;for(let o=0;o<5;o++){t+=vn(x/w*gs*f,y/h*gs*f)*amp;f*=2;amp*=.5}const v=Math.pow(Math.abs(Math.sin((x/w*2+y/h)*Math.PI+t*5.5)),.22),k=(1-v)*.85,i=(y*w+x)*4;d[i]=br+(vr-br)*k;d[i+1]=bg+(vg-bg)*k;d[i+2]=bb+(vb-bb)*k;d[i+3]=255}
+ c.putImageData(img,0,0);root.style.setProperty("--marble-img",`url(${cv.toDataURL("image/jpeg",.82)})`)}catch(e){}}
+
+/* ---------- ORA, la lanterne-guide (défi « Faire revenir une mascotte d'antan ») ---------- */
+s.ora=Object.assign({niv:2,mute:0,antan:false},s.ora||{});
+const ORA=$("#ora"),oBtn=$("#ora-btn"),oBul=$("#ora-bulle"),oTxt=$("#ora-txt"),NIVS=["Silencieuse","Discrète","Normale","Bavarde"];
+const SEUIL={alerte:1,erreur:1,prevention:2,reussite:2,arrivee:2,inactif:3,page:3};
+let oraNote=null,oraVu=new Set(),oraIdle;
+const muet=()=>s.ora.mute>Date.now();
+function oraOuvrir(focus){oBul.hidden=false;oBtn.setAttribute("aria-expanded","true");oBtn.setAttribute("aria-label","ORA, la lanterne-guide : réduire (Alt+O)");oBtn.classList.remove("a-dire");if(focus)$("[data-ora]",oBul).focus()}
+function oraFermer(rendreFocus){oBul.hidden=true;oBtn.setAttribute("aria-expanded","false");oBtn.setAttribute("aria-label","ORA, la lanterne-guide : ouvrir (Alt+O)");if(rendreFocus)oBtn.focus()}
+function oraDire(html,actions=[],alerte){oraNote={html,actions};oTxt.setAttribute("aria-live",alerte?"assertive":"polite");
+ oTxt.innerHTML=`<div class="${alerte?"ora-alerte":""}">${html}</div>`+(actions.length?`<div class="ora-actions">${actions.map((a,k)=>`<button type="button" data-oact="${k}" class="${a.sec?"sec":""}">${a.lab}</button>`).join("")}</div>`:"");
+ ORA.classList.remove("parle");void ORA.offsetWidth;ORA.classList.add("parle")}
+/* Une situation arrive : ORA parle seulement si le réglage l'autorise */
+function oraSituation(type,html,actions,alerte){if(s.ora.antan){oraDire(html,actions,alerte);oraOuvrir();return}
+ if(muet()||s.ora.niv<1)return;oraDire(html,actions,alerte);if(s.ora.niv>=SEUIL[type]&&(innerWidth>=700||SEUIL[type]<=1))oraOuvrir();else if(oBul.hidden)oBtn.classList.add("a-dire")}
+/* Le raccourci « Emmène-moi » */
+function oraCible(){const m=/^salle-(\d)$/.exec(route);if(m){const i=+m[1]-1,r=rooms[i],nv=r.items.find(it=>!s.seen.includes(it.id));
+  if(nv)return{lab:`Ouvrir « ${esc(nv.t)} »`,go:()=>vitrine(nv.id),txt:`la vitrine « ${esc(nv.t)} », pas encore ouverte`};
+  if(!s.done.includes(i))return{lab:"Aller à l'épreuve",go:()=>{const q=$("#q-t");if(q){q.scrollIntoView({behavior:calm()?"auto":"smooth",block:"center"});const b=$("[data-ans]");if(b)b.focus({preventScroll:true})}},txt:"l'épreuve de cette salle : vous avez vu toutes les vitrines"}}
+ const manque=rooms.map((r,i)=>i).filter(i=>!s.done.includes(i));
+ if(!manque.length)return{lab:"Entrer dans la salle secrète",go:()=>location.hash="#secret",txt:"la salle secrète, que vos six fragments ont ouverte"};
+ const best=manque.sort((a,b)=>rooms[b].items.filter(it=>s.seen.includes(it.id)).length-rooms[a].items.filter(it=>s.seen.includes(it.id)).length)[0];
+ return{lab:`Salle ${best+1} : ${esc(rooms[best].title)}`,go:()=>location.hash="#salle-"+(best+1),txt:`la salle ${best+1}, « ${esc(rooms[best].title)} », dont le fragment manque pour ouvrir la salle secrète`}}
+/* Ce qu'ORA conseille selon la page */
+function oraIci(){const c=oraCible(),go=[{lab:c.lab,do:c.go}],m=/^salle-(\d)$/.exec(route);
+ if(m){const i=+m[1]-1,r=rooms[i],k=r.items.filter(it=>!s.seen.includes(it.id)).length;return[`<p>Salle ${i+1}, <em>${esc(r.title)}</em>. ${esc(r.intro)}</p><p>${k?`Il vous reste ${k} vitrine${k>1?"s":""} à ouvrir ici.`:s.done.includes(i)?"Salle terminée, fragment en poche.":"Toutes les vitrines sont ouvertes."} Je vous propose ${c.txt}.</p>`,go]}
+ const P={
+  accueil:()=>s.seen.length?`<p>Vous avez ouvert ${s.seen.length} vitrine${s.seen.length>1?"s":""} sur 30. Le plus court chemin : ${c.txt}.</p>`:`<p>Bienvenue. Six salles, trente vitrines, un fragment par salle. Commencez par la salle 1, ou laissez la roue du salon choisir pour vous.</p>`,
+  passeport:()=>`<p>Chaque fragment tamponne votre passeport. ${s.done.length<6?`Prochaine étape : ${c.txt}.`:"Les six sceaux sont posés : la salle secrète vous attend."}</p>`,
+  frise:()=>`<p>Les losanges bleus sont des archives inventées de 2046, les dorés des faits datés et sourcés. Cliquez un losange pour ouvrir sa vitrine.</p>`,
+  "vrai-ou-futur":()=>`<p>Archive réelle ou futur inventé ? Raccourcis clavier : V pour « vrai », F pour « futur ». Chaque bonne réponse restaure l'œuvre et rapporte un jeton.</p>`,
+  salon:()=>`<p>Vous avez ${s.jetons} jeton${s.jetons>1?"s":""}. ${s.jetons<2?"Ouvrez des vitrines pour en regagner (+1 chacune, +3 par fragment).":"La roue favorise ce que vous n'avez pas encore vu : un bon moyen de découvrir."} Ici on ne mise jamais d'argent.</p>`,
+  expertise:()=>derExp?oraExplique():`<p>Collez un texte d'au moins deux phrases, ou essayez l'exemple « Message viral ». Après l'analyse, recliquez sur moi : je vous dirai quel critère a le plus pesé.</p>`,
+  donnees:()=>`<p>Rejouez « Valeur manquante » : c'est l'erreur de tableur la plus fréquente. Observez l'écart avant et après correction, puis décidez avec un motif.</p>`,
+  atelier:()=>`<p>Ce jumeau numérique surveille la vitrine de Philae. Poussez un curseur hors des normes ou simulez un dépassement : je vous préviendrai dès que l'œuvre est en danger.</p>`,
+  secret:()=>`<p>${s.done.length<6?`La salle est scellée. Il manque ${6-s.done.length} fragment${6-s.done.length>1?"s":""}.`:"Vous y êtes. Imprimez votre certificat, il est mérité."}</p>`,
+  credits:()=>`<p>Toutes les sources des vitrines sont ici. Les archives de 2046 sont des fictions, signalées comme telles.</p>`,
+  "404":()=>`<p>Cette salle n'existe pas, même en 2046. Je vous ramène ?</p>`};
+ const extra=route==="expertise"&&!derExp?[{lab:"Essayer « Message viral »",do:()=>{const b=$('[data-ex="1"]');if(b)b.click()}}]:route==="donnees"?[{lab:"Rejouer « Valeur manquante »",do:()=>{const b=$('[data-ano="manquant"]');if(b)b.click()}}]:route==="atelier"?[{lab:"Simuler un dépassement",do:()=>{const b=$("#spike");if(b)b.click()}}]:route==="404"?[{lab:"Retour à la collection",do:()=>location.hash="#accueil"}]:[];
+ return[(P[route]||P.accueil)(),[...extra,...(route==="404"?[]:go)]]}
+let derExp=null;
+function oraExplique(){const r=derExp,f=[...r.found].sort((a,b)=>Math.abs(b.pts*b.n)-Math.abs(a.pts*a.n))[0],iaPoids=Math.round(.3*(r.ia-50));
+ if(!f)return`<p>Score ${r.score}/100. Aucune règle ne s'est déclenchée : c'est surtout le modèle d'IA (${r.ia}/100) qui a décidé, d'où la marge de ± ${r.marge} points.</p>`;
+ const poids=Math.round(.7*f.pts*f.n);return`<p>Score ${r.score}/100. Le critère qui a le plus pesé : <strong>${esc(f.lab)}</strong> (${poids>0?"+":""}${poids} points), repéré dans « ${esc(f.ex)} ». ${f.exp?esc(f.exp):""}</p><p>Le modèle d'IA a ajouté ${iaPoids>=0?"+":""}${iaPoids} points. Marge : ± ${r.marge}.</p>`}
+function oraOu(){const manque=rooms.filter((r,i)=>!s.done.includes(i)).map(r=>r.fragment);
+ return`<p>${s.seen.length}/30 vitrines ouvertes, ${s.done.length}/6 fragments, ${s.jetons} jeton${s.jetons>1?"s":""}.</p><p>${manque.length?`Fragments manquants : ${manque.map(esc).join(", ")}.`:"Tous les fragments sont réunis."}</p>`}
+function oraConseil(){const[h,a]=oraIci();oraDire(h,a.map(x=>({lab:x.lab,go:x.do})))}
+/* Arrivée sur une page */
+function oraRoute(){clearTimeout(oraIdle);ORA.classList.remove("pale","alerte");if(route!=="expertise")derExp=null;
+ if(s.ora.antan){oraDire(`<p>On dirait que vous visitez ${route.startsWith("salle")?"une salle":"une page"} ! Voulez-vous de l'aide pour visiter ${route.startsWith("salle")?"une salle":"une page"} ?</p>`,[{lab:"Oui",go:oraConseil},{lab:"Non (elle reviendra)",go:()=>oraFermer(),sec:true}]);oraOuvrir();oraArmer();return}
+ const[h,a]=oraIci(),acts=a.map(x=>({lab:x.lab,go:x.do}));
+ if(!oraVu.has(route)){oraVu.add(route);oraSituation(route.startsWith("salle")?"arrivee":"page",h,acts)}else oraNote={html:h,actions:acts};oraArmer()}
+/* Inactivité : une minute sans action */
+function oraArmer(){clearTimeout(oraIdle);oraIdle=setTimeout(()=>{if(document.hidden||vue.open)return;const c=oraCible();oraSituation("inactif",`<p>Une minute de contemplation, c'est très musée. Si vous cherchez la suite : ${c.txt}.</p>`,[{lab:c.lab,go:c.go}])},60000)}
+["pointerdown","keydown","scroll"].forEach(ev=>addEventListener(ev,()=>{if(route)oraArmer()},{passive:true}));
+/* Branchements sur les situations du musée */
+const _answer=answer;answer=function(btn){const i=+route.slice(6)-1,r=rooms[i],avant=s.done.length;_answer(btn);
+ if(btn.classList.contains("ko")){const autres=r.opts.map((o,j)=>j).filter(j=>j!==r.correct&&j!==+btn.dataset.ans&&!$(`[data-ans="${j}"]`).classList.contains("ko"));
+  if(autres.length){const j=autres[Math.floor(Math.random()*autres.length)];oraSituation("erreur",`<p>Pas tout à fait. Un indice sans tout dévoiler : ce n'est pas non plus « ${esc(r.opts[j])} ».</p>`,[])}
+  else oraSituation("erreur",`<p>Il ne reste qu'une possibilité. Relisez les cartels si vous voulez la comprendre avant de cliquer.</p>`,[])}
+ else if(s.done.length>avant){const c=oraCible(),n=6-s.done.length;oraSituation("reussite",`<p>Fragment « ${esc(r.fragment)} » retrouvé, bravo. ${n?`Encore ${n} pour ouvrir la salle secrète. Suite logique : ${c.txt}.`:"Les six sont réunis : la salle secrète est ouverte."}</p>`,[{lab:c.lab,go:c.go}])}};
+const _rapport=rapport;rapport=function(t){_rapport(t);derExp=expertiser(t);const w=t.trim().split(/\s+/).length;
+ if(w<12)oraSituation("erreur",`<p>Collez au moins deux phrases, sinon ma marge d'incertitude explose (± ${derExp.marge} points ici).</p>`,[]);
+ else if(oraNote&&!oBul.hidden&&route==="expertise")oraDire(oraExplique())};
+const _rejouer=rejouer;rejouer=function(t){_rejouer(t);oraSituation("prevention",`<p>Avant d'enregistrer : le motif est obligatoire. Écrivez pourquoi vous acceptez ou non la correction, c'est ce qui rend la décision vérifiable.</p>`,[{lab:"Écrire le motif",go:()=>{const m=$("#motif");if(m)m.focus()}}])};
+const _decider=decider;decider=function(f){const m=$("#motif");if(m&&m.value.trim().length<3)oraSituation("erreur",`<p>Il manque le motif. Une phrase suffit, par exemple : « la source officielle n'a qu'une valeur pour cette année ».</p>`,[{lab:"Écrire le motif",go:()=>m.focus()}]);_decider(f)};
+const _logAlerte=logAlerte;logAlerte=function(txt,type){_logAlerte(txt,type);
+ if(type==="alerte"&&/^Seuil/.test(txt)){ORA.classList.add("pale","alerte");const cause=(txt.match(/: (.*?)\./)||[])[1]||"conditions hors normes";oraSituation("alerte",`<p><strong>Vitrine de Philae en danger</strong> : ${esc(cause)}. Remettez les curseurs dans les normes (≤ 50 lux, 45 à 55 % d'humidité, 18 à 22 °C).</p>`,[],true)}
+ else if(type==="ok"&&ORA.classList.contains("alerte")){ORA.classList.remove("pale","alerte");if(!oBul.hidden||s.ora.antan)oraDire(`<p>Conditions revenues dans les normes. L'œuvre est hors de danger.</p>`)}};
+/* Mode d'antan : parle à chaque clic */
+const ANTAN=["On dirait que vous cliquez ! Voulez-vous de l'aide pour cliquer ?","Saviez-vous que ce musée contient des œuvres ?","Je vois que vous lisez. Lire, c'est bien !","Encore un clic ! Vous êtes un vrai visiteur !","Astuce : les vitrines s'ouvrent en cliquant dessus. Comme celle-ci. Ou pas."];
+document.addEventListener("click",e=>{if(!s.ora.antan||ORA.contains(e.target))return;oraDire(`<p>${ANTAN[Math.floor(Math.random()*ANTAN.length)]}</p>`,[{lab:"Couper le mode d'antan",go:()=>{s.ora.antan=false;save();oraSync()},sec:true}]);oraOuvrir()});
+/* Contrôles */
+function oraSync(){const n=$("#ora-niv");n.value=s.ora.niv;n.setAttribute("aria-valuetext",NIVS[s.ora.niv]);$("#ora-niv-txt").textContent=NIVS[s.ora.niv]+(muet()?` (muette jusqu'à ${new Date(s.ora.mute).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})})`:"");$("#ora-antan").checked=s.ora.antan;ORA.classList.toggle("antan",s.ora.antan)}
+oBtn.addEventListener("click",()=>{if(oBul.hidden){if(!oraNote||route==="expertise"&&derExp)oraConseil();else oraDire(oraNote.html,oraNote.actions);oraOuvrir()}else oraFermer()});
+$("#ora-x").addEventListener("click",()=>oraFermer(true));
+oBul.addEventListener("click",e=>{const a=e.target.closest("[data-oact]");if(a&&oraNote){const x=oraNote.actions[+a.dataset.oact];if(x&&x.go)x.go();return}
+ const b=e.target.closest("[data-ora]");if(!b)return;const k=b.dataset.ora;
+ if(k==="ici")oraConseil();if(k==="ou")oraDire(oraOu(),[{lab:oraCible().lab,go:oraCible().go}]);if(k==="emmene"){oraCible().go();if(innerWidth<700)oraFermer()}
+ if(k==="mute1"){s.ora.mute=Date.now()+3600000;save();oraSync();oraDire(`<p>Je me tais pendant une heure. Cliquez sur la lanterne si vous avez besoin de moi.</p>`);setTimeout(()=>oraFermer(),2500)}
+ if(k==="mute"){s.ora.niv=0;s.ora.antan=false;save();oraSync();oraDire(`<p>Entendu, je ne prendrai plus la parole sans que vous le demandiez. Je reste ici, en veilleuse : un clic sur la lanterne et je reviens.</p>`);setTimeout(()=>oraFermer(),2500)}});
+$("#ora-niv").addEventListener("input",e=>{s.ora.niv=+e.target.value;if(s.ora.niv>0)s.ora.mute=0;save();oraSync()});
+$("#ora-antan").addEventListener("change",e=>{s.ora.antan=e.target.checked;save();oraSync();if(s.ora.antan)oraDire(`<p>Bonjour ! C'est moi, comme en 1997 ! Je vais commenter CHAQUE clic. Vous allez voir, c'est très pénible : c'est exactement pour ça que la vraie ORA sait se taire.</p>`)});
+document.addEventListener("keydown",e=>{if(e.altKey&&(e.code==="KeyO"||e.key.toLowerCase()==="o")){e.preventDefault();if(oBul.hidden){oBtn.click();oraOuvrir(true)}else oraFermer(true);return}
+ if(e.key==="Escape"&&!oBul.hidden&&!vue.open){oraFermer(oBul.contains(document.activeElement))}});
+addEventListener("hashchange",oraRoute);oraSync();
+function oraIntro(){if(s.ora.intro)return;s.ora.intro=1;save();
+ oraDire(`<p>Bonjour, je suis ORA, la lanterne-guide. Dans les années 1990, ma première version commentait chaque pas des visiteurs : on m'a rangée dans les réserves. Restaurée pour 2046, j'ai retenu la leçon : je parle quand ça vous aide, et c'est vous qui réglez mon volume.</p>`,
+ [{lab:"Ça me va (Normale)",go:()=>{s.ora.niv=2;save();oraSync();oraConseil()}},{lab:"Plus discrète",go:()=>{s.ora.niv=1;save();oraSync();oraFermer()},sec:true},{lab:"Silence",go:()=>{s.ora.niv=0;save();oraSync();oraFermer()},sec:true}]);oraOuvrir()}
+
+applyPrefs();marble();save();go();oraRoute();oraIntro();requestAnimationFrame(loop);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>plates.forEach(p=>p.build()));
+})();
+</script>
+
+</body>
+</html>
