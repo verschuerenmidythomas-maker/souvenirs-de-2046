@@ -1,0 +1,124 @@
+-- Repères : Dernière année observée (au-delà, tout est projection).
+Dernière année réelle =
+CALCULATE ( MAX ( Faits[Annee] ), Faits[Type] = "Réel", REMOVEFILTERS ( Calendrier ) )
+
+-- Courbes : Valeur observée (archives Our World in Data).
+Réel =
+CALCULATE ( SUM ( Faits[Valeur] ), Faits[Type] = "Réel" )
+
+-- Courbes : Scénario central de projection ; repart de la dernière valeur réelle pour que les courbes se touchent.
+Projection =
+VAR a = MAX ( Calendrier[Annee] )
+VAR d = [Dernière année réelle]
+RETURN
+    IF ( a = d, [Réel], IF ( a > d, CALCULATE ( SUM ( Faits[Valeur] ), Faits[Type] = "Projection" ) ) )
+
+-- Courbes : Minimum de tous les scénarios testés.
+Fourchette basse =
+VAR a = MAX ( Calendrier[Annee] )
+VAR d = [Dernière année réelle]
+RETURN
+    IF ( a = d, [Réel], IF ( a > d, CALCULATE ( SUM ( Faits[Bas] ), Faits[Type] = "Projection" ) ) )
+
+-- Courbes : Maximum de tous les scénarios testés.
+Fourchette haute =
+VAR a = MAX ( Calendrier[Annee] )
+VAR d = [Dernière année réelle]
+RETURN
+    IF ( a = d, [Réel], IF ( a > d, CALCULATE ( SUM ( Faits[Haut] ), Faits[Type] = "Projection" ) ) )
+
+-- Repères : Point de départ du musée.
+Valeur 2006 =
+CALCULATE ( [Réel], Calendrier[Annee] = 2006 )
+
+-- Repères : Dernière valeur observée.
+Valeur réelle récente =
+VAR d = [Dernière année réelle]
+RETURN CALCULATE ( [Réel], Calendrier[Annee] = d )
+
+-- Repères : Scénario central en 2046 (calcul, pas une donnée).
+Projection 2046 =
+CALCULATE ( SUM ( Faits[Valeur] ), Faits[Type] = "Projection", Calendrier[Annee] = 2046 )
+
+-- Repères
+Bas 2046 =
+CALCULATE ( SUM ( Faits[Bas] ), Faits[Type] = "Projection", Calendrier[Annee] = 2046 )
+
+-- Repères
+Haut 2046 =
+CALCULATE ( SUM ( Faits[Haut] ), Faits[Type] = "Projection", Calendrier[Annee] = 2046 )
+
+-- Data Detective : Écart entre le scénario le plus haut et le plus bas en 2046 : plus c'est large, moins on sait.
+Largeur d'incertitude 2046 =
+[Haut 2046] - [Bas 2046]
+
+-- Progrès
+Progrès réel (points) =
+[Valeur réelle récente] - [Valeur 2006]
+
+-- Progrès
+Progrès réel (%) =
+DIVIDE ( [Valeur réelle récente] - [Valeur 2006], [Valeur 2006] )
+
+-- Progrès : Positif = réussite, quel que soit le sens de l'indicateur (la mortalité doit baisser).
+Progrès dans le bon sens =
+VAR s = IF ( SELECTEDVALUE ( Indicateurs[Sens] ) = "baisse", -1, 1 )
+RETURN s * [Progrès réel (%)]
+
+-- Textes
+Titre de salle =
+IF ( HASONEVALUE ( Indicateurs[Nom] ), SELECTEDVALUE ( Indicateurs[Salle] ) & " · " & SELECTEDVALUE ( Indicateurs[Nom] ), "Choisissez une salle à gauche" )
+
+-- Textes : Phrase de cartel lue par ORA, la guide du musée.
+Cartel =
+IF (
+    HASONEVALUE ( Indicateurs[Nom] ),
+    VAR u = SELECTEDVALUE ( Indicateurs[Unite] )
+    VAR d = [Dernière année réelle]
+    RETURN
+        "En 2006 : " & FORMAT ( [Valeur 2006], "0.0" ) & " " & u & ". En " & d & " : " & FORMAT ( [Valeur réelle récente], "0.0" ) & " (archive réelle). "
+            & "En 2046, si la tendance se poursuit : " & FORMAT ( [Projection 2046], "0.0" ) & ", entre " & FORMAT ( [Bas 2046], "0.0" ) & " et " & FORMAT ( [Haut 2046], "0.0" ) & " selon le scénario (projection, pas une donnée).",
+    "Sélectionnez une seule salle pour lire son cartel."
+)
+
+-- Textes
+Hypothèse =
+SELECTEDVALUE ( Indicateurs[Hypothese], "Une hypothèse par salle : sélectionnez-en une." )
+
+-- Textes
+Sens de lecture =
+SELECTEDVALUE ( Indicateurs[Lecture], "" ) & " · Source : " & SELECTEDVALUE ( Indicateurs[Source], "Our World in Data" )
+
+-- Data Detective : Erreur moyenne de la méthode quand on la teste sur des années déjà connues.
+Erreur moyenne du backtest (%) =
+DIVIDE ( AVERAGE ( Backtest[ErreurMoyennePct] ), 100 )
+
+-- Data Detective : Part des années réelles tombées dans la fourchette prévue.
+Couverture de la fourchette (%) =
+DIVIDE ( AVERAGE ( Backtest[CouverturePct] ), 100 )
+
+-- Data Detective
+Verdict de fiabilité =
+VAR e = [Erreur moyenne du backtest (%)]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( e ), "-", e < 0.05, "Fiable", e < 0.15, "À prendre avec prudence", "Faible : à lire comme un scénario, pas une prévision" )
+
+-- Data Detective
+Contrôles réussis =
+DIVIDE ( CALCULATE ( COUNTROWS ( Controles ), Controles[Resultat] = "OK" ), COUNTROWS ( Controles ) )
+
+-- Atlas
+Nombre de pays =
+DISTINCTCOUNT ( Pays[CodeISO3] )
+
+-- Atlas : Dernière valeur disponible pour le pays.
+Valeur du pays =
+SUM ( Pays[ValeurRecente] )
+
+-- Atlas
+Valeur du pays en 2006 =
+SUM ( Pays[Valeur2006] )
+
+-- Atlas : Moyenne simple (non pondérée par la population).
+Moyenne des pays =
+AVERAGE ( Pays[ValeurRecente] )

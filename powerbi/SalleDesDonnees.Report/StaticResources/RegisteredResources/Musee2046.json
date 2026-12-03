@@ -1,0 +1,110 @@
+{
+  "name": "Musee2046",
+  "dataColors": [
+    "#B8923A",
+    "#0B7F96",
+    "#4B1C1E",
+    "#8A7F70",
+    "#7A5C14",
+    "#7CC7D6",
+    "#C9A27E",
+    "#3E6B5A"
+  ],
+  "background": "#F3F0EA",
+  "foreground": "#1D1A16",
+  "tableAccent": "#4B1C1E",
+  "good": "#1E6B3F",
+  "neutral": "#8A7F70",
+  "bad": "#A3271F",
+  "maximum": "#7A5C14",
+  "center": "#E9DFC9",
+  "minimum": "#F3F0EA",
+  "textClasses": {
+    "title": {
+      "fontFace": "Georgia",
+      "fontSize": 12,
+      "color": "#1D1A16"
+    },
+    "header": {
+      "fontFace": "Georgia",
+      "fontSize": 12,
+      "color": "#1D1A16"
+    },
+    "callout": {
+      "fontFace": "Georgia",
+      "fontSize": 24,
+      "color": "#1D1A16"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1D1A16"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F0EA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E4DDD0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FBFAF6"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D8D0C3"
+              }
+            },
+            "radius": 4
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Georgia",
+            "fontColor": {
+              "solid": {
+                "color": "#1D1A16"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

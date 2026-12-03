@@ -1,0 +1,603 @@
+﻿IndicateurId;Pays;CodeISO3;Valeur2006;AnneeRecente;ValeurRecente
+internet;Afghanistan;AFG;2,107;2024;16,095
+internet;Albania;ALB;9,61;2024;85,864
+internet;Algeria;DZA;7,376;2024;77,418
+internet;Andorra;AND;48,937;2024;94,398
+internet;Angola;AGO;1,5;2024;40,705
+internet;Antigua and Barbuda;ATG;30,0;2024;72,73
+internet;Argentina;ARG;20,927;2024;89,667
+internet;Armenia;ARM;5,632;2024;81,339
+internet;Australia;AUS;66,0;2024;96,131
+internet;Austria;AUT;63,6;2025;91,926
+internet;Azerbaijan;AZE;11,992;2025;90,8
+internet;Bahamas;BHS;26,0;2024;92,473
+internet;Bahrain;BHR;28,244;2024;100,0
+internet;Bangladesh;BGD;1,0;2024;53,422
+internet;Barbados;BRB;55,3;2024;70,365
+internet;Belarus;BLR;16,2;2024;94,262
+internet;Belgium;BEL;61,982;2024;95,776
+internet;Belize;BLZ;24,0;2024;80,006
+internet;Benin;BEN;1,538;2024;33,984
+internet;Bhutan;BTN;4,518;2024;91,277
+internet;Bolivia;BOL;6,201;2024;79,705
+internet;Bosnia and Herzegovina;BIH;25,122;2024;86,101
+internet;Botswana;BWA;4,29;2024;57,459
+internet;Brazil;BRA;28,178;2024;84,463
+internet;Brunei;BRN;42,186;2024;96,298
+internet;Bulgaria;BGR;27,09;2024;82,439
+internet;Burkina Faso;BFA;0,633;2024;28,253
+internet;Burundi;BDI;0,658;2024;8,596
+internet;Cambodia;KHM;0,468;2024;68,475
+internet;Cameroon;CMR;2,029;2024;46,259
+internet;Canada;CAN;72,4;2024;94,353
+internet;Cape Verde;CPV;6,809;2024;74,735
+internet;Central African Republic;CAF;0,311;2024;13,783
+internet;Chad;TCD;0,581;2024;12,627
+internet;Chile;CHL;34,498;2024;95,59
+internet;China;CHN;10,523;2025;91,6
+internet;Colombia;COL;15,342;2024;79,345
+internet;Comoros;COM;2,2;2024;32,517
+internet;Congo;COG;2,008;2024;47,252
+internet;Costa Rica;CRI;25,1;2024;87,17
+internet;Cote d'Ivoire;CIV;1,525;2024;41,432
+internet;Croatia;HRV;37,98;2024;83,632
+internet;Cuba;CUB;11,16;2024;70,477
+internet;Cyprus;CYP;35,83;2024;89,601
+internet;Czechia;CZE;47,93;2024;87,688
+internet;Democratic Republic of Congo;COD;0,296;2024;19,674
+internet;Denmark;DNK;86,65;2024;99,769
+internet;Djibouti;DJI;1,27;2024;65,299
+internet;Dominica;DMA;39,398;2024;82,047
+internet;Dominican Republic;DOM;14,845;2024;91,002
+internet;East Timor;TLS;0,5;2021;35,042
+internet;Ecuador;ECU;7,2;2024;77,173
+internet;Egypt;EGY;13,66;2024;74,648
+internet;El Salvador;SLV;5,5;2024;66,478
+internet;Equatorial Guinea;GNQ;1,279;2024;63,299
+internet;Eritrea;ERI;;2020;14,349
+internet;Estonia;EST;63,51;2024;92,238
+internet;Eswatini;SWZ;3,697;2024;63,403
+internet;Ethiopia;ETH;0,311;2024;21,941
+internet;Fiji;FJI;9,6;2024;74,705
+internet;Finland;FIN;79,66;2024;93,724
+internet;France;FRA;46,87;2024;88,654
+internet;Gabon;GAB;5,489;2024;68,721
+internet;Gambia;GMB;5,238;2024;49,494
+internet;Georgia;GEO;7,527;2024;83,799
+internet;Germany;DEU;72,16;2024;93,5
+internet;Ghana;GHA;2,723;2024;72,176
+internet;Greece;GRC;32,25;2024;86,27
+internet;Grenada;GRD;21,396;2024;70,162
+internet;Guatemala;GTM;6,5;2024;60,221
+internet;Guinea;GIN;0,637;2024;33,305
+internet;Guinea-Bissau;GNB;2,057;2024;29,777
+internet;Guyana;GUY;8,9;2024;83,001
+internet;Haiti;HTI;6,796;2024;47,861
+internet;Honduras;HND;7,8;2024;58,623
+internet;Hong Kong;HKG;60,8;2024;95,755
+internet;Hungary;HUN;47,06;2024;93,779
+internet;Iceland;ISL;89,51;2024;98,209
+internet;India;IND;2,805;2025;70,0
+internet;Indonesia;IDN;4,765;2024;72,781
+internet;Iran;IRN;8,76;2024;85,34
+internet;Iraq;IRQ;0,952;2024;81,475
+internet;Ireland;IRL;54,82;2024;97,188
+internet;Israel;ISR;27,881;2024;88,182
+internet;Italy;ITA;37,99;2024;89,221
+internet;Jamaica;JAM;16,4;2024;90,109
+internet;Japan;JPN;68,685;2024;85,542
+internet;Jordan;JOR;13,867;2024;95,622
+internet;Kazakhstan;KAZ;3,268;2024;93,392
+internet;Kenya;KEN;3,6;2024;34,976
+internet;Kiribati;KIR;4,5;2024;89,44
+internet;Kuwait;KWT;28,791;2025;100,0
+internet;Kyrgyzstan;KGZ;12,307;2024;92,029
+internet;Laos;LAO;1,17;2024;65,593
+internet;Latvia;LVA;53,63;2024;92,708
+internet;Lebanon;LBN;15,0;2024;80,634
+internet;Lesotho;LSO;2,98;2024;51,797
+internet;Liberia;LBR;0,53;2024;32,234
+internet;Libya;LBY;4,301;2024;81,954
+internet;Liechtenstein;LIE;64,214;2024;98,264
+internet;Lithuania;LTU;43,9;2024;89,161
+internet;Luxembourg;LUX;72,51;2025;99,129
+internet;Macao;MAC;46,4;2024;89,826
+internet;Madagascar;MDG;0,608;2024;18,678
+internet;Malawi;MWI;0,425;2024;18,962
+internet;Malaysia;MYS;51,638;2024;98,021
+internet;Maldives;MDV;11,036;2024;85,24
+internet;Mali;MLI;0,73;2024;36,801
+internet;Malta;MLT;40,41;2024;93,86
+internet;Marshall Islands;MHL;3,796;2024;65,916
+internet;Mauritania;MRT;0,98;2024;45,779
+internet;Mauritius;MUS;16,7;2024;73,308
+internet;Mexico;MEX;19,52;2024;83,122
+internet;Micronesia (country);FSM;12,75;2024;39,524
+internet;Moldova;MDA;19,621;2024;77,369
+internet;Monaco;MCO;61,476;2024;99,045
+internet;Mongolia;MNG;9,0;2024;85,124
+internet;Montenegro;MNE;28,9;2024;88,883
+internet;Morocco;MAR;19,771;2024;91,2
+internet;Mozambique;MOZ;0,843;2024;20,527
+internet;Myanmar;MMR;0,182;2020;45,448
+internet;Namibia;NAM;4,399;2024;64,875
+internet;Nauru;NRU;;2024;83,012
+internet;Nepal;NPL;1,141;2024;46,322
+internet;Netherlands;NLD;83,7;2024;97,007
+internet;New Zealand;NZL;69,0;2024;93,519
+internet;Nicaragua;NIC;2,806;2024;61,395
+internet;Niger;NER;0,294;2024;15,558
+internet;Nigeria;NGA;5,545;2024;41,211
+internet;North Macedonia;MKD;28,62;2025;93,1
+internet;Norway;NOR;82,55;2024;99,0
+internet;Oman;OMN;8,3;2024;95,252
+internet;Pakistan;PAK;6,5;2024;57,253
+internet;Palau;PLW;;2024;83,925
+internet;Palestine;PSE;18,41;2023;86,638
+internet;Panama;PAN;17,35;2024;72,772
+internet;Papua New Guinea;PNG;1,754;2024;18,812
+internet;Paraguay;PRY;7,962;2024;81,578
+internet;Peru;PER;20,7;2024;81,957
+internet;Philippines;PHL;5,741;2024;67,263
+internet;Poland;POL;44,58;2024;88,585
+internet;Portugal;PRT;38,01;2024;88,487
+internet;Puerto Rico;PRI;25,442;2022;87,292
+internet;Qatar;QAT;28,974;2024;98,085
+internet;Romania;ROU;24,66;2024;91,29
+internet;Russia;RUS;18,023;2024;94,365
+internet;Rwanda;RWA;;2024;31,703
+internet;Saint Kitts and Nevis;KNA;38,5;2024;76,884
+internet;Saint Lucia;LCA;24,5;2024;68,205
+internet;Saint Vincent and the Grenadines;VCT;12,0;2024;76,19
+internet;San Marino;SMR;50,209;2024;97,352
+internet;Sao Tome and Principe;STP;14,182;2024;59,118
+internet;Saudi Arabia;SAU;19,46;2024;100,0
+internet;Senegal;SEN;5,612;2024;60,118
+internet;Serbia;SRB;27,2;2024;87,691
+internet;Seychelles;SYC;34,952;2024;87,818
+internet;Sierra Leone;SLE;0,228;2024;25,105
+internet;Singapore;SGP;59,0;2024;94,378
+internet;Slovakia;SVK;56,08;2024;89,825
+internet;Slovenia;SVN;54,01;2024;90,764
+internet;Solomon Islands;SLB;1,646;2024;29,041
+internet;Somalia;SOM;1,1;2024;27,94
+internet;South Africa;ZAF;7,607;2024;78,358
+internet;South Korea;KOR;78,1;2024;97,896
+internet;South Sudan;SSD;;2019;6,671
+internet;Spain;ESP;50,37;2024;95,757
+internet;Sri Lanka;LKA;2,538;2024;54,59
+internet;Suriname;SUR;9,5;2023;87,4
+internet;Sweden;SWE;87,76;2025;95,766
+internet;Switzerland;CHE;75,7;2025;97,321
+internet;Syria;SYR;7,833;2018;33,77
+internet;Tajikistan;TJK;3,772;2024;55,793
+internet;Tanzania;TZA;1,3;2024;31,162
+internet;Thailand;THA;17,161;2024;90,867
+internet;Togo;TGO;2,0;2024;39,483
+internet;Tonga;TON;5,854;2024;67,442
+internet;Trinidad and Tobago;TTO;30,004;2024;82,16
+internet;Tunisia;TUN;12,986;2024;76,5
+internet;Turkey;TUR;18,24;2025;89,77
+internet;Uganda;UGA;2,529;2024;8,95
+internet;Ukraine;UKR;4,506;2024;82,475
+internet;United Arab Emirates;ARE;52,0;2024;100,0
+internet;United Kingdom;GBR;68,82;2024;95,472
+internet;United States;USA;68,931;2024;94,694
+internet;Uruguay;URY;29,4;2024;91,991
+internet;Uzbekistan;UZB;6,388;2024;89,505
+internet;Venezuela;VEN;15,225;2024;76,679
+internet;Vietnam;VNM;17,255;2024;84,15
+internet;Yemen;YEM;1,248;2019;17,491
+internet;Zambia;ZMB;1,6;2024;17,101
+internet;Zimbabwe;ZWE;2,4;2024;41,643
+enfants;Afghanistan;AFG;10,481;2024;5,303
+enfants;Albania;ALB;1,851;2024;0,923
+enfants;Algeria;DZA;3,252;2024;2,164
+enfants;Andorra;AND;0,561;2024;0,251
+enfants;Angola;AGO;11,984;2024;4,9
+enfants;Anguilla;AIA;0,973;2024;0,561
+enfants;Antigua and Barbuda;ATG;1,301;2024;0,905
+enfants;Argentina;ARG;1,625;2024;0,951
+enfants;Armenia;ARM;2,274;2024;0,959
+enfants;Australia;AUS;0,558;2024;0,361
+enfants;Austria;AUT;0,477;2024;0,332
+enfants;Azerbaijan;AZE;4,872;2024;1,789
+enfants;Bahamas;BHS;1,675;2024;1,236
+enfants;Bahrain;BHR;1,025;2024;0,877
+enfants;Bangladesh;BGD;5,96;2024;3,05
+enfants;Barbados;BRB;1,472;2024;0,976
+enfants;Belarus;BLR;0,801;2024;0,233
+enfants;Belgium;BEL;0,49;2024;0,372
+enfants;Belize;BLZ;2,059;2024;1,266
+enfants;Benin;BEN;11,696;2024;7,475
+enfants;Bhutan;BTN;5,293;2024;1,717
+enfants;Bolivia;BOL;4,774;2024;1,57
+enfants;Bosnia and Herzegovina;BIH;0,72;2024;0,69
+enfants;Botswana;BWA;6,602;2024;3,331
+enfants;Brazil;BRA;2,308;2024;1,422
+enfants;British Virgin Islands;VGB;1,576;2024;1,238
+enfants;Brunei;BRN;0,953;2024;0,994
+enfants;Bulgaria;BGR;1,247;2024;0,574
+enfants;Burkina Faso;BFA;14,438;2024;7,489
+enfants;Burundi;BDI;11,656;2024;4,706
+enfants;Cambodia;KHM;5,928;2024;1,841
+enfants;Cameroon;CMR;12,42;2024;6,484
+enfants;Canada;CAN;0,604;2024;0,543
+enfants;Cape Verde;CPV;2,802;2024;1,114
+enfants;Central African Republic;CAF;14,348;2024;8,973
+enfants;Chad;TCD;16,179;2024;9,726
+enfants;Chile;CHL;0,901;2024;0,675
+enfants;China;CHN;2,195;2024;0,572
+enfants;Colombia;COL;2,072;2024;1,154
+enfants;Comoros;COM;6,342;2024;3,897
+enfants;Congo;COG;7,95;2024;3,911
+enfants;Cook Islands;COK;1,45;2024;1,334
+enfants;Costa Rica;CRI;1,12;2024;1,041
+enfants;Cote d'Ivoire;CIV;11,739;2024;6,447
+enfants;Croatia;HRV;0,644;2024;0,565
+enfants;Cuba;CUB;0,685;2024;0,856
+enfants;Cyprus;CYP;0,439;2024;0,498
+enfants;Czechia;CZE;0,414;2024;0,259
+enfants;Democratic Republic of Congo;COD;11,891;2024;8,968
+enfants;Denmark;DNK;0,465;2024;0,395
+enfants;Djibouti;DJI;8,457;2024;4,886
+enfants;Dominica;DMA;2,219;2024;3,566
+enfants;Dominican Republic;DOM;3,56;2024;3,063
+enfants;East Timor;TLS;8,401;2024;4,762
+enfants;Ecuador;ECU;2,268;2024;1,288
+enfants;Egypt;EGY;3,555;2024;2,237
+enfants;El Salvador;SLV;2,27;2024;1,005
+enfants;Equatorial Guinea;GNQ;12,742;2024;6,797
+enfants;Eritrea;ERI;6,468;2024;3,43
+enfants;Estonia;EST;0,649;2024;0,202
+enfants;Eswatini;SWZ;10,639;2024;4,512
+enfants;Ethiopia;ETH;10,243;2024;4,45
+enfants;Fiji;FJI;2,35;2024;2,912
+enfants;Finland;FIN;0,361;2024;0,235
+enfants;France;FRA;0,452;2024;0,434
+enfants;Gabon;GAB;6,177;2024;3,263
+enfants;Gambia;GMB;8,683;2024;4,241
+enfants;Georgia;GEO;2,102;2024;0,86
+enfants;Germany;DEU;0,461;2024;0,371
+enfants;Ghana;GHA;7,914;2024;3,588
+enfants;Greece;GRC;0,433;2024;0,382
+enfants;Grenada;GRD;1,485;2024;1,796
+enfants;Guatemala;GTM;4,069;2024;2,051
+enfants;Guinea;GIN;13,306;2024;9,214
+enfants;Guinea-Bissau;GNB;13,906;2024;6,734
+enfants;Guyana;GUY;4,073;2024;2,521
+enfants;Haiti;HTI;8,619;2024;5,275
+enfants;Honduras;HND;2,857;2024;1,496
+enfants;Hungary;HUN;0,718;2024;0,371
+enfants;Iceland;ISL;0,295;2024;0,282
+enfants;India;IND;7,103;2024;2,658
+enfants;Indonesia;IDN;3,893;2024;1,769
+enfants;Iran;IRN;2,474;2024;1,132
+enfants;Iraq;IRQ;3,875;2024;2,184
+enfants;Ireland;IRL;0,485;2024;0,386
+enfants;Israel;ISR;0,533;2024;0,334
+enfants;Italy;ITA;0,434;2024;0,27
+enfants;Jamaica;JAM;1,908;2024;1,779
+enfants;Japan;JPN;0,364;2024;0,243
+enfants;Jordan;JOR;2,132;2024;1,294
+enfants;Kazakhstan;KAZ;2,893;2024;0,944
+enfants;Kenya;KEN;6,685;2024;3,885
+enfants;Kiribati;KIR;5,968;2024;5,309
+enfants;Kuwait;KWT;1,159;2024;0,81
+enfants;Kyrgyzstan;KGZ;3,762;2024;1,678
+enfants;Laos;LAO;7,351;2024;2,935
+enfants;Latvia;LVA;0,989;2024;0,25
+enfants;Lebanon;LBN;1,463;2024;1,76
+enfants;Lesotho;LSO;11,467;2024;5,996
+enfants;Liberia;LBR;12,649;2024;8,639
+enfants;Libya;LBY;2,168;2024;0,976
+enfants;Lithuania;LTU;0,857;2024;0,338
+enfants;Luxembourg;LUX;0,329;2024;0,218
+enfants;Madagascar;MDG;8,076;2024;6,24
+enfants;Malawi;MWI;10,273;2024;4,878
+enfants;Malaysia;MYS;0,829;2024;0,831
+enfants;Maldives;MDV;1,944;2024;0,544
+enfants;Mali;MLI;15,461;2024;7,298
+enfants;Malta;MLT;0,688;2024;0,533
+enfants;Marshall Islands;MHL;4,091;2024;2,674
+enfants;Mauritania;MRT;6,809;2024;3,691
+enfants;Mauritius;MUS;1,54;2024;1,537
+enfants;Mexico;MEX;2,134;2024;1,305
+enfants;Micronesia (country);FSM;3,586;2024;2,242
+enfants;Moldova;MDA;1,898;2024;1,646
+enfants;Monaco;MCO;0,437;2024;0,266
+enfants;Mongolia;MNG;3,7;2024;1,342
+enfants;Montenegro;MNE;0,974;2024;0,238
+enfants;Montserrat;MSR;1,135;2024;0,635
+enfants;Morocco;MAR;3,915;2024;1,573
+enfants;Mozambique;MOZ;11,877;2024;5,942
+enfants;Myanmar;MMR;7,361;2024;3,693
+enfants;Namibia;NAM;6,597;2024;3,946
+enfants;Nauru;NRU;3,271;2024;0,826
+enfants;Nepal;NPL;5,728;2024;2,512
+enfants;Netherlands;NLD;0,511;2024;0,389
+enfants;New Zealand;NZL;0,653;2024;0,474
+enfants;Nicaragua;NIC;2,838;2024;1,124
+enfants;Niger;NER;16,156;2024;11,072
+enfants;Nigeria;NGA;14,088;2024;11,565
+enfants;Niue;NIU;3,762;2024;2,379
+enfants;North Korea;PRK;3,277;2024;1,667
+enfants;North Macedonia;MKD;1,312;2024;0,28
+enfants;Norway;NOR;0,389;2024;0,249
+enfants;Oman;OMN;1,249;2024;1,028
+enfants;Pakistan;PAK;9,416;2024;5,596
+enfants;Palau;PLW;2,132;2024;2,143
+enfants;Palestine;PSE;2,513;2024;3,785
+enfants;Panama;PAN;2,115;2024;1,528
+enfants;Papua New Guinea;PNG;6,456;2024;3,938
+enfants;Paraguay;PRY;2,895;2024;1,631
+enfants;Peru;PER;2,502;2024;1,29
+enfants;Philippines;PHL;3,204;2024;2,646
+enfants;Poland;POL;0,729;2024;0,422
+enfants;Portugal;PRT;0,438;2024;0,323
+enfants;Qatar;QAT;1,012;2024;0,589
+enfants;Romania;ROU;1,673;2024;0,731
+enfants;Russia;RUS;1,285;2024;0,517
+enfants;Rwanda;RWA;9,337;2024;3,774
+enfants;Saint Kitts and Nevis;KNA;1,924;2024;1,585
+enfants;Saint Lucia;LCA;1,858;2024;1,724
+enfants;Saint Vincent and the Grenadines;VCT;2,278;2024;1,128
+enfants;Samoa;WSM;1,896;2024;1,486
+enfants;San Marino;SMR;0,332;2024;0,126
+enfants;Sao Tome and Principe;STP;5,11;2024;1,355
+enfants;Saudi Arabia;SAU;1,542;2024;0,596
+enfants;Senegal;SEN;8,077;2024;3,653
+enfants;Serbia;SRB;0,847;2024;0,541
+enfants;Seychelles;SYC;1,384;2024;1,396
+enfants;Sierra Leone;SLE;18,654;2024;9,05
+enfants;Singapore;SGP;0,29;2024;0,268
+enfants;Slovakia;SVK;0,801;2024;0,629
+enfants;Slovenia;SVN;0,397;2024;0,226
+enfants;Solomon Islands;SLB;2,875;2024;2,001
+enfants;Somalia;SOM;17,258;2024;10,107
+enfants;South Africa;ZAF;7,687;2024;3,506
+enfants;South Korea;KOR;0,518;2024;0,28
+enfants;South Sudan;SSD;13,145;2024;9,671
+enfants;Spain;ESP;0,454;2024;0,319
+enfants;Sri Lanka;LKA;1,331;2024;0,588
+enfants;Sudan;SDN;8,301;2024;6,16
+enfants;Suriname;SUR;2,574;2024;1,579
+enfants;Sweden;SWE;0,345;2024;0,241
+enfants;Switzerland;CHE;0,494;2024;0,387
+enfants;Syria;SYR;1,939;2024;1,844
+enfants;Tajikistan;TJK;4,659;2024;2,813
+enfants;Tanzania;TZA;8,67;2024;3,7
+enfants;Thailand;THA;1,652;2024;0,896
+enfants;Togo;TGO;9,933;2024;5,613
+enfants;Tonga;TON;1,438;2024;0,951
+enfants;Trinidad and Tobago;TTO;2,65;2024;1,878
+enfants;Tunisia;TUN;2,069;2024;1,207
+enfants;Turkey;TUR;2,348;2024;0,961
+enfants;Turkmenistan;TKM;5,013;2024;3,9
+enfants;Turks and Caicos Islands;TCA;0,85;2024;0,465
+enfants;Tuvalu;TUV;3,694;2024;1,917
+enfants;Uganda;UGA;9,924;2024;4,871
+enfants;Ukraine;UKR;1,396;2024;0,789
+enfants;United Arab Emirates;ARE;0,958;2024;0,479
+enfants;United Kingdom;GBR;0,591;2024;0,468
+enfants;United States;USA;0,786;2024;0,647
+enfants;Uruguay;URY;1,358;2024;0,745
+enfants;Uzbekistan;UZB;4,187;2024;1,335
+enfants;Vanuatu;VUT;2,406;2024;1,714
+enfants;Venezuela;VEN;1,791;2024;2,42
+enfants;Vietnam;VNM;2,478;2024;1,727
+enfants;Yemen;YEM;6,685;2024;3,814
+enfants;Zambia;ZMB;9,477;2024;4,837
+enfants;Zimbabwe;ZWE;8,764;2024;6,466
+solaire;Afghanistan;AFG;0,0;2024;11,111
+solaire;Albania;ALB;0,0;2024;4,077
+solaire;Algeria;DZA;0,0;2024;1,027
+solaire;American Samoa;ASM;0,0;2024;5,556
+solaire;Angola;AGO;0,0;2024;2,822
+solaire;Antigua and Barbuda;ATG;0,0;2024;8,108
+solaire;Argentina;ARG;0,0;2025;3,356
+solaire;Armenia;ARM;0,0;2025;11,008
+solaire;Aruba;ABW;0,0;2024;3,0
+solaire;Australia;AUS;0,042;2025;19,589
+solaire;Austria;AUT;0,032;2025;14,081
+solaire;Azerbaijan;AZE;0,0;2025;0,0
+solaire;Bahamas;BHS;0,0;2024;0,889
+solaire;Bahrain;BHR;0,0;2024;0,264
+solaire;Bangladesh;BGD;0,033;2025;1,509
+solaire;Barbados;BRB;0,0;2024;9,009
+solaire;Belarus;BLR;0,0;2025;0,798
+solaire;Belgium;BEL;0,0;2025;14,337
+solaire;Belize;BLZ;0,0;2024;2,128
+solaire;Benin;BEN;0,0;2024;3,96
+solaire;Bermuda;BMU;0,0;2024;0,0
+solaire;Bhutan;BTN;0,0;2024;0,0
+solaire;Bolivia;BOL;0,0;2025;2,935
+solaire;Bosnia and Herzegovina;BIH;0,0;2025;4,086
+solaire;Botswana;BWA;0,0;2024;0,292
+solaire;Brazil;BRA;0,0;2025;11,81
+solaire;British Virgin Islands;VGB;0,0;2023;0,0
+solaire;Brunei;BRN;0,0;2024;0,18
+solaire;Bulgaria;BGR;0,0;2025;18,151
+solaire;Burkina Faso;BFA;0,0;2024;6,509
+solaire;Burundi;BDI;0,0;2024;0,0
+solaire;Cambodia;KHM;0,0;2025;10,642
+solaire;Cameroon;CMR;0,0;2024;0,551
+solaire;Canada;CAN;0,003;2025;1,559
+solaire;Cape Verde;CPV;0,0;2024;15,385
+solaire;Cayman Islands;CYM;0,0;2024;4,225
+solaire;Central African Republic;CAF;0,0;2023;0,0
+solaire;Chad;TCD;0,0;2024;0,0
+solaire;Chile;CHL;0,0;2025;25,062
+solaire;China;CHN;0,003;2025;11,102
+solaire;Colombia;COL;0,019;2025;5,091
+solaire;Comoros;COM;0,0;2023;0,0
+solaire;Congo;COG;0,0;2024;0,183
+solaire;Cook Islands;COK;0,0;2024;50,0
+solaire;Costa Rica;CRI;0,0;2025;0,703
+solaire;Cote d'Ivoire;CIV;0,0;2024;0,185
+solaire;Croatia;HRV;0,0;2025;8,776
+solaire;Cuba;CUB;0,0;2024;1,235
+solaire;Cyprus;CYP;0,0;2025;23,181
+solaire;Czechia;CZE;0,0;2025;5,815
+solaire;Democratic Republic of Congo;COD;0,0;2024;15,766
+solaire;Denmark;DNK;0,0;2025;13,363
+solaire;Djibouti;DJI;0,0;2024;0,0
+solaire;Dominica;DMA;0,0;2023;0,0
+solaire;Dominican Republic;DOM;0,0;2025;9,921
+solaire;East Timor;TLS;0,0;2024;0,0
+solaire;Ecuador;ECU;0,0;2025;0,109
+solaire;Egypt;EGY;0,0;2025;3,097
+solaire;El Salvador;SLV;0,0;2025;20,279
+solaire;Equatorial Guinea;GNQ;0,0;2024;0,0
+solaire;Eritrea;ERI;0,0;2024;11,111
+solaire;Estonia;EST;0,0;2025;18,494
+solaire;Eswatini;SWZ;0,0;2024;4,918
+solaire;Ethiopia;ETH;0,0;2025;0,12
+solaire;Falkland Islands;FLK;0,0;2023;0,0
+solaire;Faroe Islands;FRO;0,0;2023;0,0
+solaire;Fiji;FJI;0,0;2024;0,87
+solaire;Finland;FIN;0,0;2025;1,191
+solaire;France;FRA;0,002;2025;5,583
+solaire;French Guiana;GUF;0,0;2023;6,122
+solaire;French Polynesia;PYF;0,0;2024;8,333
+solaire;Gabon;GAB;0,0;2024;0,0
+solaire;Gambia;GMB;0,0;2024;0,0
+solaire;Georgia;GEO;0,0;2025;0,222
+solaire;Germany;DEU;0,36;2025;17,907
+solaire;Ghana;GHA;0,0;2024;0,7
+solaire;Gibraltar;GIB;0,0;2024;0,0
+solaire;Greece;GRC;0,0;2025;22,173
+solaire;Greenland;GRL;0,0;2024;0,0
+solaire;Grenada;GRD;0,0;2024;0,0
+solaire;Guadeloupe;GLP;0,0;2023;6,587
+solaire;Guam;GUM;0,0;2024;8,602
+solaire;Guatemala;GTM;0,0;2024;1,773
+solaire;Guinea;GIN;0,0;2024;0,744
+solaire;Guinea-Bissau;GNB;0,0;2024;0,0
+solaire;Guyana;GUY;0,0;2024;1,449
+solaire;Haiti;HTI;0,0;2024;0,0
+solaire;Honduras;HND;0,0;2024;9,455
+solaire;Hong Kong;HKG;0,0;2024;0,614
+solaire;Hungary;HUN;0,0;2025;27,286
+solaire;Iceland;ISL;0,0;2024;0,052
+solaire;India;IND;0,001;2025;9,415
+solaire;Indonesia;IDN;0,0;2024;0,363
+solaire;Iran;IRN;0,0;2025;0,227
+solaire;Iraq;IRQ;0,0;2024;0,287
+solaire;Ireland;IRL;0,0;2025;4,75
+solaire;Israel;ISR;0,0;2025;16,175
+solaire;Italy;ITA;0,013;2025;16,861
+solaire;Jamaica;JAM;0,0;2024;3,049
+solaire;Japan;JPN;0,172;2025;9,813
+solaire;Jordan;JOR;0,0;2024;16,603
+solaire;Kazakhstan;KAZ;0,0;2025;1,649
+solaire;Kenya;KEN;0,0;2025;4,63
+solaire;Kiribati;KIR;0,0;2024;25,0
+solaire;Kuwait;KWT;0,0;2025;0,227
+solaire;Kyrgyzstan;KGZ;0,0;2025;0,0
+solaire;Laos;LAO;0,0;2024;0,172
+solaire;Latvia;LVA;0,0;2025;13,078
+solaire;Lebanon;LBN;0,0;2024;29,963
+solaire;Lesotho;LSO;0,0;2022;0,0
+solaire;Liberia;LBR;0,0;2024;1,754
+solaire;Libya;LBY;0,0;2024;0,029
+solaire;Lithuania;LTU;0,0;2025;18,785
+solaire;Luxembourg;LUX;0,565;2025;30,519
+solaire;Macao;MAC;0,0;2024;0,0
+solaire;Madagascar;MDG;0,0;2024;4,115
+solaire;Malawi;MWI;0,0;2024;0,546
+solaire;Malaysia;MYS;0,0;2025;2,243
+solaire;Maldives;MDV;0,0;2024;7,059
+solaire;Mali;MLI;0,0;2024;2,852
+solaire;Malta;MLT;0,0;2025;15,525
+solaire;Martinique;MTQ;0,0;2023;7,285
+solaire;Mauritania;MRT;0,0;2024;7,729
+solaire;Mauritius;MUS;0,0;2024;4,985
+solaire;Mexico;MEX;0,004;2025;7,379
+solaire;Moldova;MDA;0,0;2025;2,597
+solaire;Mongolia;MNG;0,0;2025;2,167
+solaire;Montenegro;MNE;0,0;2025;5,691
+solaire;Montserrat;MSR;0,0;2024;0,0
+solaire;Morocco;MAR;0,0;2025;5,775
+solaire;Mozambique;MOZ;0,0;2024;0,404
+solaire;Myanmar;MMR;0,0;2024;0,553
+solaire;Namibia;NAM;0,0;2024;35,366
+solaire;Nauru;NRU;0,0;2024;20,0
+solaire;Nepal;NPL;0,0;2024;1,078
+solaire;Netherlands;NLD;0,041;2025;21,117
+solaire;New Caledonia;NCL;0,0;2024;8,333
+solaire;New Zealand;NZL;0,0;2025;0,854
+solaire;Nicaragua;NIC;0,0;2024;0,664
+solaire;Niger;NER;0,0;2024;3,158
+solaire;Nigeria;NGA;0,0;2025;0,313
+solaire;North Korea;PRK;0,0;2024;0,627
+solaire;North Macedonia;MKD;0,0;2025;23,754
+solaire;Norway;NOR;0,0;2025;0,33
+solaire;Oman;OMN;0,0;2025;4,353
+solaire;Pakistan;PAK;0,0;2025;18,771
+solaire;Palestine;PSE;0,0;2024;39,394
+solaire;Panama;PAN;0,0;2024;7,372
+solaire;Papua New Guinea;PNG;0,0;2024;0,211
+solaire;Paraguay;PRY;0,0;2025;0,0
+solaire;Peru;PER;0,0;2025;3,028
+solaire;Philippines;PHL;0,0;2025;2,437
+solaire;Poland;POL;0,0;2025;11,284
+solaire;Portugal;PRT;0,0;2025;17,328
+solaire;Puerto Rico;PRI;0,0;2025;4,933
+solaire;Qatar;QAT;0,0;2025;3,827
+solaire;Reunion;REU;0,0;2023;9,446
+solaire;Romania;ROU;0,0;2025;9,797
+solaire;Russia;RUS;0,0;2025;0,238
+solaire;Rwanda;RWA;0,0;2024;3,54
+solaire;Saint Helena;SHN;0,0;2023;0,0
+solaire;Saint Kitts and Nevis;KNA;0,0;2024;4,348
+solaire;Saint Lucia;LCA;0,0;2024;2,5
+solaire;Saint Pierre and Miquelon;SPM;0,0;2023;0,0
+solaire;Saint Vincent and the Grenadines;VCT;0,0;2024;0,0
+solaire;Samoa;WSM;0,0;2024;18,75
+solaire;Sao Tome and Principe;STP;0,0;2023;0,0
+solaire;Saudi Arabia;SAU;0,0;2024;1,81
+solaire;Senegal;SEN;0,0;2024;8,912
+solaire;Serbia;SRB;0,0;2025;0,437
+solaire;Seychelles;SYC;0,0;2024;14,286
+solaire;Sierra Leone;SLE;0,0;2024;9,524
+solaire;Singapore;SGP;0,0;2025;2,727
+solaire;Slovakia;SVK;0,0;2025;2,405
+solaire;Slovenia;SVN;0,0;2025;10,377
+solaire;Solomon Islands;SLB;0,0;2024;9,091
+solaire;Somalia;SOM;0,0;2024;18,605
+solaire;South Africa;ZAF;0,008;2025;8,024
+solaire;South Korea;KOR;0,007;2025;6,051
+solaire;South Sudan;SSD;;2024;1,786
+solaire;Spain;ESP;0,041;2025;21,849
+solaire;Sri Lanka;LKA;0,106;2025;16,464
+solaire;Sudan;SDN;0,0;2024;1,083
+solaire;Suriname;SUR;0,0;2024;0,575
+solaire;Sweden;SWE;0,0;2025;2,595
+solaire;Switzerland;CHE;0,032;2025;12,135
+solaire;Syria;SYR;0,0;2024;0,402
+solaire;Taiwan;TWN;0,0;2025;5,437
+solaire;Tajikistan;TJK;0,0;2025;0,0
+solaire;Tanzania;TZA;0,0;2024;0,452
+solaire;Thailand;THA;0,029;2025;5,302
+solaire;Togo;TGO;0,0;2024;18,31
+solaire;Tonga;TON;0,0;2024;14,286
+solaire;Trinidad and Tobago;TTO;0,0;2024;0,105
+solaire;Tunisia;TUN;0,0;2025;2,51
+solaire;Turkey;TUR;0,0;2025;10,527
+solaire;Turkmenistan;TKM;0,0;2024;0,0
+solaire;Turks and Caicos Islands;TCA;0,0;2024;3,704
+solaire;Uganda;UGA;0,625;2024;2,926
+solaire;Ukraine;UKR;0,0;2022;4,556
+solaire;United Arab Emirates;ARE;0,0;2024;8,581
+solaire;United Kingdom;GBR;0,003;2025;6,609
+solaire;United States;USA;0,013;2025;8,603
+solaire;United States Virgin Islands;VIR;0,0;2023;2,941
+solaire;Uruguay;URY;0,0;2025;5,109
+solaire;Uzbekistan;UZB;0,0;2025;7,497
+solaire;Vanuatu;VUT;0,0;2023;12,5
+solaire;Venezuela;VEN;0,0;2024;0,012
+solaire;Vietnam;VNM;0,0;2025;7,432
+solaire;Yemen;YEM;0,0;2024;11,238
+solaire;Zambia;ZMB;0,0;2024;0,862
+solaire;Zimbabwe;ZWE;0,0;2024;0,39
