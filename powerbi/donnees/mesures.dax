@@ -97,11 +97,11 @@ DIVIDE ( AVERAGE ( Backtest[ErreurMoyennePct] ), 100 )
 Couverture de la fourchette (%) =
 DIVIDE ( AVERAGE ( Backtest[CouverturePct] ), 100 )
 
--- Data Detective
+-- Data Detective : Même règle que python/03_data_detective.py : réel dans la fourchette ≥ 75 % = bonne, 50 à 75 % = moyenne, sinon faible.
 Verdict de fiabilité =
-VAR e = [Erreur moyenne du backtest (%)]
+VAR c = [Couverture de la fourchette (%)]
 RETURN
-    SWITCH ( TRUE (), ISBLANK ( e ), "-", e < 0.05, "Fiable", e < 0.15, "À prendre avec prudence", "Faible : à lire comme un scénario, pas une prévision" )
+    SWITCH ( TRUE (), ISBLANK ( c ), "-", c >= 0.75, "Bonne", c >= 0.5, "Moyenne", "Faible : à lire comme un scénario, pas une prévision" )
 
 -- Data Detective
 Contrôles réussis =

@@ -213,11 +213,12 @@
           {
             "name": "Verdict de fiabilité",
             "expression": [
-              "VAR e = [Erreur moyenne du backtest (%)]",
+              "VAR c = [Couverture de la fourchette (%)]",
               "RETURN",
-              "    SWITCH ( TRUE (), ISBLANK ( e ), \"-\", e < 0.05, \"Fiable\", e < 0.15, \"À prendre avec prudence\", \"Faible : à lire comme un scénario, pas une prévision\" )"
+              "    SWITCH ( TRUE (), ISBLANK ( c ), \"-\", c >= 0.75, \"Bonne\", c >= 0.5, \"Moyenne\", \"Faible : à lire comme un scénario, pas une prévision\" )"
             ],
-            "displayFolder": "Data Detective"
+            "displayFolder": "Data Detective",
+            "description": "Même règle que python/03_data_detective.py : réel dans la fourchette ≥ 75 % = bonne, 50 à 75 % = moyenne, sinon faible."
           },
           {
             "name": "Contrôles réussis",
