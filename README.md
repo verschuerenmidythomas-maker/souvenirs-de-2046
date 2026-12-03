@@ -14,8 +14,6 @@
 | Noé Labbé | Données et traitement Python |
 | Nouhayla Hanfouri | Design, accessibilité, expérience utilisateur |
 
-*(Ajuster les rôles si besoin.)*
-
 ## Ce que contient le musée
 - **6 salles, 30 tableaux génératifs** dessinés en canvas, qui s'effacent puis se restaurent ; cartels datés et sourcés, fictions 2046 signalées par un badge.
 - **Passeport** du visiteur, 6 fragments de mémoire, **salle secrète**, **frise** chronologique.
@@ -33,6 +31,16 @@
 | Data Detective | `#donnees` |
 | Ctrl+Alt+Lab | `#atelier` |
 | Faire revenir une mascotte d'antan | ORA, sur toutes les pages |
+
+## Contenu du dépôt
+| Dossier | Contenu |
+|---|---|
+| `index.html` | Le site complet (un seul fichier), publié sur GitHub Pages |
+| `python/` | Collecte Our World in Data, projections 2046 avec fourchettes, contrôles Data Detective (Noé) |
+| `notebooks/` | `data_detective.ipynb` : l'enquête Data Detective complète, exécutée, et son journal de décisions |
+| `powerbi/` | Tableau de bord Power BI « Salle des données » (projet PBIP + zip) |
+| `excel/` | Catalogue Excel des 30 œuvres du musée |
+| `ctrl-alt-lab/` | Fiche du capteur Gardien et simulation de 24 h de mesures (Ctrl+Alt+Lab) |
 
 ## Lancer le projet
 Aucune installation : c'est **un seul fichier HTML** sans dépendance ni serveur.
