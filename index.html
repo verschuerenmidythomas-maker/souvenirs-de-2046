@@ -370,6 +370,42 @@ dialog.vue::backdrop{background:rgba(10,6,4,.8)}
 @media (prefers-reduced-motion:reduce){.ora *,.ora-btn{animation:none!important}}
 
 .avert{border-left:4px solid var(--ko);background:color-mix(in srgb,var(--ko) 7%,transparent);padding:.8rem 1rem;margin:1rem 0}.avert p{margin:0 0 .4rem}.avert p:last-child{margin:0}
+
+/* ---------- Finition jury ---------- */
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cadre{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.cadre.tilt{transition:transform .12s linear}
+.cadre::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,250,235,.32),transparent 42%);opacity:0;transition:opacity .45s;mix-blend-mode:soft-light}
+.cadre.tilt::before{opacity:1}
+.hall .gilt{background-size:200% 100%;animation:dore 3.4s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes dore{from{background-position:100% 0}to{background-position:0 0}}
+.hall .tableau{position:relative}
+.poussiere{position:absolute;left:8%;right:8%;top:-14%;height:70%;pointer-events:none;overflow:hidden;z-index:1}
+.poussiere i{position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:var(--gilt-b);opacity:0;animation:poussiere linear infinite;box-shadow:0 0 6px var(--gilt-b)}
+@keyframes poussiere{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translate(var(--dx,12px),-260px);opacity:0}}
+.credit-photo{font-size:.78rem;color:var(--label-soft);margin-top:.35rem;display:block}
+.credit-photo a{color:inherit}
+.chiffres{border-block:1px solid var(--gold-deco);background:color-mix(in srgb,var(--cartel) 70%,transparent);position:relative}
+.chiffres::before,.chiffres::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gilt-a),var(--gilt-b),var(--gilt-c),var(--gilt-d),var(--gilt-a))}
+.chiffres::before{top:3px}.chiffres::after{bottom:3px}
+.chiffres ul{list-style:none;margin:0;padding:1.6rem 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.chiffres li{text-align:center;display:grid;gap:.3rem;align-content:start}
+.chiffres b{font-family:var(--f-display);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:600;line-height:1;font-variant-numeric:lining-nums;color:var(--gold)}
+.chiffres span{font-size:.82rem;color:var(--ink-soft);line-height:1.35}
+@media (max-width:1000px){.chiffres ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.chiffres ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){nav.main{flex-wrap:nowrap;overflow-x:auto;gap:1.1rem;padding-bottom:.25rem;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}nav.main::-webkit-scrollbar{display:none}nav.main a{white-space:nowrap}}
+@media (max-width:480px){.a11y-btn .lg{display:none}}
+:root[data-motion="off"] .rv,.eco .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.poussiere{display:none}.hall .gilt{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+:root[data-motion="off"] .poussiere,.eco .poussiere{display:none}
+.vue .in>.cadre{align-self:start}
+.photos-credits{grid-column:1/-1;order:9}.photos-credits ul{columns:2 22rem;column-gap:2.4rem}.photos-credits li{break-inside:avoid;margin-bottom:.5rem}
 </style>
 </head>
 <body>
@@ -389,7 +425,7 @@ dialog.vue::backdrop{background:rgba(10,6,4,.8)}
       <a href="#atelier" data-nav="atelier">Atelier</a>
     </nav>
     <div style="position:relative">
-      <button class="a11y-btn" id="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel">Confort et sobriété</button>
+      <button class="a11y-btn" id="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel">Confort<span class="lg"> et sobriété</span></button>
       <div class="a11y-panel" id="a11y-panel" hidden>
         <h2>Confort de visite</h2>
         <div class="a11y-row"><span id="l-taille">Taille du texte</span>
@@ -685,10 +721,24 @@ function lvl(k){const p=k.split(":");
   return 1}
 
 /* ---------- Tableaux qui s'effacent ---------- */
+/* ---------- Photographies libres (Wikimedia Commons) ---------- */
+const PHOTOS={"comete": {"t": "Comet 67P on 19 September 2014 NavCam mosaic", "a": "ESA/Rosetta/NAVCAM", "l": "CC BY-SA 3.0 igo", "lu": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en", "u": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"}, "miroir": {"t": "Webb's First Deep Field", "a": "NASA, ESA, CSA, and STScI", "l": "Public domain", "lu": "", "u": "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg"}, "station": {"t": "International Space Station after undocking of STS-132", "a": "NASA/Crew of STS-132", "l": "Public domain", "lu": "", "u": "https://commons.wikimedia.org/wiki/File:International_Space_Station_after_undocking_of_STS-132.jpg"}, "anneau": {"t": "Black hole - Messier 87 crop max res", "a": "Event Horizon Telescope", "l": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0", "u": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"}, "globe": {"t": "2012 Antarctic Ozone Hole", "a": "NASA", "l": "Public domain", "lu": "", "u": "https://commons.wikimedia.org/wiki/File:2012_Antarctic_Ozone_Hole.jpg"}, "panneaux": {"t": "Solar Panels at Upper Holton Solar Farm - geograph.org.uk - 4618188", "a": "Geographer", "l": "CC BY-SA 2.0", "lu": "https://creativecommons.org/licenses/by-sa/2.0", "u": "https://commons.wikimedia.org/wiki/File:Solar_Panels_at_Upper_Holton_Solar_Farm_-_geograph.org.uk_-_4618188.jpg"}, "velo": {"t": "Paris Velib' station no 07004 Raspail Varenne 28 bld Raspail 20100914 broken velib'", "a": "Fmjwiki", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "u": "https://commons.wikimedia.org/wiki/File:Paris_Velib%27_station_no_07004_Raspail_Varenne_28_bld_Raspail_20100914_broken_velib%27.jpg"}, "arn": {"t": "Comirnaty Omicron XBB.1.5 vials 2023", "a": "Whispyhistory", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "u": "https://commons.wikimedia.org/wiki/File:Comirnaty_Omicron_XBB.1.5_vials_2023.jpg"}, "wiki": {"t": "Wikimania 2018 by Rainer Halama-113032", "a": "Rainer Halama", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "u": "https://commons.wikimedia.org/wiki/File:Wikimania_2018_by_Rainer_Halama-113032.jpg"}, "pouls": {"t": "Telemedicine Consult", "a": "Intel Free Press", "l": "CC BY-SA 2.0", "lu": "https://creativecommons.org/licenses/by-sa/2.0", "u": "https://commons.wikimedia.org/wiki/File:Telemedicine_Consult.jpg"}, "helice": {"t": "Streptococcus pyogenes Cas9-DNA-RNA complex PDB 4OO8", "a": "Deposition authors: Nishimasu, H., Ishitani, R., Nureki, O.; Visualiza…", "l": "CC0", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "u": "https://commons.wikimedia.org/wiki/File:Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png"}, "puces": {"t": "16 GiB-DDR4-RAM-Riegel RAM019FIX Small Crop 90 PCNT", "a": "PantheraLeo1359531", "l": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0", "u": "https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png"}, "engrenages": {"t": "Repair Cafe by Ilvy Njiokiktjien", "a": "Ilvy Njiokiktjien", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "u": "https://commons.wikimedia.org/wiki/File:Repair_Cafe_by_Ilvy_Njiokiktjien.jpg"}, "code": {"t": "Kde-plasma-on-guix", "a": "Noé Lopez", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "u": "https://commons.wikimedia.org/wiki/File:Kde-plasma-on-guix.png"}, "cubes": {"t": "Container ship NYK Themis at the Port of Los Angeles", "a": "Downtowngal", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "u": "https://commons.wikimedia.org/wiki/File:Container_ship_NYK_Themis_at_the_Port_of_Los_Angeles.jpg"}, "cadres": {"t": "SZ 深圳 Shenzhen 龍華 Longhua 深圳美術館 Shenzhen Art Museum lady taking photo with smartphone May 2024 R12S 02", "a": "TANNMY NAISZE Wanguo", "l": "CC0", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "u": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_02.jpg"}, "reseau": {"t": "Internet Archive headquarters - 20302995792", "a": "netpreserve.org", "l": "CC0", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "u": "https://commons.wikimedia.org/wiki/File:Internet_Archive_headquarters_-_20302995792.jpg"}, "signes": {"t": "Book scanner digitization lab university of Liège (1)", "a": "Sam.Donvil", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "u": "https://commons.wikimedia.org/wiki/File:Book_scanner_digitization_lab_university_of_Li%C3%A8ge_(1).jpg"}, "roue17": {"t": "United Nations General Assembly Hall (3)", "a": "Basil D Soufi", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "u": "https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_Hall_(3).jpg"}};
+const imgC={};let photoBloque=false;
+const cleImg=it=>it&&!it.fic?(it.m==="livres"?"wiki":it.m):null;
+function imgKey(k){const p=k.split(":");if(k==="h")return"anneau";if(k==="v:philae")return"comete";
+ if(p[0]==="i")return cleImg(allItems[+p[1]]);if(p[0]==="r"){const r=rooms[+p[1]];return r?cleImg(r.items.find(x=>!x.fic&&PHOTOS[cleImg(x)])):null}return null}
+function photo(key){if(!key||!PHOTOS[key]||photoBloque)return null;let im=imgC[key];if(!im){im=imgC[key]=new Image();im.decoding="async";im.onload=()=>plates.forEach(p=>{if(p.ik===key&&p.c.isConnected)p.build()});im.src="img/"+key+".jpg"}return im.complete&&im.naturalWidth?im:null}
+function drawPhoto(c,w,h,im,an){const s=w/360,ink="#f4ead2",r=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*r,dh=im.naturalHeight*r;c.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
+ c.globalCompositeOperation="multiply";c.fillStyle="rgba(255,232,196,.2)";c.fillRect(0,0,w,h);c.globalCompositeOperation="source-over";
+ const g=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.72);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(24,14,4,.5)");c.fillStyle=g;c.fillRect(0,0,w,h);
+ if(an){c.globalAlpha=.7;c.fillStyle=ink;c.font=`${9*s}px "JetBrains Mono",monospace`;c.fillText(an,14*s,h-14*s)}c.globalAlpha=1}
+function creditPhoto(key){const p=PHOTOS[key];return p?`Photo : ${esc(p.a)} · <a href="${p.u}" target="_blank" rel="noopener">${esc(p.l)}</a>, Wikimedia Commons`:""}
 class Plate{
- constructor(canvas,m,k,w,an,label,start){this.c=canvas;this.m=m;this.k=k;this.w=w;this.h=Math.round(w*.75);this.an=an;this.label=label;this.disp=start==null?lvl(k):start;this.drawn=-1;this.build()}
+ constructor(canvas,m,k,w,an,label,start){this.c=canvas;this.ik=imgKey(k);this.m=m;this.k=k;this.w=w;this.h=Math.round(w*.75);this.an=an;this.label=label;this.disp=start==null?lvl(k):start;this.drawn=-1;this.build()}
  build(){const dpr=s.eco?1:Math.min(2,window.devicePixelRatio||1),W=Math.round(this.w*dpr),H=Math.round(this.h*dpr);this.c.width=W;this.c.height=H;const ctx=this.c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawPlate(ctx,this.w,this.h,this.m,mulberry(hash(this.k+this.m)),this.an);ctx.setTransform(1,0,0,1,0,0);this.base=ctx.getImageData(0,0,W,H).data;this.W=W;this.H=H;this.ctx=ctx;
+  let base=null;const im=photo(this.ik);if(im){try{const oc=document.createElement("canvas");oc.width=W;oc.height=H;const ox=oc.getContext("2d");ox.setTransform(dpr,0,0,dpr,0,0);drawPhoto(ox,this.w,this.h,im,this.an);base=ox.getImageData(0,0,W,H).data;this.photo=true}catch(e){photoBloque=true}}
+  if(!base&&this.ik&&PHOTOS[this.ik]&&!photoBloque&&!(im)){ctx.fillStyle=tok("--plate");ctx.fillRect(0,0,this.w,this.h);ctx.setTransform(1,0,0,1,0,0);base=ctx.getImageData(0,0,W,H).data}
+  if(!base){drawPlate(ctx,this.w,this.h,this.m,mulberry(hash(this.k+this.m)),this.an);ctx.setTransform(1,0,0,1,0,0);base=ctx.getImageData(0,0,W,H).data}ctx.setTransform(1,0,0,1,0,0);this.base=base;this.W=W;this.H=H;this.ctx=ctx;
   const B=Math.max(2,Math.round(2.5*dpr)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),n=bw*bh,raw=new Float32Array(n),r2=mulberry(hash(this.k+"#")),gx=7,gy=5,g=[];
   for(let i=0;i<(gx+1)*(gy+1);i++)g.push(r2());
   for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const fx=x/bw*gx,fy=y/bh*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),G=gx+1;const a=g[iy*G+ix],b=g[iy*G+ix+1],c=g[(iy+1)*G+ix],d=g[(iy+1)*G+ix+1];raw[y*bw+x]=.62*(a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy)+.38*r2()}
@@ -699,7 +749,7 @@ class Plate{
  tick(){const t=lvl(this.k);if(calm()||Math.abs(t-this.disp)<.003)this.disp=t;else this.disp+=(t-this.disp)*.055;this.paint()}
  paint(){const level=this.disp;if(Math.abs(level-this.drawn)<.0008)return;this.drawn=level;const{W,H,B,bw,thr,base,vd,out}=this,od=out.data,[er,eg,eb]=this.edge,ew=.035;
   for(let y=0;y<H;y++){const row=((y/B)|0)*bw;for(let x=0;x<W;x++){const t=thr[row+((x/B)|0)],i=(y*W+x)*4;let src=vd;if(t<=level){if(level<.995&&t>level-ew){const k=(t-(level-ew))/ew;od[i]=base[i]+(er-base[i])*k;od[i+1]=base[i+1]+(eg-base[i+1])*k;od[i+2]=base[i+2]+(eb-base[i+2])*k;od[i+3]=255;continue}src=base}od[i]=src[i];od[i+1]=src[i+1];od[i+2]=src[i+2];od[i+3]=255}}
-  this.ctx.putImageData(out,0,0);this.c.setAttribute("aria-label",`${this.label}. Œuvre restaurée à ${pct(level)} %.`)}
+  this.ctx.putImageData(out,0,0);this.c.setAttribute("aria-label",`${this.label}${this.photo?" (photographie)":""}. Œuvre restaurée à ${pct(level)} %.`)}
 }
 let plates=[];
 function mount(scope,startMap){$$("canvas[data-k]",scope).forEach(cv=>{const st=startMap&&startMap[cv.dataset.k];plates.push(new Plate(cv,cv.dataset.m,cv.dataset.k,+cv.dataset.w||300,cv.dataset.an||"",cv.dataset.label||"",st))})}
@@ -721,12 +771,14 @@ function vAccueil(){const d=s.done.length,v=s.seen.length,m=lvl("h");
    <div class="actions"><a class="btn" href="#salle-1">Commencer la visite</a><a class="btn ghost" href="#collection" data-scroll="collection">Voir les six salles</a><a class="btn ghost" href="#salon">Laisser ORA choisir</a></div>
    <div class="gauge"><div class="row"><span class="mono">Mémoire du musée</span><span class="val">${pct(m)} %</span></div>${barre(m,"Mémoire du musée")}
     <p class="note">${d} fragment${d>1?"s":""} sur 6 · ${v} vitrine${v>1?"s":""} découverte${v>1?"s":""} sur 30</p></div></div>
-  <div class="tableau">${tableau("anneau","h",520,"","Tableau du hall : l'anneau de lumière d'un trou noir, reflet de toute la mémoire du musée")}
-   <div class="cartel"><span class="mono">Inv. H-01 · Hall d'honneur</span><strong>L'ombre d'un trou noir</strong><span>Ce tableau reflète l'état de toute la mémoire du musée. Il se restaure à chaque vitrine ouverte et à chaque fragment retrouvé.</span></div></div>
+  <div class="tableau"><div class="poussiere" aria-hidden="true">${Array.from({length:16},(_,k)=>`<i style="left:${(k*37)%100}%;animation-duration:${9+(k*7)%9}s;animation-delay:${-(k*1.3)%12}s;--dx:${((k*29)%40)-20}px"></i>`).join("")}</div>${tableau("anneau","h",520,"","Tableau du hall : la première image de l'ombre d'un trou noir, celui de la galaxie M87, reflet de toute la mémoire du musée")}
+   <div class="cartel"><span class="mono">Inv. H-01 · Hall d'honneur</span><strong>L'ombre d'un trou noir</strong><span>Ce tableau reflète l'état de toute la mémoire du musée. Il se restaure à chaque vitrine ouverte et à chaque fragment retrouvé.</span><span class="credit-photo">${creditPhoto("anneau")}</span></div></div>
  </div></section>
+ <section class="chiffres" aria-label="Le musée en chiffres"><div class="wrap"><ul>
+  <li><b>6</b><span>salles thématiques</span></li><li><b>30</b><span>œuvres, dont ${Object.keys(PHOTOS).length} photographies libres</span></li><li><b>20</b><span>affirmations à démêler dans Vrai ou Futur</span></li><li><b>3</b><span>séries de données réelles, traitées en Python</span></li><li><b>1</b><span>objet connecté imaginé et son jumeau numérique</span></li><li><b>0 €</b><span>misé au salon de jeu, jamais</span></li></ul></div></section>
  <section class="mur" id="collection" aria-labelledby="t-coll"><div class="wrap">
   <div class="head-row"><div><p class="eyebrow">La collection permanente</p><h2 id="t-coll">Six salles, trente histoires</h2>
-   <p class="lede" style="margin-top:1rem">Guide ORA : ouvrez les vitrines, puis résolvez l'épreuve de chaque salle pour gagner son fragment. Les cadres bleutés signalent une archive fictive de 2046.</p></div>
+   <p class="lede" style="margin-top:1rem">Ouvrez les vitrines, puis résolvez l'épreuve de chaque salle pour gagner son fragment. Les cadres dorés montrent des photographies réelles ; les cadres bleutés, des visions de 2046 dessinées par le navigateur.</p></div>
    <div style="min-width:14rem;flex:1;max-width:22rem" class="stack"><span class="mono">${d} / 6 fragments</span>${barre(d/6,"Fragments retrouvés")}</div></div>
   <ul class="accroche trois">${rooms.map((r,i)=>`<li class="oeuvre"><a class="ouvrir" href="#salle-${i+1}" aria-label="Entrer dans la salle ${i+1} : ${esc(r.title)}">${tableau(r.m,"r:"+i,360,"","Salle "+(i+1)+", "+r.title)}</a>
    <div class="cartel"><span class="mono">Salle 0${i+1} · ${r.theme}</span><h3>${r.title}</h3><span>${r.intro}</span>
@@ -875,15 +927,16 @@ setInterval(()=>{if(document.hidden||route!=="atelier")return;const st=lire();if
 
 function vCredits(){return `<section class="salle"><div class="wrap"><a class="retour-lien" href="#accueil">← Collection</a>
  <p class="eyebrow" style="margin-top:1.2rem">Cartels, sources et mentions</p><h2>Crédits et sources</h2><div class="credits">
- <div><h3>L'équipe</h3><p>Thomas, Thibault, Noé et Nouhayla, pour la Nuit de l'Info 2026 à l'EdN, Lille.</p><p>Textes de médiation et scénarios prospectifs originaux. Les dates 2046 sont fictives. Code et tableaux génératifs sous licence MIT : chaque tableau est dessiné par le navigateur, aucune image tierce.</p></div>
+ <div><h3>L'équipe</h3><p>Thomas, Thibault, Noé et Nouhayla, pour la Nuit de l'Info 2026 à l'EdN, Lille.</p><p>Textes de médiation et scénarios prospectifs originaux. Les dates 2046 sont fictives. Code et tableaux génératifs sous licence MIT. Les archives réelles sont illustrées par des photographies libres (domaine public ou Creative Commons, listées ci-dessous) ; les fictions de 2046 sont des tableaux dessinés par le navigateur.</p></div>
  <div><h3>Sources</h3><ul><li>Liens institutionnels indiqués dans chaque vitrine (ESA, NASA, EHT, OMS, PNUE, ONU, AIE, GNU, Internet Archive, Europeana)</li><li><a href="https://ourworldindata.org/" rel="noopener" target="_blank">Our World in Data</a> pour le Cabinet des données (UIT, UN IGME, Ember)</li><li>Vrai ou Futur : CERN, ESA, LIGO, EHT, LLNL, CCNUCC, revue Science, Clay Institute, DeepMind, EUR-Lex</li></ul></div>
+ <div class="photos-credits"><h3>Photographies</h3><ul>${Object.entries(PHOTOS).map(([k,p])=>`<li><a href="${p.u}" target="_blank" rel="noopener">${esc(p.t)}</a>, ${esc(p.a)}, ${p.lu?`<a href="${p.lu}" target="_blank" rel="noopener">${esc(p.l)}</a>`:esc(p.l)}. Recadrée et teintée pour le musée.</li>`).join("")}</ul></div>
  <div><h3>Mentions et vie privée</h3><p>Aucun compte, aucun cookie, aucun traceur. Votre progression, votre prénom et votre lettre restent dans votre navigateur. Les polices viennent de Google Fonts.</p><p>Le laboratoire de mémoire est une simulation pédagogique. Les projections 2046 sont des hypothèses.</p><p>Éditeur : équipe Souvenirs de 2046 (Thomas Verschueren-Midy, Nouhayla Hanfouri, Noé Labbé, Thibault Lancelle), École du Numérique by FGES, Lille, dans le cadre de la Nuit de l’Info 2026. Hébergeur : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Code sous licence MIT.</p></div></div></div></section>`}
 
 /* ---------- Fenêtre vitrine ---------- */
 const vue=$("#vue");let vueItem=null;
 function vitrine(id){const it=allItems[id],before=lvl("i:"+id);if(!s.seen.includes(id)){s.seen.push(id);save();gain(1,"vitrine ouverte")}vueItem=id;const r=rooms[it.i];
  $("#vue-in").innerHTML=`${tableau(it.m,"i:"+id,520,it.an,it.t+", "+it.an,it.fic)}<div class="txt"><span class="mono">${it.inv} · Salle ${it.i+1} · Vitrine ${it.j+1}/5</span><h2 id="vue-titre">${it.t}</h2><span>${badge(it.fic)} <span class="mono">${esc(it.an)}</span></span><p>${it.txt}</p>
-  ${it.url?`<p><a href="${it.url}" target="_blank" rel="noopener">Consulter la source institutionnelle</a></p>`:it.fic?`<p class="note">Archive fictive : ce récit imagine 2046.</p>`:""}
+  ${it.url?`<p><a href="${it.url}" target="_blank" rel="noopener">Consulter la source institutionnelle</a></p>`:it.fic?`<p class="note">Archive fictive : ce récit imagine 2046. Tableau génératif dessiné par le navigateur.</p>`:""}${PHOTOS[cleImg(it)]?`<p class="credit-photo">${creditPhoto(cleImg(it))}</p>`:""}
   <p class="note">${s.done.includes(it.i)?"Fragment de la salle retrouvé : le tableau est entièrement restauré.":"Vitrine ouverte : le tableau est en partie restauré. Le fragment de la salle le restaurera entièrement."}</p>
   <div class="actions">${it.j<4?`<button class="btn" type="button" data-art="${id+1}">Vitrine suivante</button>`:""}<button class="btn ghost" type="button" data-close>Retour à la salle ${it.i+1}</button></div></div>`;
  const st={};st["i:"+id]=before;mount($("#vue-in"),st);if(!vue.open)typeof vue.showModal==="function"?vue.showModal():vue.setAttribute("open","")}
@@ -1091,11 +1144,19 @@ function depassement(){$("#s-lux").value=320;$("#s-hr").value=72;lire();logAlert
 /* ---------- Routes ---------- */
 let route="accueil";
 const VIEWS={"404":v404,salon:vSalon,expertise:vExpertise,accueil:vAccueil,passeport:vPasseport,secret:vSecret,frise:vFrise,"vrai-ou-futur":vVof,donnees:vDonnees,atelier:vAtelier,credits:vCredits};
-function draw(r){if(/^salle-[1-6]$/.test(r))main.innerHTML=vSalle(+r.slice(6)-1);else main.innerHTML=(VIEWS[r]||vAccueil)();mount(main);after(r)}
+let vtFirst=true;function vt(f){if(vtFirst||calm()||!document.startViewTransition){vtFirst=false;f();return}document.startViewTransition(f)}
+const vusR=new Set();function departs(r){if(calm()||vusR.has(r))return null;vusR.add(r);if(r!=="accueil"&&!/^salle/.test(r))return null;const m={};$$("canvas[data-k]",main).forEach(c=>{m[c.dataset.k]=Math.max(.02,lvl(c.dataset.k)*.22)});return m}
+const revIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revIO.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"}):null;
+function reveal(sc){if(!revIO||calm())return;$$(".oeuvre,.annexe,.panneau,.chiffres li",sc).forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%6)*70+"ms";revIO.observe(el)})}
+function compteur(){const v=$(".hall .gauge .val");if(!v||calm())return;const fin=parseInt(v.textContent),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);v.textContent=Math.round(fin*e)+" %";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function draw(r){if(/^salle-[1-6]$/.test(r))main.innerHTML=vSalle(+r.slice(6)-1);else main.innerHTML=(VIEWS[r]||vAccueil)();mount(main,departs(r));reveal(main);if(r==="accueil")compteur();after(r)}
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+ document.addEventListener("pointermove",e=>{if(calm())return;const c=e.target.closest&&e.target.closest(".cadre");if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty("--gx",(x*100).toFixed(1)+"%");c.style.setProperty("--gy",(y*100).toFixed(1)+"%");c.style.transform=`perspective(1100px) rotateX(${((.5-y)*5).toFixed(2)}deg) rotateY(${((x-.5)*7).toFixed(2)}deg) translateY(-4px)`;c.classList.add("tilt")},{passive:true});
+ document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".cadre");if(c&&!c.contains(e.relatedTarget)){c.style.transform="";c.classList.remove("tilt")}},{passive:true})}
 function after(r){if(r==="vrai-ou-futur")question();if(r==="donnees"){graph("internet");controle("internet")}if(r==="salon")bluffNouveau();if(r==="atelier")lire();
  if(r==="salle-4")budget();if(r==="salle-6")prio();
  $$("nav.main a").forEach(a=>a.dataset.nav===r||(r.startsWith("salle")&&a.dataset.nav==="accueil")||(r==="vrai-ou-futur"&&a.dataset.nav==="salon")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
-function go(){const h=(location.hash||"#accueil").slice(1);if(h==="collection"){route="accueil";draw("accueil");$("#collection").scrollIntoView();return}route=(VIEWS[h]||/^salle-[1-6]$/.test(h))?h:"404";fermer();draw(route);window.scrollTo(0,0);main.focus({preventScroll:true});
+function go(){const h=(location.hash||"#accueil").slice(1);if(h==="collection"){route="accueil";draw("accueil");$("#collection").scrollIntoView();return}route=(VIEWS[h]||/^salle-[1-6]$/.test(h))?h:"404";fermer();vt(()=>{draw(route);window.scrollTo(0,0)});main.focus({preventScroll:true});
  const titles={"404":"Rien ne va plus · Souvenirs de 2046",salon:"Salon de jeu · Souvenirs de 2046",expertise:"Expertise · Souvenirs de 2046",accueil:"Souvenirs de 2046",passeport:"Passeport · Souvenirs de 2046",secret:"Salle secrète · Souvenirs de 2046",frise:"Frise · Souvenirs de 2046","vrai-ou-futur":"Vrai ou Futur ? · Souvenirs de 2046",donnees:"Données · Souvenirs de 2046",atelier:"Atelier · Souvenirs de 2046",credits:"Crédits · Souvenirs de 2046"};
  document.title=route.startsWith("salle")?rooms[+route.slice(6)-1].title+" · Souvenirs de 2046":titles[route]}
 function rerender(){const y=window.scrollY;draw(route);window.scrollTo(0,y)}
