@@ -736,20 +736,26 @@ function creditPhoto(key){const p=PHOTOS[key];return p?`Photo : ${esc(p.a)} · <
 class Plate{
  constructor(canvas,m,k,w,an,label,start){this.c=canvas;this.ik=imgKey(k);this.m=m;this.k=k;this.w=w;this.h=Math.round(w*.75);this.an=an;this.label=label;this.disp=start==null?lvl(k):start;this.drawn=-1;this.build()}
  build(){const dpr=s.eco?1:Math.min(2,window.devicePixelRatio||1),W=Math.round(this.w*dpr),H=Math.round(this.h*dpr);this.c.width=W;this.c.height=H;const ctx=this.c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
-  let base=null;const im=photo(this.ik);if(im){try{const oc=document.createElement("canvas");oc.width=W;oc.height=H;const ox=oc.getContext("2d");ox.setTransform(dpr,0,0,dpr,0,0);drawPhoto(ox,this.w,this.h,im,this.an);base=ox.getImageData(0,0,W,H).data;this.photo=true}catch(e){photoBloque=true}}
+  let base=null,oc=null;this.photo=false;const im=photo(this.ik);if(im){try{oc=document.createElement("canvas");oc.width=W;oc.height=H;const ox=oc.getContext("2d");ox.setTransform(dpr,0,0,dpr,0,0);drawPhoto(ox,this.w,this.h,im,this.an);base=ox.getImageData(0,0,W,H).data;this.photo=true}catch(e){photoBloque=true}}
   if(!base&&this.ik&&PHOTOS[this.ik]&&!photoBloque&&!(im)){ctx.fillStyle=tok("--plate");ctx.fillRect(0,0,this.w,this.h);ctx.setTransform(1,0,0,1,0,0);base=ctx.getImageData(0,0,W,H).data}
   if(!base){drawPlate(ctx,this.w,this.h,this.m,mulberry(hash(this.k+this.m)),this.an);ctx.setTransform(1,0,0,1,0,0);base=ctx.getImageData(0,0,W,H).data}ctx.setTransform(1,0,0,1,0,0);this.base=base;this.W=W;this.H=H;this.ctx=ctx;
   const B=Math.max(2,Math.round(2.5*dpr)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),n=bw*bh,raw=new Float32Array(n),r2=mulberry(hash(this.k+"#")),gx=7,gy=5,g=[];
   for(let i=0;i<(gx+1)*(gy+1);i++)g.push(r2());
-  for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const fx=x/bw*gx,fy=y/bh*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),G=gx+1;const a=g[iy*G+ix],b=g[iy*G+ix+1],c=g[(iy+1)*G+ix],d=g[(iy+1)*G+ix+1];raw[y*bw+x]=.62*(a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy)+.38*r2()}
+  for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const fx=x/bw*gx,fy=y/bh*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),G=gx+1;const a=g[iy*G+ix],b=g[iy*G+ix+1],c=g[(iy+1)*G+ix],d=g[(iy+1)*G+ix+1];raw[y*bw+x]=(this.photo?1:.9)*(a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy)+(this.photo?.0004:.1)*r2()}
   const idx=new Uint32Array(n);for(let i=0;i<n;i++)idx[i]=i;idx.sort((p,q)=>raw[p]-raw[q]);const thr=new Float32Array(n);for(let k=0;k<n;k++)thr[idx[k]]=(k+.5)/n;
   this.B=B;this.bw=bw;this.thr=thr;
-  const vd=new Uint8ClampedArray(W*H*4),[vr,vg,vb]=rgb(tok("--void")),r3=mulberry(7);for(let i=0;i<W*H;i++){const j=(r3()-.5)*16;vd[i*4]=vr+j;vd[i*4+1]=vg+j;vd[i*4+2]=vb+j;vd[i*4+3]=255}
+  /* photo : la partie « effacée » est une patine douce (flou + sépia), l'image reste reconnaissable */
+  let pv=null;if(this.photo&&oc){const st=(src,w,h)=>{const c=document.createElement("canvas");c.width=Math.max(4,w|0);c.height=Math.max(3,h|0);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,c.width,c.height);return c};pv=st(st(st(oc,W/4,H/4),W/16,H/16),W,H).getContext("2d").getImageData(0,0,W,H).data}
+  const vd=new Uint8ClampedArray(W*H*4),[vr,vg,vb]=rgb(tok("--void")),r3=mulberry(7);if(pv){for(let i=0;i<W*H;i++){const q=i*4,l=.3*pv[q]+.59*pv[q+1]+.11*pv[q+2];vd[q]=.4*pv[q]+.6*Math.min(255,l*1.08+22);vd[q+1]=.4*pv[q+1]+.6*(l*.96+12);vd[q+2]=.4*pv[q+2]+.6*(l*.8);vd[q+3]=255}}else for(let i=0;i<W*H;i++){const j=(r3()-.5)*6,q=i*4,l=.3*base[q]+.59*base[q+1]+.11*base[q+2];/* œuvre effacée : version pâlie et désaturée de l'image, sans pixels */vd[q]=vr+(l-vr)*.38+j;vd[q+1]=vg+(l-vg)*.38+j;vd[q+2]=vb+(l-vb)*.38+j;vd[q+3]=255}
   this.vd=vd;this.edge=rgb(tok("--holo-edge"));this.out=ctx.createImageData(W,H);this.drawn=-1;this.paint()}
  tick(){const t=lvl(this.k);if(calm()||Math.abs(t-this.disp)<.003)this.disp=t;else this.disp+=(t-this.disp)*.055;this.paint()}
- paint(){const level=this.disp;if(Math.abs(level-this.drawn)<.0008)return;this.drawn=level;const{W,H,B,bw,thr,base,vd,out}=this,od=out.data,[er,eg,eb]=this.edge,ew=.035;
-  for(let y=0;y<H;y++){const row=((y/B)|0)*bw;for(let x=0;x<W;x++){const t=thr[row+((x/B)|0)],i=(y*W+x)*4;let src=vd;if(t<=level){if(level<.995&&t>level-ew){const k=(t-(level-ew))/ew;od[i]=base[i]+(er-base[i])*k;od[i+1]=base[i+1]+(eg-base[i+1])*k;od[i+2]=base[i+2]+(eb-base[i+2])*k;od[i+3]=255;continue}src=base}od[i]=src[i];od[i+1]=src[i+1];od[i+2]=src[i+2];od[i+3]=255}}
-  this.ctx.putImageData(out,0,0);this.c.setAttribute("aria-label",`${this.label}${this.photo?" (photographie)":""}. Œuvre restaurée à ${pct(level)} %.`)}
+ paint(){const real=this.disp;if(Math.abs(real-this.drawn)<.0008)return;this.drawn=real;
+  /* photos : au plus ~30 % de patine, jamais méconnaissables */
+  const level=this.photo?.7+.3*real:real;const{W,H,B,bw,thr,base,vd,out}=this,od=out.data,[er,eg,eb]=this.edge,bd=this.photo?.22:.1,lo=level-bd/2,gl=level<.995?(this.photo?.12:.4):0;
+  for(let y=0;y<H;y++){const row=((y/B)|0)*bw;for(let x=0;x<W;x++){const t=thr[row+((x/B)|0)],i=(y*W+x)*4;let k=(t-lo)/bd;if(level>=.999)k=0;
+   if(k<=0){od[i]=base[i];od[i+1]=base[i+1];od[i+2]=base[i+2]}else if(k>=1){od[i]=vd[i];od[i+1]=vd[i+1];od[i+2]=vd[i+2]}
+   else{const m=k*k*(3-2*k),e=gl*(1-Math.abs(2*m-1));for(let c=0;c<3;c++){const v=base[i+c]+(vd[i+c]-base[i+c])*m;od[i+c]=v+(this.edge[c]-v)*e}}od[i+3]=255}}
+  this.ctx.putImageData(out,0,0);this.c.setAttribute("aria-label",`${this.label}${this.photo?" (photographie)":""}. Œuvre restaurée à ${pct(real)} %.`)}
 }
 let plates=[];
 function mount(scope,startMap){$$("canvas[data-k]",scope).forEach(cv=>{const st=startMap&&startMap[cv.dataset.k];plates.push(new Plate(cv,cv.dataset.m,cv.dataset.k,+cv.dataset.w||300,cv.dataset.an||"",cv.dataset.label||"",st))})}
